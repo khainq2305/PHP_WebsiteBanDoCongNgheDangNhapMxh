@@ -1,7 +1,11 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Du-An-FrontEnd
 =======
 #Dự án PHP 01
+=======
+<h1>Dự án xưởng PHP 01</h1>
+>>>>>>> 92e2081 (readme fix)
 
 - Đề tài: Website thương mại điện tử
 
