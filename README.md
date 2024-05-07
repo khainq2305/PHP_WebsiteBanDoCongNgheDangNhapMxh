@@ -9,7 +9,7 @@
 
 - Đề tài: Website thương mại điện tử
 
-- Công nghệ sử dụng: HTML, CSS, Javascript, PHP, Bootstrap 5.
+- Công nghệ sử dụng: PHP, Bootstrap 5.
 
 - Thành viên: Hoàng Mến, Trường Thịnh, Nhựt Tiến, Chí Hào, Hữu Phúc.
 
@@ -24,11 +24,15 @@
     + Khách hàng vãng lai: Tìm sản phẩm, Xem sản phẩm, Đăng ký.
 <hr>
 - Sơ đồ use case:
-
+<br>
 <img src="./readmeImg/kvJ9a03.png">
 <hr>
 - Sơ đồ ERD:
+<br>
 
 <img src="./readmeImg/BASJXOl.png">
 <hr>
+<<<<<<< HEAD
 >>>>>>> 6cb5a0e (First Push)
+=======
+>>>>>>> f587e69 (Update README.md)
