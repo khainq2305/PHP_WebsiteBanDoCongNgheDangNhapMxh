@@ -1,11 +1,6 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-# Du-An-FrontEnd
-=======
-#Dự án PHP 01
-=======
+
 <h1>Dự án xưởng PHP 01</h1>
->>>>>>> 92e2081 (readme fix)
+
 
 - Đề tài: Website thương mại điện tử
 
@@ -32,7 +27,4 @@
 
 <img src="./readmeImg/BASJXOl.png">
 <hr>
-<<<<<<< HEAD
->>>>>>> 6cb5a0e (First Push)
-=======
->>>>>>> f587e69 (Update README.md)
+
