@@ -6,7 +6,10 @@
 
 - Công nghệ sử dụng: PHP, Bootstrap 5.
 
-- Thành viên: Hoàng Mến, Trường Thịnh, Nhựt Tiến, Chí Hào, Hữu Phúc.
+- Thành viên: Hoàng Mến, Trường Thịnh, Nhựt Tiến, Chí Hào, Hữu Phúc, Hoài Bão, Quốc Khải.
+
+- Giảng viên hướng dẫn: Trần Hoàng Lệ Chi.
+- Mentor: Bùi Hữu Lộc.
 
 - Actor: Admin, Nhân Viên, Khách hàng, Khách hàng vãng lai
 
@@ -17,13 +20,4 @@
     + Nhân viên: Quản lý mã giảm giá, Quản lý thương hiệu, Quản lý đơn hàng, Quản lí loại sản phẩm, Quản lý sản phẩm, Quản lý khách hàng
     + Khách hàng: Đăng nhập, Đổi mật khẩu, Khôi phục mật khẩu, Thêm vào giỏ hàng, Thanh toán sản phẩm, Nhập mã giảm giá, Xem trạng thái đơn hàng, Đánh giá sản phẩm, Bình luận sản phẩm, Like sản phẩm.
     + Khách hàng vãng lai: Tìm sản phẩm, Xem sản phẩm, Đăng ký.
-<hr>
-- Sơ đồ use case:
-<br>
-<img src="./readmeImg/kvJ9a03.png">
-<hr>
-- Sơ đồ ERD:
-<br>
-
-<img src="./readmeImg/BASJXOl.png">
-<hr>
+    
