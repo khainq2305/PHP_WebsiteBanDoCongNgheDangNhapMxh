@@ -1,0 +1,8 @@
+{
+  "name": "fpt/php-project",
+  "type": "project",
+  "authors": [],
+  "require": {
+    "scssphp/scssphp": "^1.12.1"
+  }
+}
