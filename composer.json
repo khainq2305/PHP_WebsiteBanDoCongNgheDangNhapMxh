@@ -1,0 +1,17 @@
+{
+  "name": "fpt/php-project",
+  "type": "project",
+  "authors": [],
+  "scripts": {
+    "build": [
+      "vendor/bin/pscss --style=expanded src/styles/main.scss public/assets/css/main.css",
+      "vendor/bin/pscss --style=compressed src/styles/main.scss public/assets/css/main.min.css"
+    ],
+    "watch": [
+      "fswatch -0 templates | xargs -0 -n 1 -I {} composer build"
+    ]
+  },
+  "require": {
+    "scssphp/scssphp": "^1.12"
+  }
+}
