@@ -1,28 +1,13 @@
 // * thư viện
-@import "./vendors/bootstrap-5.3.3-dist/css/bootstrap.css";
+@import "./vendors/bootstrap-5.3.3-dist/scss/bootstrap.scss";
 
-// * base, mixins, variables
-@import "./abstracts/variables";
-@import "./abstracts/mixins";
+@import "./abstracts/";
 
 // * components
 @import "./components/button";
+@import "./components/product-card";
 
 // * layouts
 
 // * pages
 @import "./pages/home";
-
-h1 {
-  color: red;
-
-  @include down(lg) {
-    color: blue;
-    font-size: $fs-body-2;
-  }
-
-  @include down(sm) {
-    color: gray;
-    font-size: $fs-2;
-  }
-}
