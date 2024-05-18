@@ -8,7 +8,7 @@
       "vendor/bin/pscss --style=compressed src/styles/main.scss public/assets/css/main.min.css"
     ],
     "watch": [
-      "fswatch -0 templates | xargs -0 -n 1 -I {} composer build"
+      "sass ./src/styles/index.scss ./public/styles/main.css -w"
     ]
   },
   "require": {
