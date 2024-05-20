@@ -12120,12 +12120,15 @@ textarea.form-control-lg {
   }
 }
 @media (max-width: 1279.8px) and (max-width: 699.8px) {
+  .main-carousel-dots {
+    bottom: 0 !important;
+  }
   .carousel-header {
     padding-right: 2.5rem;
     padding-left: 2.5rem;
   }
   .carousel-text span {
-    font-size: 40px !important;
+    font-size: 28px !important;
   }
   .icons {
     display: none !important;

@@ -1,8 +1,18 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="./../../../../public/styles/main.css">
+</head>
+<body>
+  
 
   <section class="carousel-header">
     <div class="menu-responsive">
-      <a href="" data-bs-toggle="offcanvas" data-bs-target="#responsive-menu" aria-controls="responsive-menu">
+      <a href="" data-bs-toggle="offcanvas" data-bs-target="#responsive-menu" aria-controls="responsive-menu" style="width:22px">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
           class="w-6 h-6">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -130,3 +140,5 @@
 
   <script src="./../../../../public/assets/js/main-carousel.js"></script>
   <script src="./node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+  </body>
+</html>

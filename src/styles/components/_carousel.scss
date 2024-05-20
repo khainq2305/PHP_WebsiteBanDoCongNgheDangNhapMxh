@@ -231,6 +231,9 @@
   }
 
   @include down(700px) {
+    .main-carousel-dots {
+      bottom: 0 !important;
+    }
 
     .carousel-header {
       padding-right: $s-40px;
@@ -238,7 +241,7 @@
     }
     .carousel-text {
       span {
-        font-size: 40px !important;
+        font-size: $fs-h3 !important;
       }
     }
     .icons {
