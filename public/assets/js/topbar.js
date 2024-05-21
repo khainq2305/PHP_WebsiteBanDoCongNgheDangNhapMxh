@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', (_) => {
 
     window.setInterval(animationLoop, 15)
 
-    function animationLoop() {
+    function animationLoop(items) {
         const firstListItem = listElem.querySelector('.list__item:first-child')
 
         let rightSideOfFirstItem = firstListItem.getBoundingClientRect().right
