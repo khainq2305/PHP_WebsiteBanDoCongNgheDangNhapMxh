@@ -1,6 +1,6 @@
-$color-primary: #3E65A4;
-$color-primary-light: #DBE5F5;
-$color-primary-dark: #274D85;
+$color-primary: #3e65a4;
+$color-primary-light: #dbe5f5;
+$color-primary-dark: #274d85;
 
 $color-secondary: #272727;
 
@@ -21,16 +21,15 @@ $fw-semibold: 600;
 $fw-bold: 700;
 $fw-extra: 800;
 
-$base-size: 8px; 
+$base-size: 8px;
 $size-normal: calc(1 * $base-size);
-$size-sm: calc(0.5 * $base-size); 
-$size-xs: calc(0.25 * $base-size); 
+$size-sm: calc(0.5 * $base-size);
+$size-xs: calc(0.25 * $base-size);
 $size-md: calc(1.25 * $base-size);
-// ... 
+// ...
 
 $radius-sm: 2px;
 $radius-md: 4px;
-$radius-lg: 8px; 
-$radius-xl: 12px; 
+$radius-lg: 8px;
+$radius-xl: 12px;
 $radius-full: 100rem;
-

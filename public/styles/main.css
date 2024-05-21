@@ -1,19 +1,40 @@
-/* Error: Undefined variable.
- *    ,
- * 26 |     font-size: $fs-2;
- *    |                ^^^^^
- *    '
- *   src\styles\index.scss 26:16             @content
- *   src\styles\abstracts\_mixins.scss 18:7  down()
- *   src\styles\index.scss 24:3              root stylesheet */
-
-body::before {
-  font-family: "Source Code Pro", "SF Mono", Monaco, Inconsolata, "Fira Mono",
-      "Droid Sans Mono", monospace, monospace;
-  white-space: pre;
-  display: block;
-  padding: 1em;
-  margin-bottom: 1em;
-  border-bottom: 2px solid black;
-  content: "Error: Undefined variable.\a    \2577 \a 26 \2502      font-size: $fs-2;\d\a    \2502                 ^^^^^\a    \2575 \a   src\\styles\\index.scss 26:16             @content\a   src\\styles\\abstracts\\_mixins.scss 18:7  down()\a   src\\styles\\index.scss 24:3              root stylesheet";
+@import "./vendors/bootstrap-5.3.3-dist/css/bootstrap.css";
+body {
+  margin: 2rem;
 }
+
+.category-card {
+  display: grid;
+  grid-template-columns: 20% 20% 20% 20% 20%;
+}
+.category-card__product {
+  position: relative;
+  margin: 0.5em;
+}
+.category-card__images img {
+  width: 100%;
+  transition: all 0.5s ease-in-out;
+}
+.category-card__product:hover .category-card__image {
+  transform: scale(1.1);
+}
+.category-card__box {
+  position: absolute;
+  text-align: right;
+  width: 100%;
+  bottom: 0;
+  padding: 15% 0 0 0;
+  height: 50%;
+}
+.category-card__box > img {
+  width: 18%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.3s;
+}
+.category-card__box:hover > img {
+  opacity: 1;
+  visibility: visible;
+}
+
+/*# sourceMappingURL=main.css.map */
