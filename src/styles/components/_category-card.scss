@@ -35,9 +35,10 @@
 //
 
 .categories {
-    width: 100%;
     margin: auto;
-    padding: 6rem 6rem;
+    width: 100%;
+    padding: 6rem 1rem;
+    max-width: $container-width;
 }
 
 .category-card {
@@ -48,6 +49,7 @@
         position: relative;
         margin: 0.5em;
     }
+
     &__images {
         img {
             width: 100%;
@@ -68,7 +70,11 @@
         height: 50%;
     }
 
-    &__box > img {
+    &__box {
+        font-weight: $fw-medium;
+    }
+
+    &__box>img {
         width: 18%;
         opacity: 0;
         visibility: hidden;
@@ -77,7 +83,7 @@
             visibility 0.3s;
     }
 
-    &__box:hover > img {
+    &__box:hover>img {
         opacity: 1;
         visibility: visible;
     }

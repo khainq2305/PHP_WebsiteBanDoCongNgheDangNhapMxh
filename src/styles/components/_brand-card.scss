@@ -1,19 +1,25 @@
 $color-primary-gray: #2727270d;
 
+
+.brand-wrapper {
+    padding: 0 3rem 6rem;
+}
+
 .brand {
-    margin: auto;
-    width: 90%;
+    width: $w-full;
     $padding-brand: 16px;
 
     &-title {
         font-size: 40px;
         font-weight: 400;
+        margin-bottom: 3rem;
     }
 
     &-card {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
         grid-gap: 24px;
+
 
         &__item {
             display: flex;
@@ -23,6 +29,7 @@ $color-primary-gray: #2727270d;
             height: 150px;
             background-color: $color-primary-gray;
         }
+
         &__image {
             display: block;
 
@@ -53,6 +60,7 @@ $color-primary-gray: #2727270d;
                 height: 150px;
                 background-color: $color-primary-gray;
             }
+
             &__image {
                 display: block;
 
@@ -62,6 +70,7 @@ $color-primary-gray: #2727270d;
         }
     }
 }
+
 @media screen and (min-width: 46.25em) and (max-width: 63.9375em) {
     .brand {
         $padding-brand: 16px;
@@ -84,6 +93,7 @@ $color-primary-gray: #2727270d;
                 height: 150px;
                 background-color: $color-primary-gray;
             }
+
             &__image {
                 display: block;
 
