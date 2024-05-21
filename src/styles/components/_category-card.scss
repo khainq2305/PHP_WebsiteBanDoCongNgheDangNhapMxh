@@ -88,3 +88,12 @@
         visibility: visible;
     }
 }
+
+@include down(700px) {
+    .category-card {
+        grid-template-columns: 1fr 1fr 1fr;
+        &__end {
+            display: none !important;
+        }
+    }
+}
