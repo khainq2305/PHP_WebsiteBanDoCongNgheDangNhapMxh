@@ -25,12 +25,9 @@
             list-style-type: disc;
         }
     }
-
-
 }
 
 @include down(1200px) {
-    
     .content-page {
         p {
             font-size: $fs-body-2;
@@ -44,7 +41,6 @@
         h3 {
             font-size: $fs-h4;
         }
-
     }
 }
 
@@ -64,6 +60,5 @@
         h3 {
             font-size: $fs-h4;
         }
-
     }
 }

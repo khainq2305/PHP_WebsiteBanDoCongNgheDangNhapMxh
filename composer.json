@@ -1,17 +1,17 @@
 {
-  "name": "fpt/php-project",
-  "type": "project",
-  "authors": [],
-  "scripts": {
-    "build": [
-      "vendor/bin/pscss --style=expanded src/styles/main.scss public/assets/css/main.css",
-      "vendor/bin/pscss --style=compressed src/styles/main.scss public/assets/css/main.min.css"
-    ],
-    "watch": [
-      "sass ./src/styles/index.scss ./public/styles/main.css -w"
-    ]
-  },
-  "require": {
-    "scssphp/scssphp": "^1.12"
-  }
+    "name": "fpt/php-project",
+    "type": "project",
+    "authors": [],
+    "scripts": {
+        "build": [
+            "vendor/bin/pscss --style=expanded src/styles/main.scss public/assets/css/main.css",
+            "vendor/bin/pscss --style=compressed src/styles/main.scss public/assets/css/main.min.css"
+        ],
+        "watch": [
+            "sass ./src/styles/index.scss ./public/styles/main.css -w"
+        ]
+    },
+    "require": {
+        "scssphp/scssphp": "^1.12"
+    }
 }

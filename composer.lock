@@ -40,9 +40,7 @@
                 "ext-iconv": "Can be used as fallback when ext-mbstring is not available",
                 "ext-mbstring": "For best performance, mbstring should be installed as it is faster than ext-iconv"
             },
-            "bin": [
-                "bin/pscss"
-            ],
+            "bin": ["bin/pscss"],
             "type": "library",
             "extra": {
                 "bamarni-bin": {
@@ -56,9 +54,7 @@
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
+            "license": ["MIT"],
             "authors": [
                 {
                     "name": "Anthon Pang",
@@ -73,13 +69,7 @@
             ],
             "description": "scssphp is a compiler for SCSS written in PHP.",
             "homepage": "http://scssphp.github.io/scssphp/",
-            "keywords": [
-                "css",
-                "less",
-                "sass",
-                "scss",
-                "stylesheet"
-            ],
+            "keywords": ["css", "less", "sass", "scss", "stylesheet"],
             "support": {
                 "issues": "https://github.com/scssphp/scssphp/issues",
                 "source": "https://github.com/scssphp/scssphp/tree/v1.12.1"

@@ -2,36 +2,31 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 * {
-    font-family: "Montserrat", sans-serif;
-  }
+    font-family: 'Montserrat', sans-serif;
+}
 
 /* Variable */
-@import "./abstracts/variables";
-@import "./abstracts/mixins";
+@import './abstracts/variables';
+@import './abstracts/mixins';
 
 // * thư viện
 
-@import "./vendors/bootstrap-5.3.3-dist/scss/bootstrap.scss";
-
+@import './vendors/bootstrap-5.3.3-dist/scss/bootstrap.scss';
 
 // * components
-@import "./components/button";
-@import "./components/product-card";
-@import "./components/carousel";
-@import "./components/brand-card";
-@import "./components/category-card";
-
+@import './components/button';
+@import './components/product-card';
+@import './components/carousel';
+@import './components/brand-card';
+@import './components/category-card';
 
 // * layouts
-@import "./layouts/header";
-@import "./layouts/footer";
-
+@import './layouts/header';
+@import './layouts/footer';
 
 // * pages
-@import "./pages/home";
-@import "./pages/product2n";
-
+@import './pages/home';
+@import './pages/product2n';
 
 /* reset */
-@import "./base/reset";
-
+@import './base/reset';

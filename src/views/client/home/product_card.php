@@ -15,8 +15,7 @@
             <!-- #region carousel content -->
             <div class="carousel__content swiper" id="product-carousel">
                 <div class="carousel__wrapper swiper-wrapper">
-                    <?php
-                    for ($i = 0; $i <= 10; $i++) {
+                    <?php for ($i = 0; $i <= 10; $i++) {
                         echo '<div class="swiper-slide">
                         <div class="product-card">
                             <img src="https://i.pinimg.com/564x/b0/6e/37/b06e37dce9d303b27d1cf1b054858e51.jpg" alt="" class="product-card__thumbnail">
@@ -28,8 +27,7 @@
                             </div>
                                 </div>
                             </div>';
-                    }
-                    ?>
+                    } ?>
                 </div>
             </div>
             <!-- #endregion -->

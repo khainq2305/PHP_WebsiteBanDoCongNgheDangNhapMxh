@@ -1,16 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 * {
     box-sizing: border-box;
-    font-family: "Montserrat", sans-serif;
+    font-family: 'Montserrat', sans-serif;
     margin: 0;
     padding: 0;
-    
+
     text-decoration: none;
     a {
-      text-decoration: none;
-    color: $color-text-dark;
+        text-decoration: none;
+        color: $color-text-dark;
     }
-  }
-
-
-  
+}

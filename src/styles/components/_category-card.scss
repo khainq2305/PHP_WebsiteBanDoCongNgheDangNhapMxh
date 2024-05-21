@@ -35,50 +35,50 @@
 //
 
 .categories {
-  width: 100%;
-  margin: auto;
-  padding: 6rem 6rem;
-
+    width: 100%;
+    margin: auto;
+    padding: 6rem 6rem;
 }
 
 .category-card {
-  
-  display: grid;
-  grid-template-columns: 20% 20% 20% 20% 20%;
+    display: grid;
+    grid-template-columns: 20% 20% 20% 20% 20%;
 
-  &__product {
-    position: relative;
-    margin: 0.5em;
-  }
-  &__images {
-    img {
-      width: 100%;
-      transition: all 0.5s ease-in-out;
+    &__product {
+        position: relative;
+        margin: 0.5em;
     }
-  }
+    &__images {
+        img {
+            width: 100%;
+            transition: all 0.5s ease-in-out;
+        }
+    }
 
-  &__product:hover &__image {
-    transform: scale(1.1);
-  }
+    &__product:hover &__image {
+        transform: scale(1.1);
+    }
 
-  &__box {
-    position: absolute;
-    text-align: right;
-    width: 100%;
-    bottom: 0;
-    padding: 15% 0 0 0;
-    height: 50%;
-  }
+    &__box {
+        position: absolute;
+        text-align: right;
+        width: 100%;
+        bottom: 0;
+        padding: 15% 0 0 0;
+        height: 50%;
+    }
 
-  &__box > img {
-    width: 18%;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.2s, visibility 0.3s;
-  }
+    &__box > img {
+        width: 18%;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+            opacity 0.2s,
+            visibility 0.3s;
+    }
 
-  &__box:hover > img {
-    opacity: 1;
-    visibility: visible;
-  }
+    &__box:hover > img {
+        opacity: 1;
+        visibility: visible;
+    }
 }

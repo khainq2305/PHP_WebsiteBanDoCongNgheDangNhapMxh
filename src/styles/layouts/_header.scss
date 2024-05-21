@@ -1,10 +1,9 @@
-
-header{
+header {
     position: sticky;
     top: 0;
     z-index: 3;
 }
-.header{
+.header {
     background-color: $color-secondary;
 
     height: 129px;
@@ -18,10 +17,10 @@ header{
 
     .logo-img {
         height: 62px;
-      }
+    }
 
-    .header__navbar{
-        ul{
+    .header__navbar {
+        ul {
             list-style-type: none;
             display: flex;
             align-items: center;
@@ -30,8 +29,8 @@ header{
             margin: 0;
         }
     }
-    ul{
-        li{
+    ul {
+        li {
             list-style: none;
             color: $color-text-light;
             padding: 2px;
@@ -39,10 +38,10 @@ header{
             align-items: center;
         }
     }
-    li{ 
+    li {
         a {
             svg {
-            width: 16px;
+                width: 16px;
             }
             text-decoration: none;
             color: $color-text-light;
@@ -56,115 +55,112 @@ header{
         }
     }
 
-    .header__icon{
+    .header__icon {
         display: flex;
         align-items: center;
         font-size: $fs-h4;
         gap: $s-20px;
-        a{
+        a {
             color: $color-text-light;
             text-decoration: none;
             svg {
                 width: $fs-icons;
             }
         }
-    } 
+    }
 }
 
-.wrap { 
-  margin: 0 auto;
-  width: 100%;
-  
-  &--text {
-    margin-bottom: 50px;
-    padding: 0 50px;
-    text-align: center;
-  }
-  &--logobar {
-    background-color: #1a1a1a;
-    height: 50px;
-    overflow: hidden;
-    position: relative;
-  }
+.wrap {
+    margin: 0 auto;
+    width: 100%;
+
+    &--text {
+        margin-bottom: 50px;
+        padding: 0 50px;
+        text-align: center;
+    }
+    &--logobar {
+        background-color: #1a1a1a;
+        height: 50px;
+        overflow: hidden;
+        position: relative;
+    }
 }
 
 .list {
-  list-style: none;
-  display: flex;
-  margin: 0;
-  padding: 0;
-  position: absolute;
-  width: 100%;
-  margin-left: 0;
-  
-  &__item {
-    font-size: $fs-small;
-    font-weight: $fw-bold;
-    color: $color-text-light;
-    flex-grow: 0;
-    flex-shrink: 0;
-    padding: 20px;
-    text-align: center;
-    width: 30%;
-  }
-}
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    width: 100%;
+    margin-left: 0;
 
+    &__item {
+        font-size: $fs-small;
+        font-weight: $fw-bold;
+        color: $color-text-light;
+        flex-grow: 0;
+        flex-shrink: 0;
+        padding: 20px;
+        text-align: center;
+        width: 30%;
+    }
+}
 
 .header__responsive {
     display: none;
     cursor: pointer;
     width: $fs-h4;
     a {
-      text-decoration: none;
-      color: $color-text-light;
-  
+        text-decoration: none;
+        color: $color-text-light;
     }
-  }
-@include down(1280px){
-  .header__responsive{
-    display: block !important;
-  }
-  .header{
-    .header__navbar{
-      display: none;
+}
+@include down(1280px) {
+    .header__responsive {
+        display: block !important;
     }
-    .header__logo{
-      justify-self: center;
+    .header {
+        .header__navbar {
+            display: none;
+        }
+        .header__logo {
+            justify-self: center;
+        }
     }
-  }
-  .wrap{
-    .list{
-      &__item{
-        font-size: 10px !important;
-      }
+    .wrap {
+        .list {
+            &__item {
+                font-size: 10px !important;
+            }
+        }
     }
-  }
 }
 
-@include down(700px){
-  .header{
-    .header__icon{
-      a{
-        display: none;
-      }
-    }
-    .header__icon-cart{
-      display: block !important;
-    }
-    .header__logo{
-      a{
-        .logo-img{
-          height: 31px;
+@include down(700px) {
+    .header {
+        .header__icon {
+            a {
+                display: none;
+            }
         }
-      }
+        .header__icon-cart {
+            display: block !important;
+        }
+        .header__logo {
+            a {
+                .logo-img {
+                    height: 31px;
+                }
+            }
+        }
     }
-   
-  }
-  .wrap{
-    .list{
-      &__item{
-        font-size: 6px !important;
-      }
+    .wrap {
+        .list {
+            &__item {
+                font-size: 6px !important;
+            }
+        }
     }
-  }
 }
