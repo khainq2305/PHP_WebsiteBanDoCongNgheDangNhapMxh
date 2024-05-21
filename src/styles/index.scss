@@ -1,28 +1,27 @@
-// * thư viện
-@import "./vendors/bootstrap-5.3.3-dist/css/bootstrap.css";
+// * Fonts
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
-// * base, mixins, variables
-@import "./abstracts/variables";
-@import "./abstracts/mixins";
+* {
+    font-family: "Montserrat", sans-serif;
+  }
+
+// * thư viện
+
+@import "./vendors/bootstrap-5.3.3-dist/scss/bootstrap.scss";
+
+@import "./abstracts/";
 
 // * components
 @import "./components/button";
+@import "./components/product-card";
+@import "./components/carousel";
 
 // * layouts
-
+@import "./layouts/header";
 // * pages
 @import "./pages/home";
+@import "./pages/product2n";
 
-h1 {
-  color: red;
 
-  @include down(lg) {
-    color: blue;
-    font-size: $fs-body-2;
-  }
-
-  @include down(sm) {
-    color: gray;
-    font-size: $fs-2;
-  }
-}
+/* reset */
+@import "./base/reset";
