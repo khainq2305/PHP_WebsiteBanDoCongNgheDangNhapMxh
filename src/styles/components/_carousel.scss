@@ -34,6 +34,7 @@
     text-align: center;
     overflow: hidden;
     display: none;
+    // width: 100%;
 
     &:first-child {
         display: block;
@@ -49,6 +50,11 @@
         max-height: $h-fullscreen;
         object-fit: cover;
         min-height: 560px;
+
+        @media screen and (min-width: 1600px) {
+            width: 100%;
+            max-height: 730px;
+        }
     }
 
     .carousel-text {
@@ -101,6 +107,7 @@
     grid-template-columns: auto 1fr auto;
     padding: 2.215rem 8.25rem;
     width: $w-full;
+
     .menu {
         list-style-type: none;
         display: flex;
@@ -118,6 +125,7 @@
             svg {
                 width: 16px;
             }
+
             text-decoration: none;
             color: $color-text-light;
             font-weight: $fw-bold;
@@ -131,6 +139,7 @@
         align-items: center;
         font-size: $fs-h4;
         gap: $s-20px;
+
         svg {
             width: $fs-h4;
         }
@@ -150,6 +159,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+
     a {
         text-decoration: none;
         color: $color-text-dark;
@@ -168,6 +178,7 @@
     from {
         opacity: 0.8;
     }
+
     to {
         opacity: 1;
     }
@@ -177,6 +188,7 @@
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
@@ -204,6 +216,7 @@
             width: 100% !important;
         }
     }
+
     .carousel-wrapper__slide {
         width: $w-fullscreen;
     }
@@ -240,17 +253,29 @@
             padding-right: $s-40px;
             padding-left: $s-40px;
         }
+
         .carousel-text {
             span {
                 font-size: $fs-h3 !important;
             }
         }
+
         .icons {
-            display: none !important;
+
+            &__profile-icon,
+            &__search-icon {
+                display: none !important;
+            }
+
         }
 
         .logo-wrapper {
-            justify-self: flex-end;
+            justify-self: center;
+            max-width: 105px;
+
+            .logo {
+                width: 100%;
+            }
         }
     }
 }
