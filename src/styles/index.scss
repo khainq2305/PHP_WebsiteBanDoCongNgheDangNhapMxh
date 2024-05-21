@@ -1,4 +1,12 @@
+// * Fonts
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    font-family: "Montserrat", sans-serif;
+  }
+
 // * thư viện
+
 @import "./vendors/bootstrap-5.3.3-dist/scss/bootstrap.scss";
 
 @import "./abstracts/";
@@ -6,8 +14,14 @@
 // * components
 @import "./components/button";
 @import "./components/product-card";
+@import "./components/carousel";
 
 // * layouts
-
+@import "./layouts/header";
 // * pages
 @import "./pages/home";
+@import "./pages/product2n";
+
+
+/* reset */
+@import "./base/reset";
