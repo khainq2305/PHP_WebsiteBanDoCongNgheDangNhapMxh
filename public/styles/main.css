@@ -12137,70 +12137,6 @@ textarea.form-control-lg {
     justify-self: flex-end;
   }
 }
-.content-page {
-  min-width: 690px;
-  max-width: 690px;
-}
-.content-page p {
-  line-height: 1.6rem;
-  text-align: justify;
-}
-.content-page img {
-  width: 100%;
-}
-.content-page h1, .content-page .h1,
-.content-page h2,
-.content-page .h2,
-.content-page h3,
-.content-page .h3 {
-  text-align: center;
-}
-.content-page ul {
-  line-height: 1.6rem;
-  padding-left: 1rem;
-}
-.content-page ul li {
-  list-style-type: disc;
-}
-
-@media (max-width: 1199.8px) {
-  .content-page p {
-    font-size: 14px;
-  }
-  .content-page h2, .content-page .h2 {
-    font-size: 24px;
-  }
-  .content-page h1, .content-page .h1 {
-    font-size: 28px;
-  }
-  .content-page h3, .content-page .h3 {
-    font-size: 22px;
-  }
-}
-@media (max-width: 699.8px) {
-  .content-page {
-    padding: 2rem;
-    min-width: 100vw;
-  }
-  .content-page p {
-    font-size: 14px;
-  }
-  .content-page h2, .content-page .h2 {
-    font-size: 24px;
-  }
-  .content-page h1, .content-page .h1 {
-    font-size: 28px;
-  }
-  .content-page h3, .content-page .h3 {
-    font-size: 22px;
-  }
-}
-/* reset */
-* {
-  box-sizing: border-box;
-  font-family: "Montserrat", sans-serif;
-  margin: 0;
-  padding: 0;
 .header {
   position: sticky;
   top: 0;
@@ -12303,6 +12239,72 @@ textarea.form-control-lg {
   padding: 20px;
   text-align: center;
   width: 30%;
+}
+
+.content-page {
+  min-width: 690px;
+  max-width: 690px;
+}
+.content-page p {
+  line-height: 1.6rem;
+  text-align: justify;
+}
+.content-page img {
+  width: 100%;
+}
+.content-page h1, .content-page .h1,
+.content-page h2,
+.content-page .h2,
+.content-page h3,
+.content-page .h3 {
+  text-align: center;
+}
+.content-page ul {
+  line-height: 1.6rem;
+  padding-left: 1rem;
+}
+.content-page ul li {
+  list-style-type: disc;
+}
+
+@media (max-width: 1199.8px) {
+  .content-page p {
+    font-size: 14px;
+  }
+  .content-page h2, .content-page .h2 {
+    font-size: 24px;
+  }
+  .content-page h1, .content-page .h1 {
+    font-size: 28px;
+  }
+  .content-page h3, .content-page .h3 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 699.8px) {
+  .content-page {
+    padding: 2rem;
+    min-width: 100vw;
+  }
+  .content-page p {
+    font-size: 14px;
+  }
+  .content-page h2, .content-page .h2 {
+    font-size: 24px;
+  }
+  .content-page h1, .content-page .h1 {
+    font-size: 28px;
+  }
+  .content-page h3, .content-page .h3 {
+    font-size: 22px;
+  }
+}
+/* reset */
+* {
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+  margin: 0;
+  padding: 0;
 }
 
 /*# sourceMappingURL=main.css.map */
