@@ -1,15 +1,7 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-  <link rel="stylesheet" href="./../../../../public/styles/main.css">
-</head>
-<body>
-  
-
+  <?php
+include "../include/header.php";
+  ?>
   <section class="carousel-header">
     <div class="menu-responsive">
       <a href="" data-bs-toggle="offcanvas" data-bs-target="#responsive-menu" aria-controls="responsive-menu" style="width:22px">
@@ -140,5 +132,3 @@
 
   <script src="./../../../../public/assets/js/main-carousel.js"></script>
   <script src="./node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
-  </body>
-</html>
