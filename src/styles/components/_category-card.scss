@@ -1,0 +1,78 @@
+// .container {
+//   max-width: 100%;
+// }
+
+// .category-card {
+//   max-width: 100%;
+//   height: 492px;
+
+//   &__product {
+//     width: 100%;
+//     height: 8vw;
+//     display: grid;
+//     grid-template-columns: repeat(5, 1fr);
+//   }
+//   &__images {
+//     width: 100%;
+//   }
+//   &__image {
+//     width: 100%;
+//   }
+
+//   &__images {
+//     position: relative;
+//   }
+//   &__text {
+//     color: $color-text-dark;
+//     position: absolute;
+//     font-size: 23px;
+//     right: 8%;
+//     bottom: 5%;
+//     z-index: 1000;
+//   }
+// }
+
+//
+body {
+  margin: 2rem;
+}
+.category-card {
+  display: grid;
+  grid-template-columns: 20% 20% 20% 20% 20%;
+
+  &__product {
+    position: relative;
+    margin: 0.5em;
+  }
+  &__images {
+    img {
+      width: 100%;
+      transition: all 0.5s ease-in-out;
+    }
+  }
+
+  &__product:hover &__image {
+    transform: scale(1.1);
+  }
+
+  &__box {
+    position: absolute;
+    text-align: right;
+    width: 100%;
+    bottom: 0;
+    padding: 15% 0 0 0;
+    height: 50%;
+  }
+
+  &__box > img {
+    width: 18%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.3s;
+  }
+
+  &__box:hover > img {
+    opacity: 1;
+    visibility: visible;
+  }
+}
