@@ -3,13 +3,9 @@
 $color-primary-gray: #2727270d; 
 
 
-.container {
-    margin: 0 2.5rem 0 2.5rem;
-    padding: auto;
-
-}
-
 .brand {
+    margin: auto;
+    width: 90%;
     $padding-brand: 16px;
 
     &-title {
@@ -41,13 +37,12 @@ $color-primary-gray: #2727270d;
     }
 }
 
-@media screen and (max-width: 46.1875em) {
+@media screen and (max-width: 740px) {
     .brand {
         $padding-brand: 16px;
     
         &-title {
             font-size: 20px;
-            font-weight: 100;
         }
     
         &-card {

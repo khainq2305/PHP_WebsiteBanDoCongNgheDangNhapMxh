@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <main class="container">
+    <main class="brand-wrapper">
         <div class="brand">
             <h3 class="brand-title">
                 Các thương hiệu phân phối
