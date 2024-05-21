@@ -1,16 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="../../../../public/styles/main.css">
-
-</head>
 
 <body>
-    <main class="container">
+    <main class="categories">
         <div class="category-card">
             <div class="category-card__product">
                 <div class="category-card__images">
@@ -73,7 +63,3 @@
         </div>
 
     </main>
-
-</body>
-
-</html>
