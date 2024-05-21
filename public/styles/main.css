@@ -12006,6 +12006,7 @@ textarea.form-control-lg {
   display: grid;
   grid-template-columns: auto 1fr auto;
   padding: 2.215rem 8.25rem;
+  width: 100%;
 }
 .carousel-header .menu {
   list-style-type: none;
