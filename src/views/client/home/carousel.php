@@ -1,7 +1,4 @@
 
-  <?php
-include "../include/header.php";
-  ?>
   <section class="carousel-header">
     <div class="menu-responsive">
       <a href="" data-bs-toggle="offcanvas" data-bs-target="#responsive-menu" aria-controls="responsive-menu" style="width:22px">
