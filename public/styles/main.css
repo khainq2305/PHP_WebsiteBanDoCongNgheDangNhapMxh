@@ -5,6 +5,9 @@
   font-family: "Montserrat", sans-serif;
 }
 
+/* Variable */
+/* Width & height */
+/* Custom layout size */
 /*!
  * Bootstrap  v5.3.3 (https://getbootstrap.com/)
  * Copyright 2011-2024 The Bootstrap Authors
@@ -11850,8 +11853,6 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
-/* Width & height */
-/* Custom layout size */
 .product-card {
   width: 100%;
 }
@@ -12214,6 +12215,7 @@ textarea.form-control-lg {
 .header {
   position: sticky;
   top: 0;
+  z-index: 3;
 }
 
 .header__wapper {
@@ -12315,6 +12317,100 @@ textarea.form-control-lg {
   width: 30%;
 }
 
+footer ul li {
+  list-style-type: none;
+}
+
+.footer__block__list {
+  display: flex;
+}
+@media (max-width: 1023.8px) {
+  .footer__block__list .footer__none1 {
+    display: none;
+  }
+  .footer__block__list .footer__block {
+    width: 33%;
+  }
+}
+@media (max-width: 575.8px) {
+  .footer__block__list .footer__none2 {
+    display: none;
+  }
+  .footer__block__list .footer__block {
+    width: 45%;
+  }
+}
+
+.footer__block {
+  width: 25%;
+  padding: 3%;
+}
+.footer__block p {
+  line-height: 30px;
+  font-size: 1rem;
+}
+.footer__block a {
+  line-height: 30px;
+  font-size: 1rem;
+}
+
+.prose__form__input {
+  position: relative;
+  width: 100%;
+  height: 40px;
+}
+.prose__form__input__email {
+  width: 90%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 0.5px solid rgba(0, 0, 0, 0.295);
+}
+.prose__form__input__next {
+  background: rgba(0, 0, 0, 0.181);
+  border: 0px;
+  position: absolute;
+  right: 13%;
+  top: 15%;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+}
+
+.footer__wrapper {
+  width: 90%;
+  margin: 0px auto;
+  height: auto;
+}
+
+.footer__block__bold {
+  font-weight: bold;
+  font-size: 22px !important;
+}
+
+.footer__aside {
+  width: 100%;
+}
+.footer__aside__top {
+  padding-inline: 3%;
+}
+.footer__aside__top__media {
+  display: flex;
+}
+.footer__aside__top__media li {
+  margin: 20px;
+  font-size: 28px;
+}
+.footer__aside__bottom {
+  padding-inline: 3%;
+}
+.footer__aside__bottom p {
+  font-size: 28px;
+}
+
+.footer__bottom__logo img {
+  max-width: 450px;
+}
+
 .content-page {
   min-width: 690px;
   max-width: 690px;
@@ -12379,6 +12475,11 @@ textarea.form-control-lg {
   font-family: "Montserrat", sans-serif;
   margin: 0;
   padding: 0;
+  text-decoration: none;
+}
+* a {
+  text-decoration: none;
+  color: #1a1a1a;
 }
 
 /*# sourceMappingURL=main.css.map */
