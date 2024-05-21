@@ -12416,6 +12416,14 @@ textarea.form-control-lg {
   visibility: visible;
 }
 
+@media (max-width: 699.8px) {
+  .category-card {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .category-card__end {
+    display: none !important;
+  }
+}
 .container {
   margin: 0;
   width: 100%;
