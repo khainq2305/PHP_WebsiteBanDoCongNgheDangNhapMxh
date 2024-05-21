@@ -1,7 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product-card</title>
+  <link rel="stylesheet" href="../../../../public/styles/main.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<body>
   <section class="carousel-header">
     <div class="menu-responsive">
-      <a href="" data-bs-toggle="offcanvas" data-bs-target="#responsive-menu" aria-controls="responsive-menu" style="width:22px">
+      <a href="" data-bs-toggle="offcanvas" data-bs-target="#responsive-menu" aria-controls="responsive-menu"
+        style="width:22px">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
           class="w-6 h-6">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -9,7 +21,8 @@
       </a>
     </div>
     <div class="logo-wrapper">
-      <a href=""><img src="./../../../../public/assets/images/logoImg/Modern_Creative_Technology_Logo_1.png" class="logo"></a>
+      <a href=""><img src="./../../../../public/assets/images/logoImg/Modern_Creative_Technology_Logo_1.png"
+          class="logo"></a>
     </div>
     <ul class="menu">
       <li><a href="#" data-bs-toggle="offcanvas" data-bs-target="#product-off" aria-controls="product-off">Sản
@@ -66,7 +79,8 @@
         </div>
       </div>
       <div class="carousel-wrapper__slide fade-animation" style="display: none;">
-        <img src="./../../../../public/assets/images/carousel-img/arbiter-polar-65-neo-tokyo-2800px.webp" class="img-fluid">
+        <img src="./../../../../public/assets/images/carousel-img/arbiter-polar-65-neo-tokyo-2800px.webp"
+          class="img-fluid">
         <div class="carousel-text">
           <p>Bàn phím HE - Phiên bản Limited</p>
           <span>Arbiter Studio Polar 65 Neo Tokyo</span>
@@ -89,13 +103,13 @@
           <a><button>Xem thêm</button></a>
         </div>
       </div>
-        <div class="main-carousel-dots">
-          <span class="dot active" onclick="currentSlide(1)"></span>
-          <span class="dot" onclick="currentSlide(2)"></span>
-          <span class="dot" onclick="currentSlide(3)"></span>
-          <span class="dot" onclick="currentSlide(4)"></span>
-          <span class="dot" onclick="currentSlide(5)"></span>
-        </div>
+      <div class="main-carousel-dots">
+        <span class="dot active" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+        <span class="dot" onclick="currentSlide(5)"></span>
+      </div>
 
     </div>
   </section>
@@ -116,16 +130,16 @@
     </div>
   </div>
   <div class="offcanvas offcanvas-start" data-bs-backdrop="product-off" tabindex="-1" id="product-off"
-  aria-labelledby="staticBackdropLabel">
-  <div class="offcanvas-header">
-    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-  </div>
-  <div class="offcanvas-body">
-    <div class="offcanvas-inner">
-      <a href="">In ra danh mục</a>
+    aria-labelledby="staticBackdropLabel">
+    <div class="offcanvas-header">
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="offcanvas-inner">
+        <a href="">In ra danh mục</a>
+      </div>
     </div>
   </div>
-</div>
 
   <script src="./../../../../public/assets/js/main-carousel.js"></script>
   <script src="./node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
