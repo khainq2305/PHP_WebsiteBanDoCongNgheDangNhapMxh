@@ -1,0 +1,77 @@
+.rating-footer{
+    width: 100%;
+    margin: auto;
+
+    &-wrapper{
+        width: 80%;
+        height: 100vw;
+
+    }
+        &-display{
+            width: 80%;
+            padding: 3%;
+            text-align: center;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            &-span{
+                color:rgb(16, 109, 120);
+            }
+
+                &-logo1{
+                    padding: 15px;
+                }
+}
+
+.scroll-carousel{
+    width: 100%;
+    // display: flex;
+
+    &-section{
+        
+        display: flex;
+
+        width: 100%;
+    }
+
+        &-card{
+            width: 25%;
+            height: 9vw;
+            text-align: center;
+}
+        &-icon{
+            width:18%;
+            height: 4vw;
+            margin: auto;
+            padding-left:0.5%;
+            padding-top: 3.4%;
+            border-radius: 50%;
+            background-color:$color-primary;
+        }
+
+}
+
+
+
+
+
+svg{
+    width: 60%;
+    color: $color-text-light;
+    text-align: center;
+   
+}
+
+.img1{
+    width: 6.5%;
+}
+.img2{
+    padding-right: 2%;
+    width:15% ;
+}
+.scroll-carousel-section{
+    display: flex;
+}
