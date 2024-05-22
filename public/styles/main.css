@@ -12382,6 +12382,7 @@ textarea.form-control-lg {
 .category-card {
   display: grid;
   grid-template-columns: 20% 20% 20% 20% 20%;
+  cursor: pointer;
 }
 .category-card__product {
   position: relative;
@@ -12429,6 +12430,74 @@ textarea.form-control-lg {
   width: 100%;
   max-width: 1600px;
   padding: 0 12px;
+}
+
+.rating-footer {
+  width: 100%;
+  margin: auto;
+}
+.rating-footer-verified {
+  width: 70%;
+  margin: auto;
+}
+.rating-footer-wrapper {
+  width: fit-content;
+}
+.rating-footer-display {
+  width: 60%;
+  padding: 3%;
+  text-align: center;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rating-footer-span {
+  color: rgb(16, 109, 120);
+}
+.rating-footer-logo1 {
+  padding: 15px;
+}
+
+.scroll-carousel {
+  width: 100%;
+  margin-bottom: 6rem;
+}
+.scroll-carousel-section {
+  display: flex;
+  width: 100%;
+}
+.scroll-carousel-card {
+  width: 25%;
+  text-align: center;
+}
+.scroll-carousel-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 80px;
+  margin: auto;
+  border-radius: 50%;
+  background-color: #3e65a4;
+}
+.scroll-carousel-icon svg {
+  width: 60%;
+  color: #fff;
+  text-align: center;
+}
+
+.img1 {
+  width: 6.5%;
+}
+
+.img2 {
+  padding-right: 2%;
+  width: 15%;
+}
+
+.scroll-carousel-section {
+  display: flex;
 }
 
 header {
@@ -12578,6 +12647,7 @@ footer ul li {
 
 .footer__block__list {
   display: flex;
+  justify-content: space-between;
 }
 @media (max-width: 1023.8px) {
   .footer__block__list .footer__none1 {
@@ -12632,8 +12702,8 @@ footer ul li {
 }
 
 .footer__wrapper {
-  width: 90%;
-  margin: 0px auto;
+  width: 100%;
+  margin: 0px;
   height: auto;
 }
 
