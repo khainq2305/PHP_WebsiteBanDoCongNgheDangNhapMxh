@@ -44,6 +44,7 @@
 .category-card {
     display: grid;
     grid-template-columns: 20% 20% 20% 20% 20%;
+    cursor: pointer;
 
     &__product {
         position: relative;
