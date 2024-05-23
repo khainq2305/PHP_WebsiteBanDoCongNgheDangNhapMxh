@@ -1,6 +1,5 @@
 $color-primary-gray: #2727270d;
 
-
 .brand-wrapper {
     padding: 0 3rem 6rem;
 }
@@ -19,7 +18,6 @@ $color-primary-gray: #2727270d;
         display: grid;
         grid-template-columns: repeat(5, 1fr);
         grid-gap: 24px;
-
 
         &__item {
             display: flex;
