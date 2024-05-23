@@ -383,10 +383,11 @@
     margin-top: 1.8rem;
     margin-bottom: 1.8rem;
     display: flex;
+    padding-inline: 5%;
 
-    @include down(1600px) {
-        padding-inline: 20px;
-    }
+    // @include down(1600px) {
+    //     padding-inline: 20px;
+    // }
 }
 
 .product__buttons {

@@ -223,11 +223,8 @@
         gap: 1.2rem;
         margin-top: 1.8rem;
         margin-bottom: 1.8rem;
-
         display: flex;
-        @include down(#{$container-width}) {
-            padding-inline: 20px;
-        }
+        padding-inline: 5%;
     }
 
     &__buttons {

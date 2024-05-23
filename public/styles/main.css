@@ -12661,11 +12661,7 @@ textarea.form-control-lg {
   margin-top: 1.8rem;
   margin-bottom: 1.8rem;
   display: flex;
-}
-@media (max-width: 1600px-0.2px) {
-  .embla__controls {
-    padding-inline: 20px;
-  }
+  padding-inline: 5%;
 }
 .embla__buttons {
   width: 116px;
@@ -13051,11 +13047,7 @@ textarea.form-control-lg {
   margin-top: 1.8rem;
   margin-bottom: 1.8rem;
   display: flex;
-}
-@media (max-width: 1599.8px) {
-  .product__controls {
-    padding-inline: 20px;
-  }
+  padding-inline: 5%;
 }
 
 .product__buttons {
@@ -13400,11 +13392,7 @@ textarea.form-control-lg {
   margin-top: 1.8rem;
   margin-bottom: 1.8rem;
   display: flex;
-}
-@media (max-width: 1599.8px) {
-  .product2__controls {
-    padding-inline: 20px;
-  }
+  padding-inline: 5%;
 }
 
 .product2__buttons {
