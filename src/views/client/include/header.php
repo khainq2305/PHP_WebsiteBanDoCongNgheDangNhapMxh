@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bee Technova</title>
     <link rel="stylesheet" href="./../../../../public/styles/main.css">
-    <link rel="icon" type="image/x-icon" href="./../../../../public/assets/images/logoImg/Modern_Creative_Technology_Logo_1.png">
+    <link rel="icon" type="image/x-icon" href="./../../../../public/assets/images/logoImg/iconlogo.png">
 
 </head>
 
