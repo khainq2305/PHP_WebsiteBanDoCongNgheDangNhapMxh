@@ -7,6 +7,8 @@
     <title>Bee Technova</title>
     <link rel="stylesheet" href="./../../../../public/styles/main.css">
     <link rel="icon" type="image/x-icon" href="./../../../../public/assets/images/logoImg/iconlogo.png">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 </head>
 
