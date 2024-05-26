@@ -36,12 +36,14 @@
             <div class="carousel__pagination" id="product-carousel-pagination"></div>
             <div class="carousel__actions">
                 <div class="carousel__action carousel__action--prev">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
                     </svg>
                 </div>
                 <div class="carousel__action carousel__action--next">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
                     </svg>
                 </div>
@@ -54,18 +56,18 @@
     </script>
 
     <script>
-        new Swiper("#product-carousel", {
-            pagination: {
-                el: "#product-carousel-pagination",
-                type: "progressbar",
-            },
-            navigation: {
-                nextEl: ".carousel__action--next",
-                prevEl: ".carousel__action--prev"
-            },
-            slidesPerView: 3.25,
-            spaceBetween: 10
-        })
+    new Swiper("#product-carousel", {
+        pagination: {
+            el: "#product-carousel-pagination",
+            type: "progressbar",
+        },
+        navigation: {
+            nextEl: ".carousel__action--next",
+            prevEl: ".carousel__action--prev"
+        },
+        slidesPerView: 3.25,
+        spaceBetween: 10
+    });
     </script>
 </body>
 
