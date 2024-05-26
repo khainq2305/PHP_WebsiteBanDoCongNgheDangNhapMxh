@@ -44,6 +44,7 @@
 .category-card {
     display: grid;
     grid-template-columns: 20% 20% 20% 20% 20%;
+    cursor: pointer;
 
     &__product {
         position: relative;
@@ -60,7 +61,6 @@
     &__product:hover &__image {
         transform: scale(1.1);
     }
-
     &__box {
         position: absolute;
         text-align: right;

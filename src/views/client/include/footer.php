@@ -1,5 +1,5 @@
 <footer>
-    <section class="container_footer">
+    <section class="container_footer container" style="margin: auto">
         <div class="footer__wrapper">
             <div class="footer__block__list">
                 <div class="footer__block  footer__none2">

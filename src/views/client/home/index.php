@@ -6,5 +6,6 @@ include './brands.php';
 include './products.php';
 include './products2.php';
 include './hot-product.php';
+include './../include/rating-footer.php';
 include './../include/footer.php';
 ?>
