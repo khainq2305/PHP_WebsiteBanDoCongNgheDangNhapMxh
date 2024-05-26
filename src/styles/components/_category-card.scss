@@ -74,7 +74,7 @@
         font-weight: $fw-medium;
     }
 
-    &__box>img {
+    &__box > img {
         width: 18%;
         opacity: 0;
         visibility: hidden;
@@ -83,7 +83,7 @@
             visibility 0.3s;
     }
 
-    &__box:hover>img {
+    &__box:hover > img {
         opacity: 1;
         visibility: visible;
     }
