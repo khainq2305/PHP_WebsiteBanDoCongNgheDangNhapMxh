@@ -8,9 +8,9 @@
     <link rel="stylesheet" href="./../../../../public/styles/main.css">
     <link rel="icon" type="image/x-icon"
         href="./../../../../public/assets/images/logoImg/Modern_Creative_Technology_Logo_1.png">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://unpkg.com/embla-carousel/embla-carousel.umd.js"></script>
 </head>
 
@@ -40,7 +40,7 @@
             </ul>
         </div>
     </div>
-    <header>
+    <header class="header-main">
         <section class="header">
             <div class="header__responsive">
                 <a href="#" data-bs-toggle="offcanvas" data-bs-target="#responsive-header"
@@ -53,7 +53,7 @@
                 </a>
             </div>
             <div class="header__logo">
-                <a href="#">
+                <a href="">
                     <img class="logo-img"
                         src="../../../../public/assets/images/logoImg/Modern_Creative_Technology_Logo_1.png" alt="">
                 </a>
@@ -104,7 +104,7 @@
                             d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                     </svg>
                 </a>
-                <a href="#">
+                <a href="#" data-toggle="modal" data-target="#loginModal">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
                         stroke="currentColor" class="w-6 h-6">
                         <path stroke-linecap="round" stroke-linejoin="round"
