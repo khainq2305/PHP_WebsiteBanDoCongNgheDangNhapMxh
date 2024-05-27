@@ -1,16 +1,5 @@
 <?php
-include "../include/header.php"
-    ?>
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="./../../../../public/styles/main.css">
-
-</head>
+include '../include/header.php'; ?>
 
 <body>
     <section class="product-banner">
@@ -19,8 +8,7 @@ include "../include/header.php"
                 <img class="banner-default" src="../../../../public/assets/images/productImg/banner-imgnew.png" alt="">
                 <img class="banner-smphone" src="../../../../public/assets/images/productImg/banner-ressponsive.png"
                     alt="">
-                <img class="banner-tablet" src="../../../../public/assets/images/productImg/banner-tablet.png"
-                    alt="">
+                <img class="banner-tablet" src="../../../../public/assets/images/productImg/banner-tablet.png" alt="">
                 <div class="product-banner-content">
                     <h1>
                         <span>
@@ -62,6 +50,3 @@ include "../include/header.php"
                 </div>
             </div>
     </section>
-</body>
-
-</html>
