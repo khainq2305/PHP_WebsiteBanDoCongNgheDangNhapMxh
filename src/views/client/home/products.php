@@ -9,7 +9,7 @@
 
         <div class="product__container">
             <?php for ($i = 0; $i <= 10; $i++) {
-        echo '  <div class="product__slide">
+                echo '  <div class="product__slide">
         <div class="product__slide__image">
           <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700" alt="" class="product__slide__background">
         </div>
@@ -35,7 +35,7 @@
 
         </div>
       </div>';
-    } ?>
+            } ?>
         </div>
     </div>
 
