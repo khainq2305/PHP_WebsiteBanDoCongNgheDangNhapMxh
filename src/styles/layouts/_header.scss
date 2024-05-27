@@ -141,6 +141,7 @@ header {
 
 @include down(700px) {
     .header {
+        height: 80px;
         .header__icon {
             a {
                 display: none;
