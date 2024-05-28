@@ -14,8 +14,6 @@
     padding: 4rem 7.4rem;
 }
 
-
-
 .media-watch {
     cursor: pointer;
     max-width: 60px;
@@ -30,13 +28,7 @@
         object-fit: cover;
         max-width: 58px;
     }
-
-
-
 }
-
-
-
 
 .sr-only {
     width: 1px;
@@ -60,14 +52,14 @@
             font-size: $fs-h5;
         }
         svg {
-        color: #ffb74a;
-        fill: #ffb74a;
+            color: #ffb74a;
+            fill: #ffb74a;
         }
     }
 }
 
 .desc-body {
-    .main-desc{
+    .main-desc {
         .version {
             font-size: 0.875rem;
         }

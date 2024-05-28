@@ -32,11 +32,15 @@
 @import './layouts/header';
 @import './layouts/footer';
 
-// * pages
+// * pages/
 @import './pages/home';
 @import './pages/product2n';
+
+@import './pages/product';
+
 @import './pages/my-account';
 @import './pages/login';
+
 
 /* reset */
 @import './base/reset';
