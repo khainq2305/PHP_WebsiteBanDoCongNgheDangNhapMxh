@@ -24,6 +24,10 @@
 @import './components/products';
 @import './components/products2';
 @import './components/rating-footer';
+@import './components/change-password';
+@import './components/banner-product';
+
+
 
 // * layouts
 @import './layouts/header';
@@ -33,6 +37,15 @@
 @import './pages/home';
 @import './pages/product2n';
 @import './pages/product-detal';
+@import './pages/cart.scss';
+@import './pages/contact.scss';
+
+
+@import './pages/product';
+
+@import './pages/my-account';
+@import './pages/login';
+
 
 /* reset */
 @import './base/reset';

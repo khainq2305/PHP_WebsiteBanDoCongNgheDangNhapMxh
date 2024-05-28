@@ -129,3 +129,4 @@
         </div>
     </div>
 </div>
+<script src="./../../../../public/assets/js/header.js"></script>
