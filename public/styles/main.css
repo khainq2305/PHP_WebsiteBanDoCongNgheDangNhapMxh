@@ -13760,6 +13760,320 @@ body {
     color: #fff;
   }
 }
+.related {
+  width: 90%;
+  display: block;
+}
+.related-title h1, .related-title .h1 {
+  font-size: 35px;
+  font-weight: 500;
+}
+.related-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.related-card {
+  width: 100%;
+}
+.related-card__items {
+  height: 350px;
+  position: relative;
+  width: 100%;
+}
+.related-card__items:hover {
+  position: relative;
+}
+.related-card__items:hover a {
+  display: block;
+}
+.related-card__economize {
+  background-color: rgb(212, 81, 11);
+  color: white;
+  border-radius: 999px;
+  font-size: 13px;
+  padding: 5px;
+  position: absolute;
+  top: 20px;
+  z-index: 1000;
+}
+.related-card__button {
+  position: absolute;
+  bottom: 30px;
+  right: 0;
+}
+.related-card__button-item {
+  display: none;
+  color: white;
+  background-color: #1d2864;
+  text-decoration: none;
+  border: 1px solid #1d2864;
+  padding: 10px;
+  border-radius: 9999px;
+}
+.related-card__button-item:hover {
+  color: #1d2864;
+  background-color: rgba(255, 255, 255, 0);
+  text-decoration: none;
+  border: 2px solid #1d2864;
+  padding: 10px;
+  border-radius: 9999px;
+}
+.related-card__img {
+  display: flex;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+.related-card__img-item {
+  display: block;
+  width: 100%;
+  margin: auto;
+  object-fit: cover;
+  transition: all 1s;
+}
+.related-card__img-item:hover {
+  transform: scale(1.2);
+}
+.related-card__sub-title {
+  float: left;
+  width: 90%;
+}
+.related-card__sub-title h3, .related-card__sub-title .h3 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0;
+}
+.related-card__sub-evaluate {
+  width: 10%;
+  float: right;
+}
+.related-card__sub-price {
+  padding: 10px 0 10px 0;
+  clear: both;
+}
+.related-card__sub-price__item {
+  color: red;
+}
+.related-card__subImgs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5em;
+}
+.related-card__subImg img {
+  width: 100%;
+}
+.related-card .active {
+  border: 3px solid black;
+}
+
+@media screen and (max-width: 740px) {
+  .related {
+    width: 90%;
+    display: block;
+    margin: 0 auto;
+  }
+  .related-title h1, .related-title .h1 {
+    font-size: 35px;
+    font-weight: 500;
+  }
+  .related-cards {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 1.5rem;
+  }
+  .related-card {
+    width: 100%;
+  }
+  .related-card__items {
+    position: relative;
+  }
+  .related-card__items:hover {
+    position: relative;
+  }
+  .related-card__items:hover a {
+    display: block;
+  }
+  .related-card__economize {
+    background-color: rgb(212, 81, 11);
+    color: white;
+    border-radius: 999px;
+    font-size: 13px;
+    padding: 5px;
+    position: absolute;
+    top: 20px;
+    z-index: 1000;
+  }
+  .related-card__button {
+    position: absolute;
+    bottom: 30px;
+    right: 0;
+  }
+  .related-card__button-item {
+    display: none;
+    color: white;
+    background-color: #1d2864;
+    text-decoration: none;
+    border: 1px solid #1d2864;
+    padding: 10px;
+    border-radius: 9999px;
+  }
+  .related-card__button-item:hover {
+    color: #1d2864;
+    background-color: rgba(255, 255, 255, 0);
+    text-decoration: none;
+    border: 2px solid #1d2864;
+    padding: 10px;
+    border-radius: 9999px;
+  }
+  .related-card__img {
+    max-width: 300px;
+    overflow: hidden;
+  }
+  .related-card__img-item {
+    width: 100%;
+    object-fit: cover;
+    transition: all 1s;
+  }
+  .related-card__img-item:hover {
+    max-width: 100%;
+    transform: scale(1.2);
+  }
+  .related-card__sub-title {
+    float: left;
+    width: 90%;
+  }
+  .related-card__sub-title h3, .related-card__sub-title .h3 {
+    font-size: 15px;
+    font-weight: 650;
+    margin: 0;
+  }
+  .related-card__sub-evaluate {
+    width: 10%;
+    float: right;
+  }
+  .related-card__sub-price {
+    padding: 10px 0 10px 0;
+    clear: both;
+  }
+  .related-card__sub-price__item {
+    color: red;
+  }
+  .related-card__subImgs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5em;
+  }
+  .related-card__subImg img {
+    width: 100%;
+  }
+  .related-card .active {
+    border: 3px solid black;
+  }
+}
+@media screen and (min-width: 46.25em) and (max-width: 63.9375em) {
+  .related {
+    width: 90%;
+    display: block;
+    margin: 0 auto;
+  }
+  .related-title h1, .related-title .h1 {
+    font-size: 35px;
+    font-weight: 500;
+  }
+  .related-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .related-card {
+    width: 100%;
+  }
+  .related-card__items {
+    position: relative;
+  }
+  .related-card__items:hover {
+    position: relative;
+  }
+  .related-card__items:hover a {
+    display: block;
+  }
+  .related-card__economize {
+    background-color: rgb(212, 81, 11);
+    color: white;
+    border-radius: 999px;
+    font-size: 13px;
+    padding: 5px;
+    position: absolute;
+    top: 20px;
+    z-index: 1000;
+  }
+  .related-card__button {
+    position: absolute;
+    bottom: 30px;
+    right: 0;
+  }
+  .related-card__button-item {
+    display: none;
+    color: white;
+    background-color: #1d2864;
+    text-decoration: none;
+    border: 1px solid #1d2864;
+    padding: 10px;
+    border-radius: 9999px;
+  }
+  .related-card__button-item:hover {
+    color: #1d2864;
+    background-color: rgba(255, 255, 255, 0);
+    text-decoration: none;
+    border: 2px solid #1d2864;
+    padding: 10px;
+    border-radius: 9999px;
+  }
+  .related-card__img {
+    overflow: hidden;
+  }
+  .related-card__img-item {
+    width: 100%;
+    object-fit: cover;
+    transition: all 1s;
+  }
+  .related-card__img-item:hover {
+    max-width: 100%;
+    transform: scale(1.2);
+  }
+  .related-card__sub-title {
+    float: left;
+    width: 90%;
+  }
+  .related-card__sub-title h3, .related-card__sub-title .h3 {
+    font-size: 15px;
+    font-weight: 650;
+    margin: 0;
+  }
+  .related-card__sub-evaluate {
+    width: 10%;
+    float: right;
+  }
+  .related-card__sub-price {
+    padding: 10px 0 10px 0;
+    clear: both;
+  }
+  .related-card__sub-price__item {
+    color: red;
+  }
+  .related-card__subImgs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5em;
+  }
+  .related-card__subImg img {
+    width: 100%;
+  }
+  .related-card .active {
+    border: 3px solid black;
+  }
+}
 .header-main {
   position: sticky;
   top: 0;
