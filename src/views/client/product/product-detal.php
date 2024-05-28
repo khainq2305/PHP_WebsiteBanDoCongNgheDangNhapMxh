@@ -88,8 +88,8 @@
             <p>Size:XXL</p>
            
             <div class="product__info__buy__size" >
-                <p>Xl</p>
-                <p>XXl</p>
+                <button>Xl</button>
+                <button>XXl</button>
             </div>
             <p>Số lượng:</p>
             <div class="product__info__buy__quantity">
