@@ -34,8 +34,7 @@ function slideShow(index) {
     if (index < 1) {
         slideIndex = carousel.length
     }
-    console.log(carousel.length)
-    console.log(index)
+
     carousel[slideIndex - 1].style.display = 'block'
     dot[slideIndex - 1].classList.add('active')
 }

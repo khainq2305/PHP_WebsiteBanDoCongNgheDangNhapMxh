@@ -6,14 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bee Technova</title>
     <link rel="stylesheet" href="./../../../../public/styles/main.css">
-    <link rel="icon" type="image/x-icon" href="./../../../../public/assets/images/logoImg/iconlogo.png">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-
+    <link rel="icon" type="image/x-icon"
+        href="./../../../../public/assets/images/logoImg/Modern_Creative_Technology_Logo_1.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://unpkg.com/embla-carousel/embla-carousel.umd.js"></script>
 </head>
 
 <body>
-    <div class="wrap wrap--logobar" id="containerElem">
+    <!-- <div class="wrap wrap--logobar" id="containerElem">
         <ul class="list" id="list">
             <li class="list__item">Bảo hành nhanh chóng</li>
             <li class="list__item">Miễn phí giao hàng đơn từ 1.000.000đ</li>
@@ -21,11 +23,28 @@
             <li class="list__item">Hỗ trợ trả góp 0%</li>
             <li class="list__item">Giao hàng siêu tốc</li>
         </ul>
+    </div> -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <ul id="marquee-list">
+                <li>Bảo hành nhanh chóng</li>
+                <li>Miễn phí giao hàng đơn từ 1.000.000đ</li>
+                <li>MIễn phí quẹt thẻ</li>
+                <li>Hỗ trợ trả góp 0%</li>
+            </ul>
+            <ul id="marquee-list-clone">
+                <li>Bảo hành nhanh chóng</li>
+                <li>Miễn phí giao hàng đơn từ 1.000.000đ</li>
+                <li>MIễn phí quẹt thẻ</li>
+                <li>Hỗ trợ trả góp 0%</li>
+            </ul>
+        </div>
     </div>
-    <header>
+    <header class="header-main">
         <section class="header">
             <div class="header__responsive">
-                <a href="#" data-bs-toggle="offcanvas" data-bs-target="#responsive-header" aria-controls="responsive-header">
+                <a href="#" data-bs-toggle="offcanvas" data-bs-target="#responsive-header"
+                    aria-controls="responsive-header">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
                         stroke="currentColor" class="w-6 h-6">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -34,8 +53,9 @@
                 </a>
             </div>
             <div class="header__logo">
-                <a href="#">
-                    <img class="logo-img" src="../../../../public/assets/images/logoImg/Modern_Creative_Technology_Logo_1.png" alt="">
+                <a href="">
+                    <img class="logo-img"
+                        src="../../../../public/assets/images/logoImg/Modern_Creative_Technology_Logo_1.png" alt="">
                 </a>
             </div>
             <nav class="header__navbar">
@@ -44,9 +64,9 @@
                         <a href="#">
                             Sản phẩm
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="w-6 h-6">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-                        </svg>
+                                stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                            </svg>
                         </a>
                     </li>
                     <li>
@@ -84,7 +104,7 @@
                             d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                     </svg>
                 </a>
-                <a href="#">
+                <a href="#" data-toggle="modal" data-target="#loginModal">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
                         stroke="currentColor" class="w-6 h-6">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -101,4 +121,3 @@
             </div>
         </section>
     </header>
-    <script src="../../../../public/assets/js/topbar.js"></script>

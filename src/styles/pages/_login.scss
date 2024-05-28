@@ -1,0 +1,46 @@
+.form-wrapper {
+    max-width: 630px;
+    margin: auto;
+    background-color: #2727270D;
+    padding: 3.5rem 4rem;
+    margin-top: 40px;
+    border-radius: 12px;
+}
+
+#loginForm {
+    max-width: 430px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+
+    .login-btn {
+        border: none;
+        margin-top: 35px;
+        margin-bottom: 26px;
+        background-color: $color-secondary;
+        width: 100%;
+        border-radius: 3.75rem;
+        padding: 17.2px 2.5rem;
+        color: $color-text-light;
+        font-weight: $fw-bold;
+    }
+
+    .media-login{
+        margin-top: 1rem;
+        .social-icon {
+            margin: auto;
+            width: 40%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            img{
+                cursor: pointer;
+                max-width: 75px;
+                max-height: 75px;
+            }
+    
+        }
+    }
+    
+}

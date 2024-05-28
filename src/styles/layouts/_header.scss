@@ -1,8 +1,13 @@
-header {
+.header-main {
     position: sticky;
     top: 0;
     z-index: 3;
+    width: 100%;
+    transition: transform 0.3s, opacity 0.3s;
+    transform: translateY(0);
 }
+
+
 .header {
     background-color: $color-secondary;
 
@@ -69,44 +74,46 @@ header {
     }
 }
 
-.wrap {
-    margin: 0 auto;
+.marquee-container {
     width: 100%;
-
-    &--text {
-        margin-bottom: 50px;
-        padding: 0 50px;
-        text-align: center;
-    }
-    &--logobar {
-        background-color: #1a1a1a;
-        height: 50px;
-        overflow: hidden;
-        position: relative;
-    }
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+    position: relative;
+    background: #f0f0f0;
+    padding: 10px 0;
+    background: $color-text-dark;
 }
 
-.list {
+.marquee-content {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 20s linear infinite;
+}
+
+.marquee-content ul {
+    display: inline-flex;
     list-style: none;
-    display: flex;
     margin: 0;
     padding: 0;
-    position: absolute;
-    width: 100%;
-    margin-left: 0;
-
-    &__item {
-        font-size: $fs-small;
-        font-weight: $fw-bold;
-        color: $color-text-light;
-        flex-grow: 0;
-        flex-shrink: 0;
-        padding: 20px;
-        text-align: center;
-        width: 30%;
-    }
 }
 
+.marquee-content li {
+    color: $color-text-light;
+    display: inline-block;
+    font-weight: $fw-bold;
+    margin-right: 6rem;
+    font-size: 12px;
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
 .header__responsive {
     display: none;
     cursor: pointer;
@@ -139,6 +146,7 @@ header {
 
 @include down(700px) {
     .header {
+        height: 80px;
         .header__icon {
             a {
                 display: none;
