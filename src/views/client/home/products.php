@@ -7,7 +7,7 @@
 <div class="product">
     <div class="product__viewport">
 
-        <div class="product__container">
+        <div class="products__container">
             <?php for ($i = 0; $i <= 10; $i++) {
                 echo '  <div class="product__slide">
         <div class="product__slide__image">
