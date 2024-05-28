@@ -28,6 +28,7 @@
 @import './components/banner-product';
 
 
+
 // * layouts
 @import './layouts/header';
 @import './layouts/footer';
@@ -35,6 +36,9 @@
 // * pages/
 @import './pages/home';
 @import './pages/product2n';
+@import './pages/cart.scss';
+@import './pages/contact.scss';
+
 
 @import './pages/product';
 
