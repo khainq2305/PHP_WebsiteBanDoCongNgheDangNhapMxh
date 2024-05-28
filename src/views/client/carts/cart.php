@@ -16,11 +16,13 @@ include './../include/header.php';
                 <table class="cart__table">
                     <tr class="cart__product">
                         <td>
-                            <img class="cart__product-image" src="../../../../public/assets/images/Ban-phim-co.jpg" alt="Chuột không dây siêu nhẹ Lamzu Atlantis Mini Pro - Hỗ trợ 4KHz">
+                            <img class="cart__product-image" src="../../../../public/assets/images/Ban-phim-co.jpg"
+                                alt="Chuột không dây siêu nhẹ Lamzu Atlantis Mini Pro - Hỗ trợ 4KHz">
                         </td>
                         <td>
                             <div class="cart__product-details">
-                                <h2 class="cart__product-name">Chuột không dây siêu nhẹ Lamzu Atlantis Mini Pro - Hỗ trợ 4KHz</h2>
+                                <h2 class="cart__product-name">Chuột không dây siêu nhẹ Lamzu Atlantis Mini Pro - Hỗ trợ
+                                    4KHz</h2>
                                 <p class="cart__product-price">2.750.000₫</p>
                                 <p class="cart__product-description">Black (đi kèm receiver 4KHz)</p>
                             </div>
@@ -34,11 +36,13 @@ include './../include/header.php';
                     </tr>
                     <tr class="cart__product">
                         <td>
-                            <img class="cart__product-image" src="../../../../public/assets/images/Ban-phim-co.jpg" alt="Chuột không dây siêu nhẹ Lamzu Atlantis Mini Pro - Hỗ trợ 4KHz">
+                            <img class="cart__product-image" src="../../../../public/assets/images/Ban-phim-co.jpg"
+                                alt="Chuột không dây siêu nhẹ Lamzu Atlantis Mini Pro - Hỗ trợ 4KHz">
                         </td>
                         <td>
                             <div class="cart__product-details">
-                                <h2 class="cart__product-name">Chuột không dây siêu nhẹ Lamzu Atlantis Mini Pro - Hỗ trợ 4KHz</h2>
+                                <h2 class="cart__product-name">Chuột không dây siêu nhẹ Lamzu Atlantis Mini Pro - Hỗ trợ
+                                    4KHz</h2>
                                 <p class="cart__product-price">2.750.000₫</p>
                                 <p class="cart__product-description">Black (đi kèm receiver 4KHz)</p>
                             </div>

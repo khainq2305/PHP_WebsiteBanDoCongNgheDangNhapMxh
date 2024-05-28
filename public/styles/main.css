@@ -14101,6 +14101,15 @@ body {
   color: rgba(39, 39, 39, 0.7019607843);
   font-size: 1.2;
 }
+.cart__summary-remarks {
+  resize: none;
+  padding: 0.5rem;
+  border-radius: 10px;
+}
+.cart__summary-button {
+  border: 1px solid #272727;
+  border-radius: 3px;
+}
 
 * {
   box-sizing: border-box;
