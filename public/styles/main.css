@@ -13540,6 +13540,230 @@ textarea.form-control-lg {
   display: flex;
 }
 
+
+
+.account {
+  padding: 32px;
+}
+.account .container-fluid .account-sidebar-title, .account .container-sm .account-sidebar-title, .account .container-md .account-sidebar-title, .account .container-lg .account-sidebar-title, .account .container-xl .account-sidebar-title, .account .container-xxl .account-sidebar-title {
+  background-color: #f2f2f2;
+  height: 100px;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+.account .container-fluid .account-sidebar-title p, .account .container-sm .account-sidebar-title p, .account .container-md .account-sidebar-title p, .account .container-lg .account-sidebar-title p, .account .container-xl .account-sidebar-title p, .account .container-xxl .account-sidebar-title p {
+  font-size: 28px;
+  font-weight: 700;
+}
+.account .container-fluid .account-sidebar-main, .account .container-sm .account-sidebar-main, .account .container-md .account-sidebar-main, .account .container-lg .account-sidebar-main, .account .container-xl .account-sidebar-main, .account .container-xxl .account-sidebar-main {
+  height: 400px;
+  background-color: #f2f2f2;
+}
+.account .container-fluid .account-sidebar-main ul, .account .container-sm .account-sidebar-main ul, .account .container-md .account-sidebar-main ul, .account .container-lg .account-sidebar-main ul, .account .container-xl .account-sidebar-main ul, .account .container-xxl .account-sidebar-main ul {
+  padding-top: 12px;
+}
+.account .container-fluid .account-sidebar-main ul li, .account .container-sm .account-sidebar-main ul li, .account .container-md .account-sidebar-main ul li, .account .container-lg .account-sidebar-main ul li, .account .container-xl .account-sidebar-main ul li, .account .container-xxl .account-sidebar-main ul li {
+  margin-top: 12px;
+  padding: 12px;
+  list-style: none;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  font-weight: 500;
+  gap: 12px;
+}
+.account .container-fluid .account-sidebar-main ul li svg, .account .container-sm .account-sidebar-main ul li svg, .account .container-md .account-sidebar-main ul li svg, .account .container-lg .account-sidebar-main ul li svg, .account .container-xl .account-sidebar-main ul li svg, .account .container-xxl .account-sidebar-main ul li svg {
+  width: 30px;
+}
+.account .container-fluid .account-sidebar-main ul li a, .account .container-sm .account-sidebar-main ul li a, .account .container-md .account-sidebar-main ul li a, .account .container-lg .account-sidebar-main ul li a, .account .container-xl .account-sidebar-main ul li a, .account .container-xxl .account-sidebar-main ul li a {
+  display: flex;
+  font-size: 16px;
+  text-decoration: none;
+  color: inherit;
+  align-items: center;
+  width: 100%;
+}
+.account .container-fluid .account-sidebar-main ul li:hover, .account .container-sm .account-sidebar-main ul li:hover, .account .container-md .account-sidebar-main ul li:hover, .account .container-lg .account-sidebar-main ul li:hover, .account .container-xl .account-sidebar-main ul li:hover, .account .container-xxl .account-sidebar-main ul li:hover {
+  margin-right: 32px;
+  background-color: white;
+}
+.account .container-fluid .change-password, .account .container-sm .change-password, .account .container-md .change-password, .account .container-lg .change-password, .account .container-xl .change-password, .account .container-xxl .change-password {
+  padding-left: 80px;
+}
+.account .container-fluid .change-password-title p, .account .container-sm .change-password-title p, .account .container-md .change-password-title p, .account .container-lg .change-password-title p, .account .container-xl .change-password-title p, .account .container-xxl .change-password-title p {
+  font-size: 28px;
+  font-weight: 700;
+}
+.account .container-fluid .change-password-form .form-group, .account .container-sm .change-password-form .form-group, .account .container-md .change-password-form .form-group, .account .container-lg .change-password-form .form-group, .account .container-xl .change-password-form .form-group, .account .container-xxl .change-password-form .form-group {
+  padding: 12px 0px;
+}
+.account .container-fluid .change-password-form .form-group .form-label, .account .container-sm .change-password-form .form-group .form-label, .account .container-md .change-password-form .form-group .form-label, .account .container-lg .change-password-form .form-group .form-label, .account .container-xl .change-password-form .form-group .form-label, .account .container-xxl .change-password-form .form-group .form-label {
+  font-weight: 500;
+}
+
+=======
+body {
+  height: 5000px;
+}
+
+.product-banner-img .banner-default {
+  width: 100%;
+}
+.product-banner-img .banner-smphone {
+  display: none;
+  width: 100%;
+}
+.product-banner-img .banner-tablet {
+  display: none;
+  width: 100%;
+}
+.product-banner-img .product-banner-content {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 362.5px;
+  left: 48px;
+  max-width: 780px;
+  max-height: 330px;
+  display: grid;
+  grid-template-columns: 740px;
+  grid-template-rows: 63.9974px 201.589px;
+  border-radius: 10px;
+  background-color: #1a1a1a;
+  color: #fff;
+  padding: 20px;
+  gap: 12px;
+}
+.product-banner-img .product-banner-content-prose p a {
+  color: #fff;
+}
+.product-banner-img .product-banner-collection {
+  display: block;
+  width: 320px;
+  position: absolute;
+  top: 700px;
+  right: 48px;
+}
+.product-banner-img .product-banner-collection-title {
+  border-radius: 5px;
+  margin-left: 50%;
+  margin-bottom: 0px;
+  padding: 6px;
+  padding-left: 20px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  width: 160px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.product-banner-img .product-banner-collection-img {
+  background: rgba(88, 88, 89, 0.5);
+  border-radius: 5px;
+  display: flex;
+  padding: 12px 12px;
+  align-items: center;
+  justify-content: center;
+}
+.product-banner-img .product-banner-collection-img img {
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+}
+.product-banner-img .product-banner-collection-info {
+  padding: 6px 12px;
+  align-items: center;
+  justify-content: center;
+}
+.product-banner-img .product-banner-collection-info .info-2 span {
+  color: #fff;
+  font-size: 14px;
+  display: flex;
+  font-weight: 700;
+}
+.product-banner-img .product-banner-collection-info .info-2 p {
+  margin: 0px;
+  color: #fff;
+}
+
+@media (max-width: 1279.8px) {
+  .product-banner .banner-tablet {
+    display: block;
+  }
+  .product-banner .banner-default {
+    display: none;
+  }
+  .product-banner .product-banner-collection {
+    display: none;
+  }
+  .product-banner .product-banner-content {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 362.5px;
+    left: 48px;
+    max-width: 800px;
+    max-height: 280px;
+    display: grid;
+    flex-direction: column;
+    grid-template-columns: 760px;
+    grid-template-rows: 58.9974px 201.589px;
+    border-radius: 10px;
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 20px;
+    gap: 12px;
+  }
+  .product-banner .product-banner-content h1 span, .product-banner .product-banner-content .h1 span {
+    font-size: 40px;
+  }
+  .product-banner .product-banner-content-prose p {
+    font-size: 14px;
+  }
+  .product-banner .product-banner-content-prose p a {
+    color: #fff;
+  }
+}
+@media (max-width: 699.8px) {
+  .product-banner .banner-tablet {
+    display: none;
+  }
+  .product-banner .banner-smphone {
+    display: block;
+  }
+  .product-banner .product-banner-collection {
+    display: none;
+  }
+  .product-banner .product-banner-content {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 480px;
+    left: 24px;
+    text-align: center;
+    max-width: 544px;
+    max-height: 240px;
+    display: grid;
+    grid-template-columns: 500px;
+    grid-template-rows: 40.9974px 100.589px;
+    border-radius: 10px;
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 20px;
+    gap: 12px;
+  }
+  .product-banner .product-banner-content h1 span, .product-banner .product-banner-content .h1 span {
+    font-size: 28px;
+  }
+  .product-banner .product-banner-content-prose p {
+    font-size: 12px;
+  }
+  .product-banner .product-banner-content-prose p a {
+    color: #fff;
+  }
+}
+
 header {
   position: sticky;
   top: 0;
@@ -13665,6 +13889,11 @@ header {
   }
 }
 @media (max-width: 699.8px) {
+
+  .header {
+    height: 80px;
+  }
+
   .header .header__icon a {
     display: none;
   }
@@ -13834,6 +14063,7 @@ footer ul li {
     font-size: 22px;
   }
 }
+
 * {
   box-sizing: border-box;
   font-family: "Montserrat", sans-serif;
@@ -13984,6 +14214,66 @@ footer ul li {
   width: 100%;
   height: 55px;
 }
+
+
+
+.account {
+  padding: 32px;
+}
+.account .container-fluid .account-sidebar-title, .account .container-sm .account-sidebar-title, .account .container-md .account-sidebar-title, .account .container-lg .account-sidebar-title, .account .container-xl .account-sidebar-title, .account .container-xxl .account-sidebar-title {
+  background-color: #f2f2f2;
+  height: 100px;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+.account .container-fluid .account-sidebar-title p, .account .container-sm .account-sidebar-title p, .account .container-md .account-sidebar-title p, .account .container-lg .account-sidebar-title p, .account .container-xl .account-sidebar-title p, .account .container-xxl .account-sidebar-title p {
+  font-size: 28px;
+  font-weight: 700;
+}
+.account .container-fluid .account-sidebar-main, .account .container-sm .account-sidebar-main, .account .container-md .account-sidebar-main, .account .container-lg .account-sidebar-main, .account .container-xl .account-sidebar-main, .account .container-xxl .account-sidebar-main {
+  height: 400px;
+  background-color: #f2f2f2;
+}
+.account .container-fluid .account-sidebar-main ul, .account .container-sm .account-sidebar-main ul, .account .container-md .account-sidebar-main ul, .account .container-lg .account-sidebar-main ul, .account .container-xl .account-sidebar-main ul, .account .container-xxl .account-sidebar-main ul {
+  padding-top: 12px;
+}
+.account .container-fluid .account-sidebar-main ul li, .account .container-sm .account-sidebar-main ul li, .account .container-md .account-sidebar-main ul li, .account .container-lg .account-sidebar-main ul li, .account .container-xl .account-sidebar-main ul li, .account .container-xxl .account-sidebar-main ul li {
+  margin-top: 12px;
+  padding: 12px;
+  list-style: none;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  font-weight: 500;
+  gap: 12px;
+}
+.account .container-fluid .account-sidebar-main ul li svg, .account .container-sm .account-sidebar-main ul li svg, .account .container-md .account-sidebar-main ul li svg, .account .container-lg .account-sidebar-main ul li svg, .account .container-xl .account-sidebar-main ul li svg, .account .container-xxl .account-sidebar-main ul li svg {
+  width: 30px;
+}
+.account .container-fluid .account-sidebar-main ul li a, .account .container-sm .account-sidebar-main ul li a, .account .container-md .account-sidebar-main ul li a, .account .container-lg .account-sidebar-main ul li a, .account .container-xl .account-sidebar-main ul li a, .account .container-xxl .account-sidebar-main ul li a {
+  font-size: 16px;
+  text-decoration: none;
+}
+.account .container-fluid .account-sidebar-main ul li:hover, .account .container-sm .account-sidebar-main ul li:hover, .account .container-md .account-sidebar-main ul li:hover, .account .container-lg .account-sidebar-main ul li:hover, .account .container-xl .account-sidebar-main ul li:hover, .account .container-xxl .account-sidebar-main ul li:hover {
+  margin-right: 32px;
+  background-color: white;
+}
+.account .container-fluid .account-info, .account .container-sm .account-info, .account .container-md .account-info, .account .container-lg .account-info, .account .container-xl .account-info, .account .container-xxl .account-info {
+  padding-left: 80px;
+}
+.account .container-fluid .account-info-title p, .account .container-sm .account-info-title p, .account .container-md .account-info-title p, .account .container-lg .account-info-title p, .account .container-xl .account-info-title p, .account .container-xxl .account-info-title p {
+  font-size: 28px;
+  font-weight: 700;
+}
+.account .container-fluid .account-info-form .form-group, .account .container-sm .account-info-form .form-group, .account .container-md .account-info-form .form-group, .account .container-lg .account-info-form .form-group, .account .container-xl .account-info-form .form-group, .account .container-xxl .account-info-form .form-group {
+  padding: 12px 0px;
+}
+.account .container-fluid .account-info-form .form-group .form-label, .account .container-sm .account-info-form .form-group .form-label, .account .container-md .account-info-form .form-group .form-label, .account .container-lg .account-info-form .form-group .form-label, .account .container-xl .account-info-form .form-group .form-label, .account .container-xxl .account-info-form .form-group .form-label {
+  font-weight: 500;
+}
+
 
 /* reset */
 * {
