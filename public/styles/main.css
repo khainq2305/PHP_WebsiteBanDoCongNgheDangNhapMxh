@@ -13857,10 +13857,55 @@ footer ul li {
 
 .product__container {
   margin: 0px auto;
-  width: 1400px;
+  max-width: 1400px;
   display: flex;
   height: auto;
   padding: 2%;
+}
+@media (max-width: 1599.8px) {
+  .product__container {
+    max-width: 1400px;
+  }
+}
+@media (max-width: 1199.8px) {
+  .product__container {
+    max-width: 1100px;
+  }
+}
+@media (max-width: 1023.8px) {
+  .product__container {
+    max-width: 1000px;
+  }
+}
+@media (max-width: 991.8px) {
+  .product__container {
+    display: block;
+    padding: 5%;
+  }
+}
+@media (max-width: 767.8px) {
+  .product__container {
+    max-width: 700px;
+    padding: 2%;
+  }
+}
+@media (max-width: 575.8px) {
+  .product__container {
+    max-width: 500px;
+    padding: 2%;
+  }
+  .product__container .product__main-carousel-ids {
+    display: none;
+  }
+}
+@media (max-width: 479.8px) {
+  .product__container {
+    max-width: 400px;
+    padding: 2%;
+  }
+  .product__container .product__main-carousel-ids {
+    display: none;
+  }
 }
 
 .product__carousel {
@@ -13868,9 +13913,14 @@ footer ul li {
   display: flex;
   gap: 30px;
 }
+@media (max-width: 991.8px) {
+  .product__carousel {
+    width: 100%;
+  }
+}
 
 .product__carousel-wrapper {
-  width: 600px;
+  max-width: 600px;
   border-radius: 10px;
 }
 
@@ -13890,9 +13940,14 @@ footer ul li {
 }
 
 .product__info {
-  width: 45%;
+  max-width: 45%;
   height: max-content;
   padding-left: 20px;
+}
+@media (max-width: 991.8px) {
+  .product__info {
+    max-width: 100%;
+  }
 }
 .product__info__vendor a {
   font-size: 30px;
@@ -13937,20 +13992,20 @@ footer ul li {
 .product__info__buy__size {
   display: flex;
 }
-.product__info__buy__size p {
+.product__info__buy__size button {
   display: flex;
   justify-content: center;
   align-items: center;
   margin-inline: 10px;
   width: 70px;
   height: 45px;
-  border-radius: 20px;
+  border-radius: 30px;
   border: 2px solid rgba(38, 38, 38, 0.3450980392);
 }
 .product__info__buy__quantity {
   width: 150px;
   height: 45px;
-  border-radius: 20px;
+  border-radius: 30px;
   border: 2px solid black;
   display: flex;
   margin-bottom: 10px;
@@ -13975,14 +14030,17 @@ footer ul li {
   background-color: #ffffff;
 }
 .product__info__buy__button {
-  border-radius: 20px;
-  border: 2px solid black;
+  border-radius: 30px;
+  border: 2px solid #3c619e;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #ffffff;
-  width: 100%;
+  background-color: #3c619e;
+  width: 80%;
   height: 55px;
+}
+.product__info__buy__button:hover {
+  background-color: #ffffff;
 }
 
 /* reset */
