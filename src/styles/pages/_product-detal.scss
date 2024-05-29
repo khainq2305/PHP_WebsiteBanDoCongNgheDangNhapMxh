@@ -1,0 +1,194 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+}
+
+.product__carousel-wrapper__slide {
+    display: none;
+    img {
+        width: 100%;
+        border-radius: 10px;
+        //   animation: fadeIn 0.5s ease-in-out;
+        transition: opacity 2s ease-in;
+    }
+}
+
+.product__active {
+    background-color: #000;
+}
+
+.product__container {
+    margin: 0px auto;
+    max-width: 1400px;
+    display: flex;
+    height: auto;
+    padding: 2%;
+    @include down(1600px) {
+        max-width: 1400px;
+    }
+    @include down(2xl) {
+        max-width: 1100px;
+    }
+    @include down(xl) {
+        max-width: 1000px;
+    }
+    @include down(lg) {
+        display: block;
+        padding: 5%;
+    }
+    @include down(md) {
+        max-width: 700px;
+    padding: 2%;
+}
+    @include down(sm) {
+        max-width: 500px;
+    padding: 2%;
+    .product__main-carousel-ids {
+        display: none;
+     }
+}
+    @include down(xs) {
+        max-width: 400px;
+         padding: 2%;
+         .product__main-carousel-ids {
+            display: none;
+         }
+}
+}
+
+.product__carousel {
+    width: 55%;
+    display: flex;
+    gap: 30px;
+    @include down(lg) {
+        width: 100%;
+    }
+}
+
+.product__carousel-wrapper {
+    max-width: 600px;
+    border-radius: 10px;
+}
+
+.product__main-carousel-ids {
+    width: 100px;
+    button {
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
+        margin: 10px;
+        border: 0px;
+    }
+    img {
+        border-radius: 10px;
+        width: 100%;
+    }
+}
+
+.product__info {
+    max-width: 45%;
+    // background-color: red;
+    height: max-content;
+    padding-left: 20px;
+    @include down(lg) {
+        max-width: 100%;
+    }
+    &__vendor {
+        a {
+            font-size: 30px;
+        }
+    }
+    h3 {
+        margin-block: 20px;
+    }
+    h4 {
+        font-size: $fs-h2;
+        margin-block: 20px;
+    }
+    &__text {
+        color: $color-text-price;
+        font-size: 28px;
+        font-weight: bold;
+    }
+    ul {
+        display: grid;
+        row-gap: 10px;
+    }
+    li {
+        font-size: 18px;
+    }
+    &__buy {
+        padding-inline: 10px;
+        width: 100%;
+        height: max-content;
+        &__color {
+            display: flex;
+        }
+        &__img {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            margin-inline: 10px;
+            img {
+                width: 100%;
+                border-radius: 10px;
+            }
+        }
+        &__size {
+            display: flex;
+            button {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-inline: 10px;
+                width: 70px;
+                height: 45px;
+                border-radius: 30px;
+                border: 2px solid $color-text-gray;
+            }
+        }
+        &__quantity {
+            width: 150px;
+            height: 45px;
+            border-radius: 30px;
+            border: 2px solid black;
+            display: flex;
+            margin-bottom: 10px;
+            p {
+                width: 33.33%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 0px;
+            }
+        }
+        &__button-l {
+            width: 33.33%;
+            border-radius: 50%;
+            border: 0px;
+            background-color: #ffffff;
+        }
+        &__button-r {
+            width: 33.33%;
+            border-radius: 50%;
+            border: 0px;
+            background-color: #ffffff;
+        }
+        &__button {
+            border-radius: 30px;
+            border: 2px solid #3c619e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #3c619e;
+            width: 80%;
+            height: 55px;
+            &:hover {
+                background-color: #ffffff;
+            }
+        }
+    }
+}

@@ -25,14 +25,24 @@
 @import './components/products2';
 @import './components/rating-footer';
 @import './components/products_list';
+@import './components/change-password';
+@import './components/banner-product';
+@import './components/releated-product';
+@import './components/product-description';
 
 // * layouts
 @import './layouts/header';
 @import './layouts/footer';
 
-// * pages
+// * pages/
 @import './pages/home';
 @import './pages/product2n';
+@import './pages/product-detal';
+@import './pages/cart.scss';
+@import './pages/contact.scss';
+@import './pages/my-account';
+@import './pages/login';
+
 
 /* reset */
 @import './base/reset';
