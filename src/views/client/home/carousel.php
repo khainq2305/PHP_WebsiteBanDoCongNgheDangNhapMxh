@@ -129,4 +129,4 @@
         </div>
     </div>
 </div>
-<script src="./../../../../public/assets/js/header.js"></script>
+<script src="./../../../../public/assets/js/main-carousel.js"></script>
