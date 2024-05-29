@@ -1,17 +1,17 @@
-*{
-    box-sizing: border-box;
-}
+
 .page{
     margin: 0 auto;
     max-width: 690px;
+    img{
+        max-width: 690px;
+    }
+    li{
+        line-height: 25.6px;
+    }
+    .text-center{
+        margin: 20px 0;
+        text-align: center;
+    }   
 }
-img{
-    max-width: 690px;
-}
-li{
-    line-height: 25.6px;
-}
-.text-center{
-    margin: 20px 0;
-    text-align: center;
-}
+
+
