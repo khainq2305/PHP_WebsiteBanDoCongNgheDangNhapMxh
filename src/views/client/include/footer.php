@@ -108,7 +108,6 @@
 
     </section>
 </footer>
-<script src="./../../../../public/assets/js/main-carousel.js"></script>
 <script src="./../../../../public/assets/js/topbar.js"></script>
 <script src="./../../../styles/vendors/bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
 
