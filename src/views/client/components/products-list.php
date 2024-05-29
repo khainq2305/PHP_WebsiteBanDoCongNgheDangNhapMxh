@@ -1,120 +1,228 @@
 <?php
-include './../include/header.php';
+include './../include/header.php'
 ?>
 
-<section class="products__list">
-    <div class="products__list__container">
-        <div class="products__list__top-bar">
+<div class="container" style="margin: auto;">
+    <div class="filter__products">
+        <div class="filter__products__byStock">
             <span>Còn hàng</span>
             <label class="switch">
                 <input type="checkbox">
-                <span class="slider"></span>
+                <span class="slider-btn"></span>
             </label>
-            <ul>
-                <li><a href="">Thương hiệu </a> <span class="arrow">&#9660;</span>
-                </li>
-                <li><a href="">Loại sản phẩm</a><span class="arrow">&#9660;</span></li>
-                <li><a href="">Layout</a><span class="arrow">&#9660;</span></li>
-                <li><a href="">Loại</a><span class="arrow">&#9660;</span></li>
-                <li><a href="">Giá</a><span class="arrow">&#9660;</span></li>
-            </ul>
-            <ul>
-                <li class="right">
-                    Sắp xếp: <span id="onclick"> Nổi bật</span>
-                    <span class="arrow">&#9660;</span>
-                </li>
-            </ul>
         </div>
-
-        <div class="products__list__collection">
-            <div class="products__list__card">
-                <div class="card_post"><img class="img_delete" src="../../../../public/assets/images/products-list/banphim1.webp" alt="" width="100%">
-                    <img class="img_hover" src="../../../../public/assets/images/products-list/banphim2.webp" alt="" width="100%">
-                    <button class="btn_add"><a href="">+ Thêm nhanh</a></button>
-                </div>
-                <div class="text">Bàn phím cơ Low-profile Filco Majestouch Stingray Ninja - Fullsize
-                </div>
-                <span> Giá giảm 4.070.000₫</span>
+        <div class="filter__products__byDetail">
+            <div class="filter__products__byDetail__brand">
+                <span>Thương hiệu</span>
+                <button class="chervon-down-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                        stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </button>
             </div>
-
-            <div class="products__list__card">
-                <div class="card_post"><img class="img_delete" src="../../../../public/assets/images/products-list/banphim1.webp" alt="" width="100%">
-                    <img class="img_hover" src="../../../../public/assets/images/products-list/banphim2.webp" alt="" width="100%">
-                    <button class="btn_add"><a href="">+ Thêm nhanh</a></button>
-                </div>
-                <div class="text">Bàn phím cơ Low-profile Filco Majestouch Stingray Ninja - Fullsize
-                </div>
-                <span> Giá giảm 4.070.000₫</span>
+            <div class="filter__products__byDetail__category">
+                <span>Loại sản phẩm</span>
+                <button class="chervon-down-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                        stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </button>
             </div>
-
-            <div class="products__list__card">
-                <div class="card_post"><img class="img_delete" src="../../../../public/assets/images/products-list/banphim1.webp" alt="" width="100%">
-                    <img class="img_hover" src="../../../../public/assets/images/products-list/banphim2.webp" alt="" width="100%">
-                    <button class="btn_add"><a href="">+ Thêm nhanh</a></button>
-                </div>
-                <div class="text">Bàn phím cơ Low-profile Filco Majestouch Stingray Ninja - Fullsize
-                </div>
-                <span> Giá giảm 4.070.000₫</span>
+            <div class="filter__products__byDetail__price">
+                <span>Giá</span>
+                <button class="chervon-down-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                        stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </button>
             </div>
-
-            <div class="products__list__card">
-                <div class="card_post"><img class="img_delete" src="../../../../public/assets/images/products-list/banphim1.webp" alt="" width="100%">
-                    <img class="img_hover" src="../../../../public/assets/images/products-list/banphim2.webp" alt="" width="100%">
-                    <button class="btn_add"><a href="">+ Thêm nhanh</a></button>
+        </div>
+        <div class="filter__products__orderBy">
+            <span>Sắp xếp</span>
+            <button class="chervon-down-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                    stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+            </button>
+        </div>
+    </div>
+    <div class="row mt-5">
+        <div class="col-lg-3">
+            <div class="product__card">
+                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
+                    onmouseleave="imageDefaultChange(this)">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
+                        alt="" class="product__card__img__product fade-animation">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
+                        alt="" class="product__card__img__product__hover" style="display: none;">
+                </figure>
+                <div class="product__card__quickbuy">
+                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
                 </div>
-                <div class="text">Bàn phím cơ Low-profile Filco Majestouch Stingray Ninja - Fullsize
+                <div class="product__card__info">
+                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
+                        4KHz Polling Rate</span>
+                    <span class="product__card__info__price">
+                        3.190.000₫
+                    </span>
                 </div>
-                <span> Giá giảm 4.070.000₫</span>
             </div>
-
-            <div class="products__list__card">
-                <div class="card_post"><img class="img_delete" src="../../../../public/assets/images/products-list/banphim1.webp" alt="" width="100%">
-                    <img class="img_hover" src="../../../../public/assets/images/products-list/banphim2.webp" alt="" width="100%">
-                    <button class="btn_add"><a href="">+ Thêm nhanh</a></button>
+        </div>
+        <div class="col-lg-3">
+            <div class="product__card">
+                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
+                    onmouseleave="imageDefaultChange(this)">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
+                        alt="" class="product__card__img__product fade-animation">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
+                        alt="" class="product__card__img__product__hover" style="display: none;">
+                </figure>
+                <div class="product__card__quickbuy">
+                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
                 </div>
-                <div class="text">Bàn phím cơ Low-profile Filco Majestouch Stingray Ninja - Fullsize
+                <div class="product__card__info">
+                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
+                        4KHz Polling Rate</span>
+                    <span class="product__card__info__price">
+                        3.190.000₫
+                    </span>
                 </div>
-                <span> Giá giảm 4.070.000₫</span>
             </div>
-
-            <div class="products__list__card">
-                <div class="card_post"><img class="img_delete" src="../../../../public/assets/images/products-list/banphim1.webp" alt="" width="100%">
-                    <img class="img_hover" src="../../../../public/assets/images/products-list/banphim2.webp" alt="" width="100%">
-                    <button class="btn_add"><a href="">+ Thêm nhanh</a></button>
+        </div>
+        <div class="col-lg-3">
+            <div class="product__card">
+                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
+                    onmouseleave="imageDefaultChange(this)">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
+                        alt="" class="product__card__img__product fade-animation">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
+                        alt="" class="product__card__img__product__hover" style="display: none;">
+                </figure>
+                <div class="product__card__quickbuy">
+                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
                 </div>
-                <div class="text">Bàn phím cơ Low-profile Filco Majestouch Stingray Ninja - Fullsize
+                <div class="product__card__info">
+                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
+                        4KHz Polling Rate</span>
+                    <span class="product__card__info__price">
+                        3.190.000₫
+                    </span>
                 </div>
-                <span> Giá giảm 4.070.000₫</span>
             </div>
-
-            <div class="products__list__card">
-                <div class="card_post"><img class="img_delete" src="../../../../public/assets/images/products-list/banphim1.webp" alt="" width="100%">
-                    <img class="img_hover" src="../../../../public/assets/images/products-list/banphim2.webp" alt="" width="100%">
-                    <button class="btn_add"><a href="">+ Thêm nhanh</a></button>
+        </div>
+        <div class="col-lg-3">
+            <div class="product__card">
+                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
+                    onmouseleave="imageDefaultChange(this)">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
+                        alt="" class="product__card__img__product fade-animation">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
+                        alt="" class="product__card__img__product__hover" style="display: none;">
+                </figure>
+                <div class="product__card__quickbuy">
+                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
                 </div>
-                <div class="text">Bàn phím cơ Low-profile Filco Majestouch Stingray Ninja - Fullsize
+                <div class="product__card__info">
+                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
+                        4KHz Polling Rate</span>
+                    <span class="product__card__info__price">
+                        3.190.000₫
+                    </span>
                 </div>
-                <span> Giá giảm 4.070.000₫</span>
-            </div>
-            <div class="products__list__card">
-                <div class="card_post"><img class="img_delete" src="../../../../public/assets/images/products-list/banphim1.webp" alt="" width="100%">
-                    <img class="img_hover" src="../../../../public/assets/images/products-list/banphim2.webp" alt="" width="100%">
-                    <button class="btn_add"><a href="">+ Thêm nhanh</a></button>
-                </div>
-                <div class="text">Bàn phím cơ Low-profile Filco Majestouch Stingray Ninja - Fullsize
-                </div>
-                <span> Giá giảm 4.070.000₫</span>
             </div>
         </div>
     </div>
+    <div class="row mt-5">
+        <div class="col-lg-3">
+            <div class="product__card">
+                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
+                    onmouseleave="imageDefaultChange(this)">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
+                        alt="" class="product__card__img__product fade-animation">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
+                        alt="" class="product__card__img__product__hover" style="display: none;">
+                </figure>
+                <div class="product__card__quickbuy">
+                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
+                </div>
+                <div class="product__card__info">
+                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
+                        4KHz Polling Rate</span>
+                    <span class="product__card__info__price">
+                        3.190.000₫
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="product__card">
+                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
+                    onmouseleave="imageDefaultChange(this)">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
+                        alt="" class="product__card__img__product fade-animation">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
+                        alt="" class="product__card__img__product__hover" style="display: none;">
+                </figure>
+                <div class="product__card__quickbuy">
+                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
+                </div>
+                <div class="product__card__info">
+                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
+                        4KHz Polling Rate</span>
+                    <span class="product__card__info__price">
+                        3.190.000₫
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="product__card">
+                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
+                    onmouseleave="imageDefaultChange(this)">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
+                        alt="" class="product__card__img__product fade-animation">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
+                        alt="" class="product__card__img__product__hover" style="display: none;">
+                </figure>
+                <div class="product__card__quickbuy">
+                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
+                </div>
+                <div class="product__card__info">
+                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
+                        4KHz Polling Rate</span>
+                    <span class="product__card__info__price">
+                        3.190.000₫
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3">
+            <div class="product__card">
+                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
+                    onmouseleave="imageDefaultChange(this)">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
+                        alt="" class="product__card__img__product fade-animation">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
+                        alt="" class="product__card__img__product__hover" style="display: none;">
+                </figure>
+                <div class="product__card__quickbuy">
+                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
+                </div>
+                <div class="product__card__info">
+                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
+                        4KHz Polling Rate</span>
+                    <span class="product__card__info__price">
+                        3.190.000₫
+                    </span>
+                </div>
+            </div>
+        </div>
+
     </div>
 
-
-</section>
-<script>
-    const add = document.getElementById("onclick");
-</script>
-
-<?php
-include './../include/footer.php';
-?>
+</div>
+<script src="./../../../../public/assets/js/products-list.js"></script>

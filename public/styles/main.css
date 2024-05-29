@@ -11999,6 +11999,71 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
+.chervon-down-btn {
+  min-width: 24px;
+  max-height: 24px;
+  border-radius: 50%;
+  border: none;
+}
+.chervon-down-btn svg {
+  max-width: 10px;
+  max-height: 10px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 10px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch input:checked + .slider-btn {
+  background-color: #2196F3;
+}
+.switch input:checked + .slider-btn:before {
+  transform: translateX(14px);
+}
+
+.slider-btn {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+.slider-btn:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+.btn-quickbuy {
+  background: #274d85;
+  color: #fff;
+  border-radius: 3.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #274d85;
+}
+.btn-quickbuy:hover {
+  color: #1a1a1a;
+  border: 1px solid #274d85;
+}
+
 .product-card {
   width: 100%;
 }
@@ -13540,154 +13605,69 @@ textarea.form-control-lg {
   display: flex;
 }
 
-.products__list {
-  margin: 0px auto;
-  width: 80%;
-}
-.products__list-container {
-  width: 1400px;
-  height: 2500px;
-}
-.products__list__collection {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-}
-
-.products__list__collection {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-}
-
-.products__list__card {
-  padding: 40px;
-}
-
-.products__list__top-bar {
-  width: 100%;
+.filter__products {
   display: flex;
-  font-size: 11px;
-  font-weight: 500;
-  margin-top: 1%;
   justify-content: space-between;
+  align-items: center;
 }
-.products__list__top-bar li {
-  list-style-type: none;
-  padding-right: 50px;
+.filter__products span {
+  font-weight: 700;
 }
-.products__list__top-bar ul {
-  padding-right: 10px;
-}
-.products__list__top-bar > li:nth-child(2) {
+.filter__products__byDetail {
   display: flex;
-  justify-content: flex-end;
-}
-
-.products__list__top-bar ul {
-  display: flex;
-  height: 100%;
+  width: 45%;
   justify-content: center;
+  gap: 3.5rem;
+}
+.filter__products__byDetail__brand, .filter__products__byDetail__category, .filter__products__byDetail__price {
+  display: flex;
+  gap: 0.5rem;
   align-items: center;
 }
 
-.right {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.btn_add {
-  width: 70%;
-  margin-left: 30%;
-  opacity: 0;
-  border: none;
-  padding: 2px 5px;
-  border-radius: 40px;
-  background-color: #274d85;
-}
-
-.btn_add a {
-  font-size: 13px;
-  color: white;
-}
-
-.img_hover {
-  display: none;
-}
-
-.card_post {
-  width: 100%;
-}
-
-.text {
-  font-weight: 600;
-}
-
-.btn_add:hover {
-  border: 2px solid #274d85;
-  background-color: white;
-}
-.btn_add:hover a {
-  color: #274d85;
-}
-
-.products__list__card:hover .img_delete {
-  display: none;
-}
-
-.products__list__card:hover .img_hover,
-.products__list__card:hover .btn_add {
-  opacity: 1;
-  display: block;
-}
-
-.switch {
+.product__card {
   position: relative;
-  display: inline-block;
-  width: 34px;
-  height: 20px;
-  margin-right: 10px;
 }
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-.switch input:checked + .slider {
-  background-color: #2196F3;
-}
-.switch input:checked + .slider:before {
-  transform: translateX(14px);
-}
-
-.slider {
-  position: absolute;
+.product__card__img {
+  max-width: 382px;
   cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #ccc;
-  transition: 0.4s;
-  border-radius: 34px;
 }
-.slider:before {
+.product__card__img img {
+  width: 100%;
+  animation: fade-animation-product 0.3s;
+}
+.product__card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.product__card__info__title {
+  font-weight: 700;
+}
+.product__card__info__price {
+  font-weight: 400;
+}
+
+@-webkit-keyframes fade-animation-product {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fade-animation-product {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.btn__quickbuy-position {
   position: absolute;
-  content: "";
-  height: 14px;
-  width: 14px;
-  left: 3px;
-  bottom: 3px;
-  background-color: white;
-  transition: 0.4s;
-  border-radius: 50%;
-}
-
-#onclick {
-  margin-right: 10px;
-}
-
-.arrow {
-  font-size: 12px;
-  margin-left: 5px;
+  bottom: 25%;
+  right: 5%;
 }
 
 header {
