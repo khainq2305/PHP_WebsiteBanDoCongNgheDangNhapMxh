@@ -1,5 +1,3 @@
-<?php
-include '../include/header.php'; ?>
 
 
 <section class="product-banner">

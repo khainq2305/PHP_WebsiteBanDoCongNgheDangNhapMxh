@@ -11999,6 +11999,71 @@ textarea.form-control-lg {
     display: none !important;
   }
 }
+.chervon-down-btn {
+  min-width: 24px;
+  max-height: 24px;
+  border-radius: 50%;
+  border: none;
+}
+.chervon-down-btn svg {
+  max-width: 10px;
+  max-height: 10px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 20px;
+  margin-right: 10px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch input:checked + .slider-btn {
+  background-color: #2196F3;
+}
+.switch input:checked + .slider-btn:before {
+  transform: translateX(14px);
+}
+
+.slider-btn {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 34px;
+}
+.slider-btn:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+.btn-quickbuy {
+  background: #274d85;
+  color: #fff;
+  border-radius: 3.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #274d85;
+}
+.btn-quickbuy:hover {
+  color: #1a1a1a;
+  border: 1px solid #274d85;
+}
+
 .product-card {
   width: 100%;
 }
@@ -13538,6 +13603,71 @@ textarea.form-control-lg {
 
 .scroll-carousel-section {
   display: flex;
+}
+
+.filter__products {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.filter__products span {
+  font-weight: 700;
+}
+.filter__products__byDetail {
+  display: flex;
+  width: 45%;
+  justify-content: center;
+  gap: 3.5rem;
+}
+.filter__products__byDetail__brand, .filter__products__byDetail__category, .filter__products__byDetail__price {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.product__card {
+  position: relative;
+}
+.product__card__img {
+  max-width: 382px;
+  cursor: pointer;
+}
+.product__card__img img {
+  width: 100%;
+  animation: fade-animation-product 0.3s;
+}
+.product__card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.product__card__info__title {
+  font-weight: 700;
+}
+.product__card__info__price {
+  font-weight: 400;
+}
+
+@-webkit-keyframes fade-animation-product {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fade-animation-product {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.btn__quickbuy-position {
+  position: absolute;
+  bottom: 25%;
+  right: 5%;
 }
 
 .account {

@@ -1,7 +1,3 @@
-<?php
-include './../include/header.php'
-?>
-
 <div class="container" style="margin: auto;">
     <div class="filter__products">
         <div class="filter__products__byStock">
