@@ -8,4 +8,3 @@ include './products2.php';
 include './hot-product.php';
 include './../include/rating-footer.php';
 include './../include/footer.php';
-?>
