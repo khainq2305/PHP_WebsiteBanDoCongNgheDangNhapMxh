@@ -1,4 +1,4 @@
-<div class="product__container">
+<div class="product-detal__container">
         <div class="product__carousel">
             <div class="product__main-carousel-ids">
                 <button   onclick="currentSlide(1)"> 

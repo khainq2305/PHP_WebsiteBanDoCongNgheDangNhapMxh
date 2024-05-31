@@ -13035,7 +13035,6 @@ textarea.form-control-lg {
 .product__slide__number__img {
   width: 50px;
   height: 50px;
-  background-color: green;
   margin: 5px;
 }
 
@@ -13855,7 +13854,7 @@ footer ul li {
   background-color: #000;
 }
 
-.product__container {
+.product-detal__container {
   margin: 0px auto;
   max-width: 1400px;
   display: flex;
@@ -13863,47 +13862,47 @@ footer ul li {
   padding: 2%;
 }
 @media (max-width: 1599.8px) {
-  .product__container {
+  .product-detal__container {
     max-width: 1400px;
   }
 }
 @media (max-width: 1199.8px) {
-  .product__container {
+  .product-detal__container {
     max-width: 1100px;
   }
 }
 @media (max-width: 1023.8px) {
-  .product__container {
+  .product-detal__container {
     max-width: 1000px;
   }
 }
 @media (max-width: 991.8px) {
-  .product__container {
+  .product-detal__container {
     display: block;
     padding: 5%;
   }
 }
 @media (max-width: 767.8px) {
-  .product__container {
+  .product-detal__container {
     max-width: 700px;
     padding: 2%;
   }
 }
 @media (max-width: 575.8px) {
-  .product__container {
+  .product-detal__container {
     max-width: 500px;
     padding: 2%;
   }
-  .product__container .product__main-carousel-ids {
+  .product-detal__container .product__main-carousel-ids {
     display: none;
   }
 }
 @media (max-width: 479.8px) {
-  .product__container {
+  .product-detal__container {
     max-width: 400px;
     padding: 2%;
   }
-  .product__container .product__main-carousel-ids {
+  .product-detal__container .product__main-carousel-ids {
     display: none;
   }
 }
@@ -14041,6 +14040,140 @@ footer ul li {
 }
 .product__info__buy__button:hover {
   background-color: #ffffff;
+}
+
+#payment {
+  background-color: #f2f2f2;
+}
+#payment hr {
+  margin: 0px;
+}
+
+.payment__header {
+  display: flex;
+  align-items: center;
+  padding-inline: 3%;
+  width: 1300px;
+  margin: 0px auto;
+}
+.payment__header__left {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+.payment__header__left img {
+  width: 250px;
+}
+.payment__header__right {
+  height: 100%;
+  width: 50%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.payment__header__right i {
+  font-size: 50px;
+}
+
+.payment__section {
+  display: flex;
+  height: auto;
+}
+.payment__section__container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.payment__section__container p {
+  margin: 0px;
+}
+.payment__section__left {
+  width: 55%;
+  background-color: #f2f2f2;
+  border-right: 2px solid #d2d1d1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 30px;
+  height: 2000px;
+  overflow-y: auto;
+}
+.payment__section__left-text {
+  width: 650px;
+}
+.payment__section__left-ttlh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block: 20px;
+}
+.payment__section__checkbox {
+  transform: scale(1.5);
+  margin: 10px;
+  margin-left: 15px;
+}
+.payment__section__right {
+  width: 40%;
+}
+.payment__section__right-ttlh {
+  width: 600px;
+  height: auto;
+  padding: 30px;
+  position: sticky;
+  top: 100px;
+}
+.payment__section__right-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 10px;
+  border: 2px solid #f2f2f2;
+  flex-shrink: 0;
+  position: relative;
+}
+.payment__section__right-img img {
+  width: 100%;
+  border-radius: 10px;
+}
+.payment__section__right-description {
+  flex-grow: 1;
+  height: 90px;
+}
+.payment__section__right-description p {
+  margin: 10px;
+  font-size: 15px;
+}
+.payment__section__right-pcire {
+  width: 100px;
+  height: 90px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.payment__section__right-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: white;
+  border: 1px solid #000;
+  font-size: 24px;
+  font-weight: bold;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  font-size: 13px;
+}
+
+.hkt2 {
+  padding: 10px 15px;
+  margin: 10px;
+}
+
+.mr10 {
+  margin-block: 20px;
 }
 
 /* reset */
