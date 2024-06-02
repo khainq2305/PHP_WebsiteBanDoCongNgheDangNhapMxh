@@ -1,5 +1,5 @@
 <?php
-include './../include/header.php';
+include './src/views/client/include/header.php';
 ?>
 
 <body>
@@ -67,5 +67,5 @@ include './../include/header.php';
 
     </div>
     <?php
-include './../include/footer.php'
+include './src/views/client/include/footer.php'
 ?>

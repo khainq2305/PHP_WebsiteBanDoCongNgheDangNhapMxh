@@ -1,5 +1,5 @@
 <?php
-include './include/header.php';
+include './src/views/client/include/header.php';
 ?>
 
 <section class="container" style="margin: auto;">
@@ -36,6 +36,6 @@ include './include/header.php';
 </section>
 
 <?php
-include './include/rating-footer.php';
-include './include/footer.php';
+include './src/views/client/include/rating-footer.php';
+include './src/views/client/include/footer.php';
 ?>

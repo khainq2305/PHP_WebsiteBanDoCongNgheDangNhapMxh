@@ -1,8 +1,8 @@
 <?php
-include '../include/header.php'; 
-include './banner.php';
-include './../components/products-list.php';
-include './../include/rating-footer.php';
-include './../include/footer.php';
+include './src/views/client/include/header.php'; 
+include './src/views/client/products/banner.php';
+include './src/views/client/components/products-list.php';
+include './src/views/client/include/rating-footer.php';
+include './src/views/client/include/footer.php';
 
 ?>
