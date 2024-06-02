@@ -1,5 +1,5 @@
 <?php
-include './include/header.php';
+include './src/views/client/include/header.php';
 ?>
 
 <section class="container" style="margin: auto;">
@@ -17,15 +17,16 @@ include './include/header.php';
                         placeholder="Password">
                     <label for="floatingPassword">Mật khẩu</label>
                 </div>
-                <p style="margin-top: 1rem; font-size: 14px; text-decoration: underline;"><a href="">Quên mật khẩu</a>
+                <p style="margin-top: 1rem; font-size: 14px; text-decoration: underline;"><a
+                        href="?url=forgot-password">Quên mật khẩu</a>
                 </p>
                 <button class="login-btn">Đăng nhập</button>
-                <div style="text-align: center; text-decoration: underline"><a href="">Đăng ký</a></div>
+                <div style="text-align: center; text-decoration: underline"><a href="?url=register">Đăng ký</a></div>
                 <div class="media-login">
                     <p style="text-align: center;">Hoặc tiếp tục bằng</p>
                     <div class="social-icon">
-                        <img src="./../../../public/assets/images/social-icon/facebook.png" alt="">
-                        <img src="./../../../public/assets/images/social-icon/google.png" alt="">
+                        <img src="./public/assets/images/social-icon/facebook.png" alt="">
+                        <img src="./public/assets/images/social-icon/google.png" alt="">
                     </div>
                 </div>
 
@@ -35,6 +36,6 @@ include './include/header.php';
 </section>
 
 <?php
-include './include/rating-footer.php';
-include './include/footer.php';
+include './src/views/client/include/rating-footer.php';
+include './src/views/client/include/footer.php';
 ?>

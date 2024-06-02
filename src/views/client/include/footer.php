@@ -100,7 +100,7 @@
                     <p class="coppyright"> &copy; 2024, BEE TECHNOVA </p>
                 </div>
                 <div class="footer__bottom__logo">
-                    <img src="./../../../../public/assets/images/logoImg/Modern_Creative_Technology_Logo_2.png" alt="">
+                    <img src="./public/assets/images/logoImg/Modern_Creative_Technology_Logo_2.png" alt="">
                 </div>
             </div>
         </div>
@@ -108,8 +108,8 @@
 
     </section>
 </footer>
-<script src="./../../../../public/assets/js/topbar.js"></script>
-<script src="./../../../styles/vendors/bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
+<script src="./public/assets/js/topbar.js"></script>
+<script src="./src/styles/vendors/bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
 
 
 </body>

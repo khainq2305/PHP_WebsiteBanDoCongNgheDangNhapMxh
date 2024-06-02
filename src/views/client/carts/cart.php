@@ -1,5 +1,5 @@
 <?php
-include './../include/header.php';
+include './src/views/client/include/header.php';
 ?>
 <div class="cart-container">
     <div class="cart">
@@ -76,8 +76,8 @@ include './../include/header.php';
     </div>
 </div>
 <?php
-include './../include/rating-footer.php';
+include './src/views/client/include/rating-footer.php';
 ?>
 <?php
-include './../include/footer.php';
+include './src/views/client/include/footer.php';
 ?>

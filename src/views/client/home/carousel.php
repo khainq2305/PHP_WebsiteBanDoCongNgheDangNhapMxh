@@ -8,8 +8,8 @@
             </svg>
         </a>
     </div>
-    <div class="logo-wrapper"><a href=""><img
-                src="./../../../../public/assets/images/logoImg/Modern_Creative_Technology_Logo_1.png" class="logo"></a>
+    <div class="logo-wrapper"><a href=""><img src="./public/assets/images/logoImg/Modern_Creative_Technology_Logo_1.png"
+                class="logo"></a>
     </div>
     <ul class="menu">
         <li><a href="#" data-bs-toggle="offcanvas" data-bs-target="#product-off" aria-controls="product-off">Sản
@@ -21,11 +21,9 @@
                 </svg>
 
             </a></li>
-        <li><a href="#">Sản phẩm 2N</a></li>
-        <li><a href="#">Dịch vụ</a></li>
-        <li><a href="#">Tin tức</a></li>
-        <li><a href="#">Tích điểm</a></li>
-        <li><a href="#">Liên Hệ</a></li>
+        <li><a href="?url=product2n">Sản phẩm 2N</a></li>
+        <li><a href="?url=service">Dịch vụ</a></li>
+        <li><a href="?url=contact">Liên Hệ</a></li>
     </ul>
     <div class="icons">
         <a href="#">
@@ -35,7 +33,7 @@
                     d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
             </svg>
         </a>
-        <a href="#"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+        <a href="?url=login"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                 stroke="currentColor" class="w-6 h-6 fix-size icon-svg icons__profile-icon">
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
@@ -50,8 +48,7 @@
 <section class="main-carousel">
     <div class="carousel-wrapper">
         <div class="carousel-wrapper__slide fade-animation">
-            <img src="./../../../../public/assets/images/carousel-img/Yuki-aim-2024-glass-2800px.webp"
-                class="img-fluid">
+            <img src="./public/assets/images/carousel-img/Yuki-aim-2024-glass-2800px.webp" class="img-fluid">
             <div class="carousel-text">
                 <p>Bộ sưu tập limited</p>
                 <span>Lót chuột kính Yuki Aim 2024</span>
@@ -59,7 +56,7 @@
             </div>
         </div>
         <div class="carousel-wrapper__slide fade-animation" style="display: none;">
-            <img src="./../../../../public/assets/images/carousel-img/2800-1000-demon-slayer.webp" class="img-fluid">
+            <img src="./public/assets/images/carousel-img/2800-1000-demon-slayer.webp" class="img-fluid">
             <div class="carousel-text">
                 <p>Bộ sưu tập limited</p>
                 <span>Pulsar x Demon Slayer</span>
@@ -67,8 +64,7 @@
             </div>
         </div>
         <div class="carousel-wrapper__slide fade-animation" style="display: none;">
-            <img src="./../../../../public/assets/images/carousel-img/arbiter-polar-65-neo-tokyo-2800px.webp"
-                class="img-fluid">
+            <img src="./public/assets/images/carousel-img/arbiter-polar-65-neo-tokyo-2800px.webp" class="img-fluid">
             <div class="carousel-text">
                 <p>Bàn phím HE - Phiên bản Limited</p>
                 <span>Arbiter Studio Polar 65 Neo Tokyo</span>
@@ -76,8 +72,7 @@
             </div>
         </div>
         <div class="carousel-wrapper__slide fade-animation" style="display: none;">
-            <img src="./../../../../public/assets/images/carousel-img/DrunkDeer-PCX-banner-2800px.webp"
-                class="img-fluid">
+            <img src="./public/assets/images/carousel-img/DrunkDeer-PCX-banner-2800px.webp" class="img-fluid">
             <div class="carousel-text" style="max-width: 780px;">
                 <p>Bộ sưu tập limited</p>
                 <span>DrunkDeer A75 & G65 & G60</span>
@@ -85,7 +80,7 @@
             </div>
         </div>
         <div class="carousel-wrapper__slide fade-animation" style="display: none;">
-            <img src="./../../../../public/assets/images/carousel-img/Finalmouse-ULX-2800-1000px.jpg" class="img-fluid">
+            <img src="./public/assets/images/carousel-img/Finalmouse-ULX-2800-1000px.jpg" class="img-fluid">
             <div class="carousel-text">
                 <p>Bộ sưu tập limited</p>
                 <span>Finalmouse UltralightX - 31 gram</span>
@@ -102,31 +97,6 @@
 
     </div>
 </section>
-<div class="offcanvas offcanvas-start" data-bs-backdrop="menu" tabindex="-1" id="responsive-menu"
-    aria-labelledby="staticBackdropLabel">
-    <div class="offcanvas-header">
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body">
-        <div class="offcanvas-inner">
-            <a href="">Tài khoản</a>
-            <a href="">Sản phẩm</a>
-            <a href="">Dịch vụ</a>
-            <a href="">Tin tức</a>
-            <a href="">Tích điểm</a>
-            <a href="">Liên hệ</a>
-        </div>
-    </div>
-</div>
-<div class="offcanvas offcanvas-start" data-bs-backdrop="product-off" tabindex="-1" id="product-off"
-    aria-labelledby="staticBackdropLabel">
-    <div class="offcanvas-header">
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body">
-        <div class="offcanvas-inner">
-            <a href="">In ra danh mục</a>
-        </div>
-    </div>
-</div>
-<script src="./../../../../public/assets/js/main-carousel.js"></script>
+
+<script src="./public/assets/js/main-carousel.js"></script>
+<script src="./public/assets/js/header.js"></script>

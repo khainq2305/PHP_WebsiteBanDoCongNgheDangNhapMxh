@@ -1,10 +1,10 @@
 <?php
-include './../include/header.php';
-include './carousel.php';
-include './categories.php';
-include './brands.php';
-include './products.php';
-include './products2.php';
-include './hot-product.php';
-include './../include/rating-footer.php';
-include './../include/footer.php';
+include './src/views/client/include/header.php';
+include './src/views/client/home/carousel.php';
+include './src/views/client/home/categories.php';
+include './src/views/client/home/brands.php';
+include './src/views/client/home/products.php';
+include './src/views/client/home/products2.php';
+include './src/views/client/home/hot-product.php';
+include './src/views/client/include/rating-footer.php';
+include './src/views/client/include/footer.php';

@@ -1,5 +1,5 @@
 <?php
-include './../include/header.php';
+include './src/views/client/include/header.php';
 ?>
 <div class="container" style="margin: auto;">
     <div class="page-spacer">
@@ -76,5 +76,5 @@ include './../include/header.php';
     </div>
 </div>
 <?php
-include './../include/footer.php';
+include './src/views/client/include/footer.php';
 ?>
