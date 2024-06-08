@@ -13543,50 +13543,6 @@ textarea.form-control-lg {
 .account {
   padding: 32px;
 }
-.account .container-fluid .account-sidebar-title, .account .container-sm .account-sidebar-title, .account .container-md .account-sidebar-title, .account .container-lg .account-sidebar-title, .account .container-xl .account-sidebar-title, .account .container-xxl .account-sidebar-title {
-  background-color: #f2f2f2;
-  height: 100px;
-  align-items: center;
-  text-align: center;
-  justify-content: center;
-  margin-bottom: 5px;
-}
-.account .container-fluid .account-sidebar-title p, .account .container-sm .account-sidebar-title p, .account .container-md .account-sidebar-title p, .account .container-lg .account-sidebar-title p, .account .container-xl .account-sidebar-title p, .account .container-xxl .account-sidebar-title p {
-  font-size: 28px;
-  font-weight: 700;
-}
-.account .container-fluid .account-sidebar-main, .account .container-sm .account-sidebar-main, .account .container-md .account-sidebar-main, .account .container-lg .account-sidebar-main, .account .container-xl .account-sidebar-main, .account .container-xxl .account-sidebar-main {
-  height: 400px;
-  background-color: #f2f2f2;
-}
-.account .container-fluid .account-sidebar-main ul, .account .container-sm .account-sidebar-main ul, .account .container-md .account-sidebar-main ul, .account .container-lg .account-sidebar-main ul, .account .container-xl .account-sidebar-main ul, .account .container-xxl .account-sidebar-main ul {
-  padding-top: 12px;
-}
-.account .container-fluid .account-sidebar-main ul li, .account .container-sm .account-sidebar-main ul li, .account .container-md .account-sidebar-main ul li, .account .container-lg .account-sidebar-main ul li, .account .container-xl .account-sidebar-main ul li, .account .container-xxl .account-sidebar-main ul li {
-  margin-top: 12px;
-  padding: 12px;
-  list-style: none;
-  display: flex;
-  text-align: left;
-  align-items: center;
-  font-weight: 500;
-  gap: 12px;
-}
-.account .container-fluid .account-sidebar-main ul li svg, .account .container-sm .account-sidebar-main ul li svg, .account .container-md .account-sidebar-main ul li svg, .account .container-lg .account-sidebar-main ul li svg, .account .container-xl .account-sidebar-main ul li svg, .account .container-xxl .account-sidebar-main ul li svg {
-  width: 30px;
-}
-.account .container-fluid .account-sidebar-main ul li a, .account .container-sm .account-sidebar-main ul li a, .account .container-md .account-sidebar-main ul li a, .account .container-lg .account-sidebar-main ul li a, .account .container-xl .account-sidebar-main ul li a, .account .container-xxl .account-sidebar-main ul li a {
-  display: flex;
-  font-size: 16px;
-  text-decoration: none;
-  color: inherit;
-  align-items: center;
-  width: 100%;
-}
-.account .container-fluid .account-sidebar-main ul li:hover, .account .container-sm .account-sidebar-main ul li:hover, .account .container-md .account-sidebar-main ul li:hover, .account .container-lg .account-sidebar-main ul li:hover, .account .container-xl .account-sidebar-main ul li:hover, .account .container-xxl .account-sidebar-main ul li:hover {
-  margin-right: 32px;
-  background-color: white;
-}
 .account .container-fluid .change-password, .account .container-sm .change-password, .account .container-md .change-password, .account .container-lg .change-password, .account .container-xl .change-password, .account .container-xxl .change-password {
   padding-left: 80px;
 }
@@ -13601,6 +13557,69 @@ textarea.form-control-lg {
   font-weight: 500;
 }
 
+@media (max-width: 1023.8px) {
+  .change-password {
+    padding-left: 0px !important;
+  }
+}
+.account .address-info {
+  padding-left: 80px;
+}
+.account .address-info-add-title p {
+  font-size: 28px;
+  font-weight: 700;
+}
+.account .address-info-add-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.account .address-info-add-modal-icon svg {
+  width: 130px;
+  color: rgba(38, 38, 38, 0.3450980392);
+}
+.account .address-info-add-modal-show {
+  text-align: center;
+}
+.account .address-info-add-modal-show span {
+  font-size: 22px;
+  font-weight: 700;
+}
+.account .address-info-add-modal-show p {
+  padding-top: 6px;
+  color: #1a1a1a;
+}
+.account .address-info-add-modal-show a {
+  background-color: #1a1a1a;
+  padding: 12px;
+  color: #dbe5f5;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 12px;
+}
+.account .address-info-add-modal-show a svg {
+  width: 32px;
+}
+.account .address-info-add-modal-show .width-form {
+  min-width: 700px;
+}
+.account .account-address {
+  width: 400px;
+}
+.account .address {
+  display: none;
+  background-color: #f2f2f2;
+  padding: 32px;
+}
+
+@media (max-width: 1023.8px) {
+  .address-info {
+    padding-left: 0px !important;
+  }
+}
 header {
   position: sticky;
   top: 0;
@@ -13931,8 +13950,12 @@ footer ul li {
   width: 30px;
 }
 .account .container-fluid .account-sidebar-main ul li a, .account .container-sm .account-sidebar-main ul li a, .account .container-md .account-sidebar-main ul li a, .account .container-lg .account-sidebar-main ul li a, .account .container-xl .account-sidebar-main ul li a, .account .container-xxl .account-sidebar-main ul li a {
+  display: flex;
   font-size: 16px;
   text-decoration: none;
+  color: inherit;
+  align-items: center;
+  width: 100%;
 }
 .account .container-fluid .account-sidebar-main ul li:hover, .account .container-sm .account-sidebar-main ul li:hover, .account .container-md .account-sidebar-main ul li:hover, .account .container-lg .account-sidebar-main ul li:hover, .account .container-xl .account-sidebar-main ul li:hover, .account .container-xxl .account-sidebar-main ul li:hover {
   margin-right: 32px;
@@ -13952,6 +13975,388 @@ footer ul li {
   font-weight: 500;
 }
 
+@media (max-width: 1023.8px) {
+  .account-info {
+    padding-left: 0px !important;
+  }
+}
+.account {
+  padding: 32px;
+}
+.account .container-fluid .account-sidebar-title, .account .container-sm .account-sidebar-title, .account .container-md .account-sidebar-title, .account .container-lg .account-sidebar-title, .account .container-xl .account-sidebar-title, .account .container-xxl .account-sidebar-title {
+  background-color: #f2f2f2;
+  height: 100px;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+.account .container-fluid .account-sidebar-title p, .account .container-sm .account-sidebar-title p, .account .container-md .account-sidebar-title p, .account .container-lg .account-sidebar-title p, .account .container-xl .account-sidebar-title p, .account .container-xxl .account-sidebar-title p {
+  font-size: 28px;
+  font-weight: 700;
+}
+.account .container-fluid .account-sidebar-main, .account .container-sm .account-sidebar-main, .account .container-md .account-sidebar-main, .account .container-lg .account-sidebar-main, .account .container-xl .account-sidebar-main, .account .container-xxl .account-sidebar-main {
+  height: 400px;
+  background-color: #f2f2f2;
+}
+.account .container-fluid .account-sidebar-main ul, .account .container-sm .account-sidebar-main ul, .account .container-md .account-sidebar-main ul, .account .container-lg .account-sidebar-main ul, .account .container-xl .account-sidebar-main ul, .account .container-xxl .account-sidebar-main ul {
+  padding-top: 12px;
+}
+.account .container-fluid .account-sidebar-main ul li, .account .container-sm .account-sidebar-main ul li, .account .container-md .account-sidebar-main ul li, .account .container-lg .account-sidebar-main ul li, .account .container-xl .account-sidebar-main ul li, .account .container-xxl .account-sidebar-main ul li {
+  margin-top: 12px;
+  padding: 12px;
+  list-style: none;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  font-weight: 500;
+  gap: 12px;
+}
+.account .container-fluid .account-sidebar-main ul li svg, .account .container-sm .account-sidebar-main ul li svg, .account .container-md .account-sidebar-main ul li svg, .account .container-lg .account-sidebar-main ul li svg, .account .container-xl .account-sidebar-main ul li svg, .account .container-xxl .account-sidebar-main ul li svg {
+  width: 30px;
+}
+.account .container-fluid .account-sidebar-main ul li a, .account .container-sm .account-sidebar-main ul li a, .account .container-md .account-sidebar-main ul li a, .account .container-lg .account-sidebar-main ul li a, .account .container-xl .account-sidebar-main ul li a, .account .container-xxl .account-sidebar-main ul li a {
+  display: flex;
+  font-size: 16px;
+  text-decoration: none;
+  color: inherit;
+  align-items: center;
+  width: 100%;
+}
+.account .container-fluid .account-sidebar-main ul li:hover, .account .container-sm .account-sidebar-main ul li:hover, .account .container-md .account-sidebar-main ul li:hover, .account .container-lg .account-sidebar-main ul li:hover, .account .container-xl .account-sidebar-main ul li:hover, .account .container-xxl .account-sidebar-main ul li:hover {
+  margin-right: 32px;
+  background-color: white;
+}
+.account .container-fluid .order-info, .account .container-sm .order-info, .account .container-md .order-info, .account .container-lg .order-info, .account .container-xl .order-info, .account .container-xxl .order-info {
+  padding-left: 40px;
+}
+.account .container-fluid .order-info-add-title p, .account .container-sm .order-info-add-title p, .account .container-md .order-info-add-title p, .account .container-lg .order-info-add-title p, .account .container-xl .order-info-add-title p, .account .container-xxl .order-info-add-title p {
+  font-size: 28px;
+  font-weight: 700;
+}
+.account .container-fluid .order-info-add-modal-icon, .account .container-sm .order-info-add-modal-icon, .account .container-md .order-info-add-modal-icon, .account .container-lg .order-info-add-modal-icon, .account .container-xl .order-info-add-modal-icon, .account .container-xxl .order-info-add-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.account .container-fluid .order-info-add-modal-icon svg, .account .container-sm .order-info-add-modal-icon svg, .account .container-md .order-info-add-modal-icon svg, .account .container-lg .order-info-add-modal-icon svg, .account .container-xl .order-info-add-modal-icon svg, .account .container-xxl .order-info-add-modal-icon svg {
+  width: 130px;
+  color: rgba(38, 38, 38, 0.3450980392);
+}
+.account .container-fluid .order-info-add-modal-show, .account .container-sm .order-info-add-modal-show, .account .container-md .order-info-add-modal-show, .account .container-lg .order-info-add-modal-show, .account .container-xl .order-info-add-modal-show, .account .container-xxl .order-info-add-modal-show {
+  text-align: center;
+}
+.account .container-fluid .order-info-add-modal-show span, .account .container-sm .order-info-add-modal-show span, .account .container-md .order-info-add-modal-show span, .account .container-lg .order-info-add-modal-show span, .account .container-xl .order-info-add-modal-show span, .account .container-xxl .order-info-add-modal-show span {
+  font-size: 22px;
+  font-weight: 700;
+}
+.account .container-fluid .order-info-add-modal-show p, .account .container-sm .order-info-add-modal-show p, .account .container-md .order-info-add-modal-show p, .account .container-lg .order-info-add-modal-show p, .account .container-xl .order-info-add-modal-show p, .account .container-xxl .order-info-add-modal-show p {
+  padding-top: 6px;
+  color: #1a1a1a;
+}
+.account .container-fluid .order-info-add-modal-show a, .account .container-sm .order-info-add-modal-show a, .account .container-md .order-info-add-modal-show a, .account .container-lg .order-info-add-modal-show a, .account .container-xl .order-info-add-modal-show a, .account .container-xxl .order-info-add-modal-show a {
+  background-color: #1a1a1a;
+  padding: 12px;
+  color: #dbe5f5;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.account .container-fluid .order-info-add-modal-show a svg, .account .container-sm .order-info-add-modal-show a svg, .account .container-md .order-info-add-modal-show a svg, .account .container-lg .order-info-add-modal-show a svg, .account .container-xl .order-info-add-modal-show a svg, .account .container-xxl .order-info-add-modal-show a svg {
+  width: 32px;
+}
+.account .container-fluid .order-info-add-modal-show .width-form, .account .container-sm .order-info-add-modal-show .width-form, .account .container-md .order-info-add-modal-show .width-form, .account .container-lg .order-info-add-modal-show .width-form, .account .container-xl .order-info-add-modal-show .width-form, .account .container-xxl .order-info-add-modal-show .width-form {
+  min-width: 700px;
+}
+.account .container-fluid .order-info-add-modal-2-icon, .account .container-sm .order-info-add-modal-2-icon, .account .container-md .order-info-add-modal-2-icon, .account .container-lg .order-info-add-modal-2-icon, .account .container-xl .order-info-add-modal-2-icon, .account .container-xxl .order-info-add-modal-2-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.account .container-fluid .order-info-add-modal-2-icon svg, .account .container-sm .order-info-add-modal-2-icon svg, .account .container-md .order-info-add-modal-2-icon svg, .account .container-lg .order-info-add-modal-2-icon svg, .account .container-xl .order-info-add-modal-2-icon svg, .account .container-xxl .order-info-add-modal-2-icon svg {
+  width: 130px;
+  color: rgba(38, 38, 38, 0.3450980392);
+}
+.account .container-fluid .order-info-add-modal-2-show, .account .container-sm .order-info-add-modal-2-show, .account .container-md .order-info-add-modal-2-show, .account .container-lg .order-info-add-modal-2-show, .account .container-xl .order-info-add-modal-2-show, .account .container-xxl .order-info-add-modal-2-show {
+  text-align: center;
+}
+.account .container-fluid .order-info-add-modal-2-show span, .account .container-sm .order-info-add-modal-2-show span, .account .container-md .order-info-add-modal-2-show span, .account .container-lg .order-info-add-modal-2-show span, .account .container-xl .order-info-add-modal-2-show span, .account .container-xxl .order-info-add-modal-2-show span {
+  font-size: 22px;
+  font-weight: 700;
+}
+.account .container-fluid .order-info-add-modal-2-show p, .account .container-sm .order-info-add-modal-2-show p, .account .container-md .order-info-add-modal-2-show p, .account .container-lg .order-info-add-modal-2-show p, .account .container-xl .order-info-add-modal-2-show p, .account .container-xxl .order-info-add-modal-2-show p {
+  padding-top: 6px;
+  color: #1a1a1a;
+}
+.account .container-fluid .order-info-add-modal-2-show a, .account .container-sm .order-info-add-modal-2-show a, .account .container-md .order-info-add-modal-2-show a, .account .container-lg .order-info-add-modal-2-show a, .account .container-xl .order-info-add-modal-2-show a, .account .container-xxl .order-info-add-modal-2-show a {
+  background-color: #1a1a1a;
+  padding: 12px;
+  color: #dbe5f5;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 12px;
+}
+.account .container-fluid .order-info-add-modal-2-show a svg, .account .container-sm .order-info-add-modal-2-show a svg, .account .container-md .order-info-add-modal-2-show a svg, .account .container-lg .order-info-add-modal-2-show a svg, .account .container-xl .order-info-add-modal-2-show a svg, .account .container-xxl .order-info-add-modal-2-show a svg {
+  width: 32px;
+}
+.account .container-fluid .order-info-add-modal-2-show .width-form, .account .container-sm .order-info-add-modal-2-show .width-form, .account .container-md .order-info-add-modal-2-show .width-form, .account .container-lg .order-info-add-modal-2-show .width-form, .account .container-xl .order-info-add-modal-2-show .width-form, .account .container-xxl .order-info-add-modal-2-show .width-form {
+  min-width: 700px;
+}
+.account .container-fluid .order-info, .account .container-sm .order-info, .account .container-md .order-info, .account .container-lg .order-info, .account .container-xl .order-info, .account .container-xxl .order-info {
+  padding-left: 40px;
+}
+.account .container-fluid .order-info-add-title, .account .container-sm .order-info-add-title, .account .container-md .order-info-add-title, .account .container-lg .order-info-add-title, .account .container-xl .order-info-add-title, .account .container-xxl .order-info-add-title {
+  margin-left: 20px;
+}
+.account .container-fluid .order-info-add-title p, .account .container-sm .order-info-add-title p, .account .container-md .order-info-add-title p, .account .container-lg .order-info-add-title p, .account .container-xl .order-info-add-title p, .account .container-xxl .order-info-add-title p {
+  font-size: 28px;
+  font-weight: 700;
+}
+.account .container-fluid .order-info-add .tab-header, .account .container-sm .order-info-add .tab-header, .account .container-md .order-info-add .tab-header, .account .container-lg .order-info-add .tab-header, .account .container-xl .order-info-add .tab-header, .account .container-xxl .order-info-add .tab-header {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 700;
+}
+.account .container-fluid .order-info-add .tab-header .in-progess, .account .container-sm .order-info-add .tab-header .in-progess, .account .container-md .order-info-add .tab-header .in-progess, .account .container-lg .order-info-add .tab-header .in-progess, .account .container-xl .order-info-add .tab-header .in-progess, .account .container-xxl .order-info-add .tab-header .in-progess {
+  padding: 12px;
+  border-bottom: 4px solid black;
+  margin-right: 10px;
+}
+.account .container-fluid .order-info-add .tab-header .complete, .account .container-sm .order-info-add .tab-header .complete, .account .container-md .order-info-add .tab-header .complete, .account .container-lg .order-info-add .tab-header .complete, .account .container-xl .order-info-add .tab-header .complete, .account .container-xxl .order-info-add .tab-header .complete {
+  padding: 12px;
+  border-bottom: 4px solid black;
+}
+.account .container-fluid .order-info .fs, .account .container-sm .order-info .fs, .account .container-md .order-info .fs, .account .container-lg .order-info .fs, .account .container-xl .order-info .fs, .account .container-xxl .order-info .fs {
+  font-size: 24px;
+}
+.account .container-fluid .order-info .order-info-add-click svg, .account .container-sm .order-info .order-info-add-click svg, .account .container-md .order-info .order-info-add-click svg, .account .container-lg .order-info .order-info-add-click svg, .account .container-xl .order-info .order-info-add-click svg, .account .container-xxl .order-info .order-info-add-click svg {
+  width: 30px;
+}
+.account .container-fluid .order-info .address-info-add-modal-show button a, .account .container-sm .order-info .address-info-add-modal-show button a, .account .container-md .order-info .address-info-add-modal-show button a, .account .container-lg .order-info .address-info-add-modal-show button a, .account .container-xl .order-info .address-info-add-modal-show button a, .account .container-xxl .order-info .address-info-add-modal-show button a {
+  text-decoration: none;
+}
+.account .container-fluid .order-info .media-prod img, .account .container-sm .order-info .media-prod img, .account .container-md .order-info .media-prod img, .account .container-lg .order-info .media-prod img, .account .container-xl .order-info .media-prod img, .account .container-xxl .order-info .media-prod img {
+  width: 120px;
+}
+.account .container-fluid .order-info .code-order-list, .account .container-sm .order-info .code-order-list, .account .container-md .order-info .code-order-list, .account .container-lg .order-info .code-order-list, .account .container-xl .order-info .code-order-list, .account .container-xxl .order-info .code-order-list {
+  display: flex;
+  align-items: center;
+}
+.account .container-fluid .order-info .code-order-list a, .account .container-sm .order-info .code-order-list a, .account .container-md .order-info .code-order-list a, .account .container-lg .order-info .code-order-list a, .account .container-xl .order-info .code-order-list a, .account .container-xxl .order-info .code-order-list a {
+  text-decoration: none;
+}
+.account .container-fluid .order-info .code-order-list .status-order, .account .container-sm .order-info .code-order-list .status-order, .account .container-md .order-info .code-order-list .status-order, .account .container-lg .order-info .code-order-list .status-order, .account .container-xl .order-info .code-order-list .status-order, .account .container-xxl .order-info .code-order-list .status-order {
+  text-align: right;
+}
+.account .container-fluid .order-info .content-order .items-prod-in-orders, .account .container-sm .order-info .content-order .items-prod-in-orders, .account .container-md .order-info .content-order .items-prod-in-orders, .account .container-lg .order-info .content-order .items-prod-in-orders, .account .container-xl .order-info .content-order .items-prod-in-orders, .account .container-xxl .order-info .content-order .items-prod-in-orders {
+  display: flex;
+  align-items: center;
+}
+.account .container-fluid .order-info .content-order .items-prod-in-orders .vendor-prod, .account .container-sm .order-info .content-order .items-prod-in-orders .vendor-prod, .account .container-md .order-info .content-order .items-prod-in-orders .vendor-prod, .account .container-lg .order-info .content-order .items-prod-in-orders .vendor-prod, .account .container-xl .order-info .content-order .items-prod-in-orders .vendor-prod, .account .container-xxl .order-info .content-order .items-prod-in-orders .vendor-prod {
+  font-size: 20px;
+  font-weight: 600;
+}
+.account .container-fluid .order-info .list-order-page, .account .container-sm .order-info .list-order-page, .account .container-md .order-info .list-order-page, .account .container-lg .order-info .list-order-page, .account .container-xl .order-info .list-order-page, .account .container-xxl .order-info .list-order-page {
+  display: none;
+}
+.account .container-fluid .order-info .tab-content, .account .container-sm .order-info .tab-content, .account .container-md .order-info .tab-content, .account .container-lg .order-info .tab-content, .account .container-xl .order-info .tab-content, .account .container-xxl .order-info .tab-content {
+  font-size: 16px;
+}
+.account .container-fluid .order-info .wrap-price-quantity .price-prod, .account .container-sm .order-info .wrap-price-quantity .price-prod, .account .container-md .order-info .wrap-price-quantity .price-prod, .account .container-lg .order-info .wrap-price-quantity .price-prod, .account .container-xl .order-info .wrap-price-quantity .price-prod, .account .container-xxl .order-info .wrap-price-quantity .price-prod {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+@media (max-width: 1023.8px) {
+  .order-info {
+    padding-left: 0px !important;
+  }
+}
+.account {
+  padding: 32px;
+}
+.account .container-fluid .account-sidebar-title, .account .container-sm .account-sidebar-title, .account .container-md .account-sidebar-title, .account .container-lg .account-sidebar-title, .account .container-xl .account-sidebar-title, .account .container-xxl .account-sidebar-title {
+  background-color: #f2f2f2;
+  height: 100px;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+.account .container-fluid .account-sidebar-title p, .account .container-sm .account-sidebar-title p, .account .container-md .account-sidebar-title p, .account .container-lg .account-sidebar-title p, .account .container-xl .account-sidebar-title p, .account .container-xxl .account-sidebar-title p {
+  font-size: 28px;
+  font-weight: 700;
+}
+.account .container-fluid .account-sidebar-main, .account .container-sm .account-sidebar-main, .account .container-md .account-sidebar-main, .account .container-lg .account-sidebar-main, .account .container-xl .account-sidebar-main, .account .container-xxl .account-sidebar-main {
+  height: 400px;
+  background-color: #f2f2f2;
+}
+.account .container-fluid .account-sidebar-main ul, .account .container-sm .account-sidebar-main ul, .account .container-md .account-sidebar-main ul, .account .container-lg .account-sidebar-main ul, .account .container-xl .account-sidebar-main ul, .account .container-xxl .account-sidebar-main ul {
+  padding-top: 12px;
+}
+.account .container-fluid .account-sidebar-main ul li, .account .container-sm .account-sidebar-main ul li, .account .container-md .account-sidebar-main ul li, .account .container-lg .account-sidebar-main ul li, .account .container-xl .account-sidebar-main ul li, .account .container-xxl .account-sidebar-main ul li {
+  margin-top: 12px;
+  padding: 12px;
+  list-style: none;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  font-weight: 500;
+  gap: 12px;
+}
+.account .container-fluid .account-sidebar-main ul li svg, .account .container-sm .account-sidebar-main ul li svg, .account .container-md .account-sidebar-main ul li svg, .account .container-lg .account-sidebar-main ul li svg, .account .container-xl .account-sidebar-main ul li svg, .account .container-xxl .account-sidebar-main ul li svg {
+  width: 30px;
+}
+.account .container-fluid .account-sidebar-main ul li a, .account .container-sm .account-sidebar-main ul li a, .account .container-md .account-sidebar-main ul li a, .account .container-lg .account-sidebar-main ul li a, .account .container-xl .account-sidebar-main ul li a, .account .container-xxl .account-sidebar-main ul li a {
+  display: flex;
+  font-size: 16px;
+  text-decoration: none;
+  color: inherit;
+  align-items: center;
+  width: 100%;
+}
+.account .container-fluid .account-sidebar-main ul li:hover, .account .container-sm .account-sidebar-main ul li:hover, .account .container-md .account-sidebar-main ul li:hover, .account .container-lg .account-sidebar-main ul li:hover, .account .container-xl .account-sidebar-main ul li:hover, .account .container-xxl .account-sidebar-main ul li:hover {
+  margin-right: 32px;
+  background-color: white;
+}
+.account .container-fluid .order-detail__actions, .account .container-sm .order-detail__actions, .account .container-md .order-detail__actions, .account .container-lg .order-detail__actions, .account .container-xl .order-detail__actions, .account .container-xxl .order-detail__actions {
+  margin-bottom: 32px;
+}
+.account .container-fluid .order-detail__meta, .account .container-sm .order-detail__meta, .account .container-md .order-detail__meta, .account .container-lg .order-detail__meta, .account .container-xl .order-detail__meta, .account .container-xxl .order-detail__meta {
+  background-color: #f2f2f2;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.account .container-fluid .order-detail__meta .order-detail__content, .account .container-sm .order-detail__meta .order-detail__content, .account .container-md .order-detail__meta .order-detail__content, .account .container-lg .order-detail__meta .order-detail__content, .account .container-xl .order-detail__meta .order-detail__content, .account .container-xxl .order-detail__meta .order-detail__content {
+  padding: 24px;
+  border-right: 1px;
+}
+.account .container-fluid .order-detail__meta .order-detail__content-2, .account .container-sm .order-detail__meta .order-detail__content-2, .account .container-md .order-detail__meta .order-detail__content-2, .account .container-lg .order-detail__meta .order-detail__content-2, .account .container-xl .order-detail__meta .order-detail__content-2, .account .container-xxl .order-detail__meta .order-detail__content-2 {
+  padding: 24px;
+}
+.account .container-fluid .order-detail .order-detail__shipment-detail, .account .container-sm .order-detail .order-detail__shipment-detail, .account .container-md .order-detail .order-detail__shipment-detail, .account .container-lg .order-detail .order-detail__shipment-detail, .account .container-xl .order-detail .order-detail__shipment-detail, .account .container-xxl .order-detail .order-detail__shipment-detail {
+  display: flex;
+  justify-content: space-between;
+}
+.account .container-fluid .order-detail .order-detail__items, .account .container-sm .order-detail .order-detail__items, .account .container-md .order-detail .order-detail__items, .account .container-lg .order-detail .order-detail__items, .account .container-xl .order-detail .order-detail__items, .account .container-xxl .order-detail .order-detail__items {
+  padding: 32px 0px;
+  border-bottom: 4px solid #f2f2f2;
+}
+.account .container-fluid .order-detail .product, .account .container-sm .order-detail .product, .account .container-md .order-detail .product, .account .container-lg .order-detail .product, .account .container-xl .order-detail .product, .account .container-xxl .order-detail .product {
+  display: flex;
+  align-items: center;
+}
+.account .container-fluid .order-detail .product-brand, .account .container-sm .order-detail .product-brand, .account .container-md .order-detail .product-brand, .account .container-lg .order-detail .product-brand, .account .container-xl .order-detail .product-brand, .account .container-xxl .order-detail .product-brand {
+  font-weight: 600;
+  font-size: 20px;
+}
+.account .container-fluid .order-detail .product .text-wrapper, .account .container-sm .order-detail .product .text-wrapper, .account .container-md .order-detail .product .text-wrapper, .account .container-lg .order-detail .product .text-wrapper, .account .container-xl .order-detail .product .text-wrapper, .account .container-xxl .order-detail .product .text-wrapper {
+  margin-left: 24px;
+}
+.account .container-fluid .order-detail .product .text-wrapper .quantity, .account .container-sm .order-detail .product .text-wrapper .quantity, .account .container-md .order-detail .product .text-wrapper .quantity, .account .container-lg .order-detail .product .text-wrapper .quantity, .account .container-xl .order-detail .product .text-wrapper .quantity, .account .container-xxl .order-detail .product .text-wrapper .quantity {
+  font-size: 20px;
+}
+.account .container-fluid .order-detail .product .image-wrapper .lazyloaded, .account .container-sm .order-detail .product .image-wrapper .lazyloaded, .account .container-md .order-detail .product .image-wrapper .lazyloaded, .account .container-lg .order-detail .product .image-wrapper .lazyloaded, .account .container-xl .order-detail .product .image-wrapper .lazyloaded, .account .container-xxl .order-detail .product .image-wrapper .lazyloaded {
+  width: 100px;
+}
+.account .container-fluid .order-detail .order-detail__summary, .account .container-sm .order-detail .order-detail__summary, .account .container-md .order-detail .order-detail__summary, .account .container-lg .order-detail .order-detail__summary, .account .container-xl .order-detail .order-detail__summary, .account .container-xxl .order-detail .order-detail__summary {
+  text-transform: uppercase;
+  padding: 32px 0;
+  letter-spacing: 2px;
+}
+.account .container-fluid .order-detail .order-detail__summary h3, .account .container-sm .order-detail .order-detail__summary h3, .account .container-md .order-detail .order-detail__summary h3, .account .container-lg .order-detail .order-detail__summary h3, .account .container-xl .order-detail .order-detail__summary h3, .account .container-xxl .order-detail .order-detail__summary h3, .account .container-fluid .order-detail .order-detail__summary .h3, .account .container-sm .order-detail .order-detail__summary .h3, .account .container-md .order-detail .order-detail__summary .h3, .account .container-lg .order-detail .order-detail__summary .h3, .account .container-xl .order-detail .order-detail__summary .h3, .account .container-xxl .order-detail .order-detail__summary .h3 {
+  margin-bottom: 24px;
+}
+.account .container-fluid .order-detail .order-detail__summary .order-detail__subtotal, .account .container-sm .order-detail .order-detail__summary .order-detail__subtotal, .account .container-md .order-detail .order-detail__summary .order-detail__subtotal, .account .container-lg .order-detail .order-detail__summary .order-detail__subtotal, .account .container-xl .order-detail .order-detail__summary .order-detail__subtotal, .account .container-xxl .order-detail .order-detail__summary .order-detail__subtotal {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+}
+.account .container-fluid .order-detail .order-detail__summary .order-detail__shipping-fee, .account .container-sm .order-detail .order-detail__summary .order-detail__shipping-fee, .account .container-md .order-detail .order-detail__summary .order-detail__shipping-fee, .account .container-lg .order-detail .order-detail__summary .order-detail__shipping-fee, .account .container-xl .order-detail .order-detail__summary .order-detail__shipping-fee, .account .container-xxl .order-detail .order-detail__summary .order-detail__shipping-fee {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+}
+.account .container-fluid .order-detail .order-detail__summary .order-detail__promo-code, .account .container-sm .order-detail .order-detail__summary .order-detail__promo-code, .account .container-md .order-detail .order-detail__summary .order-detail__promo-code, .account .container-lg .order-detail .order-detail__summary .order-detail__promo-code, .account .container-xl .order-detail .order-detail__summary .order-detail__promo-code, .account .container-xxl .order-detail .order-detail__summary .order-detail__promo-code {
+  margin-bottom: 48px;
+  display: flex;
+  justify-content: space-between;
+}
+.account .container-fluid .order-detail .order-detail__summary .order-detail__total, .account .container-sm .order-detail .order-detail__summary .order-detail__total, .account .container-md .order-detail .order-detail__summary .order-detail__total, .account .container-lg .order-detail .order-detail__summary .order-detail__total, .account .container-xl .order-detail .order-detail__summary .order-detail__total, .account .container-xxl .order-detail .order-detail__summary .order-detail__total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.account .address-info {
+  padding-left: 80px;
+}
+.account .address-info-add-title p {
+  font-size: 28px;
+  font-weight: 700;
+}
+.account .address-info-add-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.account .address-info-add-modal-icon svg {
+  width: 130px;
+  color: rgba(38, 38, 38, 0.3450980392);
+}
+.account .address-info-add-modal-show {
+  text-align: center;
+}
+.account .address-info-add-modal-show span {
+  font-size: 22px;
+  font-weight: 700;
+}
+.account .address-info-add-modal-show p {
+  padding-top: 6px;
+  color: #1a1a1a;
+}
+.account .address-info-add-modal-show a {
+  background-color: #1a1a1a;
+  padding: 12px;
+  color: #dbe5f5;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 12px;
+}
+.account .address-info-add-modal-show a svg {
+  width: 32px;
+}
+.account .address-info-add-modal-show .width-form {
+  min-width: 700px;
+}
+.account .account-address {
+  width: 400px;
+}
+.account .address {
+  display: none;
+  background-color: #f2f2f2;
+  padding: 32px;
+}
+
+@media (max-width: 1023.8px) {
+  .address-info {
+    padding-left: 0px !important;
+  }
+}
 /* reset */
 * {
   box-sizing: border-box;
