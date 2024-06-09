@@ -327,17 +327,16 @@
     }
 }
 
-
-.product2_titel {   
+.product2_titel {
     justify-content: space-between;
     display: flex;
     width: 90%;
     padding-inline: 20px;
-     margin: 0px auto;
+    margin: 0px auto;
 
     &_xt {
         text-align: center;
-            }
+    }
 }
 
 .product2__controls {
@@ -350,7 +349,6 @@
     margin-bottom: 1.8rem;
     display: flex;
     padding-inline: 5%;
-
 }
 
 .product2__buttons {

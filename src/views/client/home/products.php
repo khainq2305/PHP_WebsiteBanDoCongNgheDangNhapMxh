@@ -1,41 +1,47 @@
 <div class="container product2_titel">
     <h3 class="brand-title">Sản phẩm mới và sắp về</h3>
-    <a href="#" class="product2_titel_xt">Xem Thêm</a>
+    <a href="?url=products" class="product2_titel_xt">Xem Thêm</a>
 </div>
 
 
 <div class="product">
     <div class="product__viewport">
 
-        <div class="product__container">
-            <?php for ($i = 0; $i <= 10; $i++) {
-        echo '  <div class="product__slide">
-        <div class="product__slide__image">
-          <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700" alt="" class="product__slide__background">
-        </div>
-        <div class="product__slide__number">
-        <div>
+        <div class="products__container" style="cursor:pointer" onclick="window.location.href='?url=product';">
+            <?php for ($i = 0; $i <= 10; $i++) :
+                ?>
+            <div class="product__slide">
+                <div class="product__slide__image">
+                    <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
+                        alt="" class="product__slide__background">
+                </div>
+                <div class="product__slide__number">
+                    <div>
 
-        <p class="product__slide__text">Keycapqưeqweqeq & Phụ kiện bàn phím cơ </p>
-        <p class="product__slide__price"> eqeqeqe </p>
-        </div>
-        <div class="product__slide__number__imgs">
-      <div class="product__slide__number__img">
-    <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700" alt="" class="product__slide__background__number__img">
-    </div>
+                        <p class="product__slide__text">Keycapqưeqweqeq & Phụ kiện bàn phím cơ </p>
+                        <p class="product__slide__price"> eqeqeqe </p>
+                    </div>
+                    <div class="product__slide__number__imgs">
+                        <div class="product__slide__number__img">
+                            <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
+                                alt="" class="product__slide__background__number__img">
+                        </div>
 
-  <div class="product__slide__number__img">
-  <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700" alt="" class="product__slide__background__number__img">
-  </div>
-  
-  <div class="product__slide__number__img">
-  <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700" alt="" class="product__slide__background__number__img">
-  </div>
-</div>
+                        <div class="product__slide__number__img">
+                            <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
+                                alt="" class="product__slide__background__number__img">
+                        </div>
 
-        </div>
-      </div>';
-    } ?>
+                        <div class="product__slide__number__img">
+                            <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
+                                alt="" class="product__slide__background__number__img">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <?php
+            endfor ?>
         </div>
     </div>
 
@@ -64,4 +70,4 @@
     </div>
 </div>
 
-<script src="./../../../../../public/assets/js/products.js"></script>
+<script src="./public/assets/js/products.js"></script>
