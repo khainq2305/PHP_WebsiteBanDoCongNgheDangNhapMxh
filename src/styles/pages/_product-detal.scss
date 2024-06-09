@@ -113,12 +113,14 @@
         font-size: 28px;
         font-weight: bold;
     }
-    ul {
-        display: grid;
-        row-gap: 10px;
+    &__ultext{
+        ul {
+            display: grid;
+            row-gap: 10px;
+        }
+        li {
+            font-size: 18px;
     }
-    li {
-        font-size: 18px;
     }
     &__buy {
         padding-inline: 10px;
@@ -137,9 +139,10 @@
                 border-radius: 10px;
             }
         }
-        &__size {
+        &__list {
             display: flex;
-            button {
+            padding: 0px;
+            li {
                 display: flex;
                 justify-content: center;
                 align-items: center;
@@ -148,6 +151,7 @@
                 height: 45px;
                 border-radius: 30px;
                 border: 2px solid $color-text-gray;
+                
             }
         }
         &__quantity {
@@ -191,4 +195,14 @@
             }
         }
     }
+}
+
+.mrl0 {
+    margin-left: 0px !important;
+}
+
+
+.active {
+    background-color: #000 !important;
+    color: #ffffff;
 }
