@@ -22,9 +22,9 @@ function img(anything) {
     line.style.background = change;
   }
   
-  function changeBorder() {
-      document.getElementById('#slide-img').classList.add('.active')
-  }
+  // function changeBorder() {
+  //     document.getElementById('#slide-img').classList.add('.active')
+  // }
   
-  console.log(changeBorder());
+  // console.log(changeBorder());
   
