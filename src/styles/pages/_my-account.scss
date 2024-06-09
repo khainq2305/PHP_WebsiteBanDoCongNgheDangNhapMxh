@@ -21,19 +21,23 @@
                   padding-top: 12px;
                   li{
                      margin-top: 12px;
-                     padding: 12px;
-                     list-style: none;
-                     display: flex;
-                     text-align: left;
-                     align-items: center;
-                     font-weight:$fw-medium;
-                     gap: 12px;
+                      padding: 12px;
+                      list-style: none;
+                      display: flex;
+                      text-align: left;
+                      align-items: center;
+                      font-weight:$fw-medium;
+                      gap: 12px;
                      svg{
                         width: 30px;
                      }
                      a{
+                        display: flex;
                         font-size: $fs-body;
                         text-decoration: none;
+                        color: inherit;
+                        align-items: center;
+                        width: 100%;
                      }
                      &:hover {
                         margin-right: 32px;
@@ -65,4 +69,9 @@
    }
 }
 
+@include down(1024px) {
+   .account-info{
+      padding-left: 0px !important;
+   }
+}
 

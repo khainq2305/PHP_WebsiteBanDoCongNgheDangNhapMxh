@@ -10,6 +10,9 @@ $url = isset($_GET['url']) ? $_GET['url'] : '';
 if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     $pathViews = './src/views/client/';
     switch ($url) {
+        case 'my-account':
+            include $pathViews . 'profile/my-account.php';
+            break;
         case 'my-account-change-password':
             include $pathViews . 'profile/change-password.php';
             break;

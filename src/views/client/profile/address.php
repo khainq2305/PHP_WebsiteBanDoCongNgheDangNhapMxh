@@ -1,0 +1,124 @@
+<?php
+include './src/views/client/include/header.php';
+?>
+<section class="account">
+    <div class="container-fluid">
+        <div class="row g-0">
+        <?php
+            include './src/views/client/profile/account-sidebar.php';
+            ?>
+            <div class="col-lg-9 hiden">
+                <div class="address-info">
+                    <div class="address-info-add">
+                        <div class="address-info-add-title">
+                            <p>Địa chỉ</p>
+                        </div>
+                        <div class="address-info-add-modal">
+                            <div class="address-info-add-modal-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="0.5" stroke="currentColor" class="size-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                </svg>
+
+                            </div>
+                            <div class="address-info-add-modal-show">
+                                <span>Không có địa chỉ lưu sẵn!</span>
+                                <p>Lưu sẵn địa chỉ ở đây để rút ngắn thời gian đặt hàng.</p>
+                                <button type="button" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                                    <a href="" class="modal-dialog modal-dialog-scrollable">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor" class="size-6">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 4.5v15m7.5-7.5h-15" />
+                                        </svg>
+                                        THÊM ĐỊA CHỈ
+                                    </a>
+                                </button>
+                                <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static"
+                                    data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel"
+                                    aria-hidden="true">
+                                    <div class="modal-dialog width-form">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title fw-bold" id="staticBackdropLabel">THÊM ĐỊA CHỈ
+                                                </h4>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form>
+                                                    <div class="form-group text-start">
+                                                        <label for="" class="form-label">FIST NAME</label>
+                                                        <input type="text" class="form-control p-3" name="" id="">
+                                                    </div>
+                                                    <div class="form-group text-start">
+                                                        <label for="" class="form-label">LAST NAME</label>
+                                                        <input type="text" class="form-control p-3" name="" id="">
+                                                    </div>
+                                                    <div class="form-group text-start">
+                                                        <label for="" class="form-label">PHONE NUMBER</label>
+                                                        <input type="text" class="form-control p-3" name="" id="">
+                                                    </div>
+                                                    <div class="form-group text-start">
+                                                        <label for="" class="form-label">ADDRESS</label>
+                                                        <input type="text" class="form-control p-3" name="" id="">
+                                                    </div>
+                                                    <div class="form-group text-start">
+                                                        <label for="" class="form-label">PROVINCE/CITY</label>
+                                                        <input type="text" class="form-control p-3" name="" id="">
+                                                    </div>
+                                                    <div class="form-group text-start">
+                                                        <label for="" class="form-label">DISTRICT</label>
+                                                        <input type="text" class="form-control p-3" name="" id="">
+                                                    </div>
+                                                    <div class="form-group text-start">
+                                                        <label for="" class="form-label">WARDS</label>
+                                                        <input type="text" class="form-control p-3" name="" id="">
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-success">Save</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="address">
+                                <h4 class="address__name">
+                                    <span>
+                                        Nguyen Hoaibao
+                                    </span>
+                                    <a href="javascript:void(0);">
+                                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M7.5 16.8739H3.75C3.58424 16.8739 3.42527 16.8081 3.30806 16.6909C3.19085 16.5737 3.125 16.4147 3.125 16.2489V12.7578C3.125 12.6757 3.14117 12.5945 3.17258 12.5186C3.20398 12.4428 3.25002 12.3739 3.30806 12.3159L12.6831 2.94087C12.8003 2.82366 12.9592 2.75781 13.125 2.75781C13.2908 2.75781 13.4497 2.82366 13.5669 2.94087L17.0581 6.43199C17.1753 6.5492 17.2411 6.70817 17.2411 6.87393C17.2411 7.03969 17.1753 7.19866 17.0581 7.31587L7.5 16.8739Z"
+                                                stroke="#2E2E2E" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            <path d="M10.625 5L15 9.375" stroke="#2E2E2E" stroke-linecap="round"
+                                                stroke-linejoin="round"></path>
+                                        </svg>
+                                    </a>
+                                </h4>
+                                <p>
+                                    0343492104
+                                </p>
+                                <p class="mb-0">
+                                    Hem 51, Xã Thành An, Thị xã An Khê, Gia Lai
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<?php
+include './src/views/client/include/footer.php';
+?>
