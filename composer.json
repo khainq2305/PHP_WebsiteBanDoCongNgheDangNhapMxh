@@ -2,6 +2,11 @@
     "name": "fpt/php-project",
     "type": "project",
     "authors": [],
+    "autoload": {
+        "psr-4": {
+            "src\\": "src/"
+        }
+    },
     "scripts": {
         "build": [
             "vendor/bin/pscss --style=expanded src/styles/main.scss public/assets/css/main.css",
@@ -12,6 +17,7 @@
         ]
     },
     "require": {
-        "scssphp/scssphp": "^1.12"
+        "scssphp/scssphp": "^1.12",
+        "vlucas/phpdotenv": "^5.6"
     }
 }

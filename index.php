@@ -1,8 +1,24 @@
 <?php
 // var_dump($_SERVER['REQUEST_URI']);
+
+use src\controllers\TestController;
+use src\models\Database;
+
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
+
+
+require('./vendor/autoload.php');
+
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+
+putenv('DB_HOST=' . $_ENV['DB_HOST']);
+putenv('DB_USER=' . $_ENV['DB_USER']);
+putenv('DB_NAME=' . $_ENV['DB_NAME']);
+putenv('DB_PASSWORD=' . $_ENV['DB_PASSWORD']);
+
 
 
 $url = isset($_GET['url']) ? $_GET['url'] : '';
