@@ -95,9 +95,9 @@
     listap.forEach((li) => {
         li.addEventListener("click", function() {
             listap.forEach(li2 => {
-                li2.classList.remove("active");
+                li2.classList.remove("active-product");
             });
-            li.classList.add("active");
+            li.classList.add("active-product");
         });
     });
 </script>
