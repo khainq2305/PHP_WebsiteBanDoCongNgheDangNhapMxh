@@ -1,0 +1,90 @@
+<?php
+include './src/views/admin/layouts/header.php';
+?>
+
+<div class="container-scroller">
+    <?php
+    include './src/views/admin/layouts/navbar.php';
+    ?>
+    <div class="container-fluid page-body-wrapper">
+        <?php
+        include './src/views/admin/layouts/sidebar.php';
+        ?>
+        <div class="main-panel">
+            <div class="content-wrapper">
+
+                <div class="col-12 grid-margin stretch-card">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Sửa Voucher</h4>
+                            <form class="forms-sample" method="POST" action="?url=edit-voucher-submit">
+                                <div class="form-group">
+                                    <label for="name">ID</label>
+                                    <input type="text" class="form-control" id="id" placeholder="id" name="id" value="<?=$data['id']?>" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="name">Tên</label>
+                                    <input type="text" class="form-control" id="name" placeholder="Name" name="name" value="<?= $data['name'] ?>">
+                                </div>
+                                <div class="form-group">
+                                    <label for="code">Mã Voucher</label>
+                                    <input type="text" class="form-control" id="code" name="code" value="<?= $data['code'] ?>"></input>
+                                </div>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label for="">Giá giảm</label>
+                                            <div class="input-group">
+                                                <input type="number" class="form-control" value="<?= $data['discountRate'] ?>" name="discount-price" id="discountPrice">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="">Giá giảm (Tối đa)</label>
+                                            <div class="input-group">
+                                                <input type="number" class="form-control" value="<?= $data['maxDiscount'] ?>" name="discount-max" id="discountMax">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">VNĐ</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label class="col-sm-6 col-form-label">Ngày hết hạn</label>
+                                        <div class="col-sm-9" style="padding: 0">
+                                            <input class="form-control" type="datetime-local" id="expiredDate" name="expired-date" value="<?= $data['dueAt'] ?>">
+                                            <div id="invalidDate" style="display: none; color: red;">Vui lòng nhập ngày hợp lệ</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Trạng thái</label>
+                                    <div class="form-check form-check-success ">
+                                        <select class="form-control form-control-sm col-lg-2" name="status">
+                                            <option value="1" <?= $data['status'] == 1 ? 'selected' : '' ?>>Hoạt động</option>
+                                            <option value="2" <?= $data['status'] == 2 ? 'selected' : '' ?>>Không hoạt động</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" name="submit" class="btn btn-primary mr-2">Thêm</button>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <?php
+            include './src/views/admin/layouts/footer.php';
+            ?>
+            <?php
+            include './src/views/admin/layouts/script.php';
+            ?>
+        </div>
+    </div>
+</div>

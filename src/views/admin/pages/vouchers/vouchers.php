@@ -13,7 +13,6 @@ include './src/views/admin/layouts/header.php';
         <div class="main-panel">
             <div class="content-wrapper">
                 <?php
-                include './src/views/admin/components/statistic.php';
                 include './src/views/admin/pages/vouchers/voucher-add.php';
                 include './src/views/admin/pages/vouchers/vouchers-list.php';
                 

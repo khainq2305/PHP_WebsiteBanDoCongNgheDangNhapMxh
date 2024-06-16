@@ -3,6 +3,7 @@
 use src\Controllers\Client\ForgotPasswordController;
 use src\controllers\TestController;
 use src\models\Database;
+use src\Controllers\Admin\VoucherController;
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
@@ -97,12 +98,15 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     }
 } else {
     $pathViews = './src/views/admin/';
+    session_name('admin');
+    session_start();
     switch ($url) {
         case 'orders-list':
             include $pathViews . 'pages/orders/orders.php';
             break;
         case 'vouchers-list':
-            include $pathViews . 'pages/vouchers/vouchers.php';
+            $VoucherController = new VoucherController;
+            $VoucherController->index();
             break;
         case 'products-list':
             include $pathViews . 'pages/products/products.php';
@@ -119,6 +123,22 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'users-list':
             include $pathViews . 'pages/Users/users.php';
             break;
+        case 'add-voucher':
+            $VoucherController = new VoucherController;
+            $VoucherController->add();
+        break;
+        case 'delete-voucher':
+            $VoucherController = new VoucherController;
+            $VoucherController->deleteVoucher();
+        break;
+        case 'edit-voucher':
+            $VoucherController = new VoucherController();
+            $VoucherController->editVoucher();
+        break;
+        case 'edit-voucher-submit':
+            $VoucherController = new VoucherController();
+            $VoucherController->editHandle();
+        break;
         default:
             include $pathViews . 'index.php';
     }
