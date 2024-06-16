@@ -4,6 +4,9 @@ use src\Controllers\Client\ForgotPasswordController;
 use src\controllers\TestController;
 use src\models\Database;
 use src\Controllers\Admin\VoucherController;
+use src\Controllers\Client\UserController;
+use src\Models\Client\HomeController;
+
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
@@ -60,10 +63,16 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             include $pathViews . '/register.php';
             break;
         case 'login':
-            include $pathViews . '/login.php';
+            $UserController = new UserController;
+            $UserController->index();
+            break;
+        case 'login-submit':
+            $UserController = new UserController;
+            $UserController->login();
             break;
         case 'home':
-            include $pathViews . '/home/index.php';
+            $HomeController = new HomeController();
+            $HomeController->index();
             break;
         case 'contact':
             include $pathViews . '/contact/contact.php';
