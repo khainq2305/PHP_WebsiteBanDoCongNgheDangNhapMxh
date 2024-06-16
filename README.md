@@ -1,41 +1,130 @@
-<h1>Dự án xưởng PHP 01</h1>
 
--   Đề tài: Website thương mại điện tử
+<!-- PROJECT LOGO -->
+<br />
+<div align="center" id="readme-top">
+  <h3 align="center">Dự án PHP1 - Website TMĐT tích hợp đăng nhập MXH</h3>
+</div>
 
--   Công nghệ sử dụng: PHP, Bootstrap 5.
 
--   Thành viên: Hoàng Mến, Trường Thịnh, Nhựt Tiến, Chí Hào, Hữu Phúc, Hoài Bão,
-    Quốc Khải.
 
--   Giảng viên hướng dẫn: Trần Hoàng Lệ Chi.
--   Mentor: Bùi Hữu Lộc.
+<!-- TABLE OF CONTENTS -->
+<details>
+  <summary>Nội dung</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">Giới thiệu dự án</a>
+      <ul>
+        <li><a href="#built-with">Công nghệ</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#getting-started">Setup dự án</a>
+      <ul>
+        <li><a href="#prerequisites">Bắt đầu</a></li>
+        <li><a href="#installation">Cài đặt</a></li>
+      </ul>
+    </li>
+    <li><a href="#license">License</a></li>
+  </ol>
+</details>
 
--   Actor: Admin, Nhân Viên, Khách hàng, Khách hàng vãng lai
 
--   Sử dụng mô hình MVC.
 
--   Chức năng:
-    -   Admin: Tất cả chức năng của nhân viên, Quản lý nhân viên, Quản lý khách
-        hàng
-    -   Nhân viên: Quản lý mã giảm giá, Quản lý thương hiệu, Quản lý đơn hàng,
-        Quản lí loại sản phẩm, Quản lý sản phẩm, Quản lý khách hàng
-    -   Khách hàng: Đăng nhập, Đổi mật khẩu, Khôi phục mật khẩu, Thêm vào giỏ
-        hàng, Thanh toán sản phẩm, Nhập mã giảm giá, Xem trạng thái đơn hàng,
-        Đánh giá sản phẩm, Bình luận sản phẩm, Like sản phẩm.
-    -   Khách hàng vãng lai: Tìm sản phẩm, Xem sản phẩm, Đăng ký.
+<!-- ABOUT THE PROJECT -->
+## Website TMĐT tích hợp đăng nhập MXH
 
-# Muốn format thì máy phải có cài node
 
-# sau khi cài node, vào dự án gõ npm i (chỉ gõ 1 lần, nếu clone dự án lại thì phải chạy lại)
+Dự án Website về đề tài TMĐT hiện đại và tiện lợi, cho phép người dùng trải nghiệm mua sắm trực tuyến một cách dễ dàng và an toàn.
 
-# chạy npm run script-name (format, styles)
+### Tính năng nổi bật: Đăng nhập Mạng xã hội
+Website có hỗ trợ đăng nhập bằng các tài khoản mạng xã hội phổ biến như Facebook, Google, giúp người dùng dễ dàng truy cập và sử dụng.
 
-# format code php khi save
+Thành viên:
+* Hoàng Mến
+* Trường Thịnh
+* Nhựt Tiến
+* Chí Hào
+* Hữu Phúc
+* Hoài Bão
+* Quốc Khả
 
-# cài extensions perttier
+Giảng viên hướng dẫn: <a href="https://www.youtube.com/@ChiTHL">Cô Trần Hoàng Lệ Chi</a>
+<br>
+Mentor: Bùi Hữu Lộc
 
-# gõ ctrl + shift + p => tìm setting.json dán ddoạn code sdau vào đầu file
 
-"[php]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
-"editor.defaultFormatter": "esbenp.prettier-vscode", "editor.formatOnSave":
-true,
+Hãy đọc `readme.md` để biết cách setup dự án nhé.
+
+<p align="right">(<a href="#readme-top">Kéo lên trên</a>)</p>
+
+
+
+### Công nghệ sử dụng
+
+Đây là những công nghệ được sử dụng trong website.
+
+* <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" alt="php" width="40" height="40"/>
+* <img src="https://sass-lang.com/assets/img/styleguide/seal-color.png" width="40" height="40">
+* <img src="https://getcomposer.org/img/logo-composer-transparent4.png" width="40" height="40">
+* <img src="https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo-shadow.png" width="40" height="40"/>
+
+
+
+<p align="right">(<a href="#readme-top">Kéo lên trên</a>)</p>
+
+
+
+<!-- GETTING STARTED -->
+## Setup dự án
+
+Đây là phần hướng dẫn setup và chạy được dự án, hãy đọc kỹ để tránh bug nhé.
+
+### Bắt đầu
+_Lưu ý: Máy đã phải có sẵn Apache server như là Ampps hoặc XAMPP, PHP >= 7.4 Và MYSQL >= 5.7. Ngoài ra cần phải cài đặt composer theo đường link sau đây: https://getcomposer.org_
+
+
+### Cài đặt
+
+_Dưới đây sẽ là phần hướng dẫn cài đặt._
+
+1. Truy cập vào đường link Repo
+2. Mở terminal và chạy lệnh
+   ```sh
+   git clone https://github.com/HoangMen1902/Du-An-PHP1.git
+   ```
+3. Chạy composer
+   ```sh
+   composer i
+   ```
+4. Chạy npm
+   ```sh
+   npm i
+   ```
+5. Copy file `.env.example` và đổi tên thành `.env`, sau đó chỉnh thông tin lại (Tuỳ chỉnh), File mẫu:
+   ```env
+    DB_HOST="127.0.0.1"
+    DB_NAME='websitebanhang'
+    DB_USER='root'
+    DB_PASSWORD='admin'
+    APP_URL=http://localhost:8080/
+   ```
+   
+7. Chạy web
+   ```sh
+   npm run web
+   ```
+8. Chạy CSS
+   ```sh
+   npm run styles
+   ```
+<p align="right">(<a href="#readme-top">Kéo lên trên</a>)</p>
+
+
+<!-- LICENSE -->
+## License
+
+Distributed under the MIT License. See `LICENSE.txt` for more information.
+
+<p align="right">(<a href="#readme-top">Kéo lên trên</a>)</p>
+
+
