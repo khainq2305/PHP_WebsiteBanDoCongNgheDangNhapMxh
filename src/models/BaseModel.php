@@ -84,16 +84,12 @@ abstract class BaseModel implements CrudInterface
     }
     public function delete(int $id): bool
     {
-        return 1;
+        $sql = "DELETE FROM $this->table WHERE $this->id=$id";
+        $result = $this->_conn->connect()->query($sql);
+        if($result){
+            return 1;
+        }
+        return false;
     }
 
-    public function login($username, $password) {
-        $sql = "SELECT * FROM $this->table WHERE username=? AND password=?";
-        $conn = $this->_conn->connect();
-        $stmt = $conn->prepare($sql);
-
-        $stmt->bind_param('ss', $username, $password);
-        $stmt->execute();
-        return $stmt->get_result()->fetch_assoc();
-    }
 }

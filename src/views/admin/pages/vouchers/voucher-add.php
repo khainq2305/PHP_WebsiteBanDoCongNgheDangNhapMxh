@@ -2,21 +2,22 @@
     <div class="card">
         <div class="card-body">
             <h4 class="card-title">Thêm mã giảm giá</h4>
-            <form class="forms-sample">
+            <form class="forms-sample" method="POST" action="?url=add-voucher">
+
                 <div class="form-group">
-                    <label for="exampleInputName1">Tên</label>
-                    <input type="text" class="form-control" id="exampleInputName1" placeholder="Name">
+                    <label for="name">Tên</label>
+                    <input type="text" class="form-control" id="name" placeholder="Name" name="name">
                 </div>
                 <div class="form-group">
-                    <label for="exampleInputEmail3">Mô tả</label>
-                    <textarea class="form-control" id="exampleTextarea1" rows="4"></textarea>
+                    <label for="code">Mã Voucher</label>
+                    <input type="text" class="form-control" id="code" name="code"></input>
                 </div>
                 <div class="form-group">
                     <div class="row">
                         <div class="col-md-6">
                             <label for="">Giá giảm</label>
                             <div class="input-group">
-                                <input type="number" class="form-control" aria-label="Amount (to the nearest dollar)">
+                                <input type="number" class="form-control" name="discount-price" id="discountPrice">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text">%</span>
                                 </div>
@@ -25,7 +26,7 @@
                         <div class="col-md-6">
                             <label for="">Giá giảm (Tối đa)</label>
                             <div class="input-group">
-                                <input type="number" class="form-control" aria-label="Amount (to the nearest dollar)">
+                                <input type="number" class="form-control" name="discount-max" id="discountMax">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text">VNĐ</span>
                                 </div>
@@ -35,22 +36,65 @@
                 </div>
                 <div class="form-group row">
                     <div class="col-md-6">
-                        <label class="col-sm-3 col-form-label">Ngày hết hạn</label>
-                        <div class="col-sm-9">
-                            <input class="form-control" type="date" placeholder="dd/mm/yyyy">
+                        <label class="col-sm-6 col-form-label">Ngày hết hạn</label>
+                        <div class="col-sm-9" style="padding: 0">
+                            <input class="form-control" type="datetime-local" step="1" id="expiredDate" name="expired-date">
+                            <div id="invalidDate" style="display: none; color: red;">Vui lòng nhập ngày hợp lệ</div>
                         </div>
                     </div>
                 </div>
                 <div class="form-group">
                     <label>Trạng thái</label>
-                    <div class="form-check form-check-success">
-                        <label class="toggle-switch toggle-switch-success">
-                            <input type="checkbox" checked>
-                            <span class="toggle-slider round"></span>
-                        </label>
+                    <div class="form-check form-check-success ">
+                        <select class="form-control form-control-sm col-lg-2" name="status">
+                            <option value="1">Hoạt động</option>
+                            <option value="2">Không hoạt động</option>
+                        </select>
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary mr-2">Thêm</button>
+                <button type="submit" name="submit" class="btn btn-primary mr-2">Thêm</button>
+                <?php
+                if (isset($_SESSION['voucher']['error'])) :
+                ?>
+                    <div class="alert alert-danger mt-5" role="alert">
+                        <?= $_SESSION['voucher']['error'] ?>
+                    </div>
+                <?php
+                    unset($_SESSION['voucher']);
+                endif;
+                ?>
+                <?php
+                if (isset($_SESSION['voucher']['success'])) :
+                ?>
+                    <div class="alert alert-success mt-5" role="alert">
+                        <?= $_SESSION['voucher']['success'] ?>
+                    </div>
+                <?php
+                    unset($_SESSION['voucher']['success']);
+                endif;
+                ?>
+
+                <?php
+                if (isset($_SESSION['voucher']['failDelete'])) :
+                ?>
+                    <div class="alert alert-danger mt-5" role="alert">
+                        <?= $_SESSION['voucher']['failDelete'] ?>
+                    </div>
+                <?php
+                    unset($_SESSION['voucher']);
+                endif;
+                ?>
+
+                <?php
+                if (isset($_SESSION['voucher']['successDelete'])) :
+                ?>
+                    <div class="alert alert-success mt-5" role="alert">
+                        <?= $_SESSION['voucher']['successDelete'] ?>
+                    </div>
+                <?php
+                    unset($_SESSION['voucher']);
+                endif;
+                ?>
             </form>
         </div>
     </div>
