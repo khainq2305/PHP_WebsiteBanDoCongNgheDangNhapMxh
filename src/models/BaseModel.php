@@ -6,7 +6,7 @@ use src\Interfaces\CrudInterface;
 
 abstract class BaseModel implements CrudInterface
 {
-    private $_conn;
+    protected $_conn;
 
     protected $table;
     protected $id;
@@ -71,6 +71,16 @@ abstract class BaseModel implements CrudInterface
     }
     public function update(int $id, array $data)
     {
+        $sql = "UPDATE $this->table SET";
+        foreach($data as $value=>$key){
+            $sql .= " $value='$key',";
+        }
+        $sql = rtrim($sql, ',');
+        $sql .= " WHERE $this->id=$id";
+        $conn = $this->_conn->connect();
+        $stmt = $conn->prepare($sql);
+        return $stmt->execute();
+        
     }
     public function delete(int $id): bool
     {

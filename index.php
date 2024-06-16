@@ -1,9 +1,8 @@
 <?php
 // var_dump($_SERVER['REQUEST_URI']);
-
+use src\Controllers\Client\ForgotPasswordController;
 use src\controllers\TestController;
 use src\models\Database;
-
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
@@ -25,6 +24,8 @@ $url = isset($_GET['url']) ? $_GET['url'] : '';
 
 if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     $pathViews = './src/views/client/';
+    session_name('client');
+    session_start();
     switch ($url) {
         case 'my-account':
             include $pathViews . 'profile/my-account.php';
@@ -44,7 +45,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'profile':
             include $pathViews . 'profile/my-account.php';
             break;
-            
+
         case 'product':
             include $pathViews . 'product/index.php';
             break;
@@ -69,6 +70,28 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'product2n':
             include $pathViews . '/product2n/product2n.php';
             break;
+        case 'forgot-password':
+            $ForgotPasswordController = new ForgotPasswordController;
+            $ForgotPasswordController->index();
+            break;
+        case 'reset-password':
+            $ForgotPasswordController = new ForgotPasswordController;
+            $ForgotPasswordController->sendMail();
+            break;
+        case 'new-password':
+            $ForgotPasswordController = new ForgotPasswordController;
+            $ForgotPasswordController->changePassword();
+            break;
+        case '404';
+            include $pathViews . '/404.php';
+            break;
+        case 'new-password-changed':
+            $ForgotPasswordController = new ForgotPasswordController;
+            $ForgotPasswordController->updatePassword();
+            break;
+        case'changed-success':
+            include $pathViews . 'success.php';
+            break;
         default:
             include $pathViews . 'home/index.php';
     }
@@ -91,13 +114,12 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             include $pathViews . 'index.php';
             break;
         case 'categories-list':
-                include $pathViews . 'pages/Categories/categories.php';
-                break;
+            include $pathViews . 'pages/Categories/categories.php';
+            break;
         case 'users-list':
             include $pathViews . 'pages/Users/users.php';
             break;
         default:
             include $pathViews . 'index.php';
-
     }
 }

@@ -1,0 +1,10 @@
+.failed-box {
+    text-align: center;
+    max-width: 80%;
+    margin: 3rem auto auto auto;
+    min-height: 25px;
+    background: rgba(190, 47, 37, 0.055);
+    font-weight: $fw-bold;
+    border: rgb(221, 104, 95) 2px solid;
+    border-radius: 10px;
+}

@@ -29,7 +29,8 @@
 @import './components/banner-product';
 @import './components/releated-product';
 @import './components/product-description';
-
+@import './components/sucess-box';
+@import './components/failed-box';
 // * layouts
 @import './layouts/header';
 @import './layouts/footer';
@@ -46,7 +47,7 @@
 @import './pages/order-detail';
 @import './pages/address';
 @import './pages/address';
-
+@import './pages/404';
 
 @import './pages/login';
 /* reset */
