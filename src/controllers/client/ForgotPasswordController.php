@@ -17,7 +17,12 @@ class ForgotPasswordController
         if (isset($_POST['email'])) {
             $email = $_POST['email'];
             $ResetPasswordModel = new ResetPasswordModel;
-            $ResetPasswordModel->sendEmail($email);
+            $result = $ResetPasswordModel->sendEmail($email);
+            if($result) {
+                header('location: /?url=forgot-password');
+            } else {
+                header('location: /?url=forgot-password');   
+            }
         }
     }
 

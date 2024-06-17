@@ -20,20 +20,20 @@ include './src/views/client/include/header.php';
         <?php
         if (isset($_SESSION['success'])) :
         ?>
-            <p class="text-success p-3 success-box"><?= $_SESSION['success'] ?></p>
+            <p class="text-success p-3 success-box m-auto"><?= $_SESSION['success'] ?></p>
         <?php
             unset($_SESSION['success']);
         endif;
         if (isset($_SESSION['ForgotPassword']['error'])) :
         ?>
 
-            <p class="text-danger p-3 failed-box"><?= $_SESSION['ForgotPassword']['error'] ?></p>
+            <p class="text-danger p-3 failed-box m-auto"><?= $_SESSION['ForgotPassword']['error'] ?></p>
         <?php
             unset($_SESSION['ForgotPassword']['error']);
         endif;
         if (isset($_SESSION['ForgotPassword']['no-data'])) :
         ?>
-            <p class="text-danger p-3 failed-box"><?= $_SESSION['ForgotPassword']['no-data'] ?></p>
+            <p class="text-danger p-3 failed-box m-auto"><?= $_SESSION['ForgotPassword']['no-data'] ?></p>
         <?php
             unset($_SESSION['ForgotPassword']['no-data']);
         endif;
