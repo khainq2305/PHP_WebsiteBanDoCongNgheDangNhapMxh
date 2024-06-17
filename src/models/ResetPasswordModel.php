@@ -1,7 +1,5 @@
 <?php
-
 namespace src\Models;
-
 use src\models\BaseModel;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
@@ -15,7 +13,7 @@ class ResetPasswordModel extends BaseModel
 
     protected $time = 'reset_token_expires';
 
-    public function sendEmail(string $email)
+    public function sendEmail(string $email): bool
     {
         $sql = "SELECT * FROM users WHERE email = ?";
         $conn = $this->_conn->connect();
@@ -26,8 +24,7 @@ class ResetPasswordModel extends BaseModel
 
         if (empty($email)) {
             $_SESSION['ForgotPassword']['error'] = 'Vui lòng nhập email hợp lệ';
-            header('location: /?url=forgot-password');
-            exit;
+            return false;
         }
 
         if ($result->num_rows > 0) {
@@ -64,16 +61,15 @@ class ResetPasswordModel extends BaseModel
 
                 $mail->send();
                 $_SESSION['success'] = 'Vui lòng kiểm tra Email của bạn';
-                header('Location: ?url=forgot-password');
-                exit;
+                return true;
             } catch (Exception $e) {
                 echo "Có lỗi xảy ra: {$mail->ErrorInfo}";
             }
         } else {
             $_SESSION['ForgotPassword']['no-data'] = 'Email này không tồn tại trong hệ thống';
-            header('location: /?url=forgot-password');
-            exit;
+            return false;
         }
+        return false;
     }
 
     public function checkToken(string $token)
