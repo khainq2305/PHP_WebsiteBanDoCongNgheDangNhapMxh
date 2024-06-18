@@ -9,7 +9,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="?url=users-list">
+            <a class="nav-link" href="?url=users">
                 <i class="typcn typcn-business-card menu-icon"></i>
                 <span class="menu-title">Người dùng</span>
             </a>

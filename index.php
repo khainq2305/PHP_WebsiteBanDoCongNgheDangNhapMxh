@@ -1,7 +1,6 @@
 <?php
 // var_dump($_SERVER['REQUEST_URI']);
 use src\Controllers\Client\ForgotPasswordController;
-use src\controllers\TestController;
 use src\models\Database;
 use src\Controllers\Admin\VoucherController;
 use src\controllers\client\LoginController;
@@ -14,8 +13,10 @@ ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
+use src\controllers\Admin\UserController as AdminUserController;
 
-require('./vendor/autoload.php');
+
+require ('./vendor/autoload.php');
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();
@@ -137,25 +138,38 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'categories-list':
             include $pathViews . 'pages/Categories/categories.php';
             break;
-        case 'users-list':
-            include $pathViews . 'pages/Users/users.php';
+        case 'users':
+            AdminUserController::index();
             break;
-        case 'add-voucher':
-            $VoucherController = new VoucherController;
-            $VoucherController->add();
-        break;
-        case 'delete-voucher':
-            $VoucherController = new VoucherController;
-            $VoucherController->deleteVoucher();
-        break;
-        case 'edit-voucher':
-            $VoucherController = new VoucherController();
-            $VoucherController->editVoucher();
-        break;
-        case 'edit-voucher-submit':
-            $VoucherController = new VoucherController();
-            $VoucherController->editHandle();
-        break;
+        case 'users-store':
+            AdminUserController::store();
+            break;
+        case 'users-edit':
+            AdminUserController::edit();
+            break;
+        case 'users-update':
+            AdminUserController::update();
+            break;
+        case 'users-delete':
+            AdminUserController::destroy();
+
+            break;
+            case 'add-voucher':
+                $VoucherController = new VoucherController;
+                $VoucherController->add();
+            break;
+            case 'delete-voucher':
+                $VoucherController = new VoucherController;
+                $VoucherController->deleteVoucher();
+            break;
+            case 'edit-voucher':
+                $VoucherController = new VoucherController();
+                $VoucherController->editVoucher();
+            break;
+            case 'edit-voucher-submit':
+                $VoucherController = new VoucherController();
+                $VoucherController->editHandle();
+            break;
         default:
             include $pathViews . 'index.php';
     }

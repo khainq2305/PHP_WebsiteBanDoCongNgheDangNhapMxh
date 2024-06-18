@@ -12,8 +12,8 @@
             "vendor/bin/pscss --style=expanded src/styles/main.scss public/assets/css/main.css",
             "vendor/bin/pscss --style=compressed src/styles/main.scss public/assets/css/main.min.css"
         ],
-        "watch": [
-            "sass ./src/styles/index.scss ./public/styles/main.css -w"
+        "styles": [
+            "sass ./src/styles/index.scss ./public/styles/main.css -watch"
         ]
     },
     "require": {

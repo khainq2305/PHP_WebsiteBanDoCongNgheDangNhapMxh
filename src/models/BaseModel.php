@@ -4,6 +4,7 @@ namespace src\models;
 
 use Exception;
 use src\Interfaces\CrudInterface;
+use mysqli;
 
 abstract class BaseModel implements CrudInterface
 {
@@ -89,12 +90,23 @@ abstract class BaseModel implements CrudInterface
     }
     public function delete(int $id): bool
     {
-        $sql = "DELETE FROM $this->table WHERE $this->id=$id";
-        $result = $this->_conn->connect()->query($sql);
-        if($result){
-            return 1;
-        }
-        return false;
+        $sql = "DELETE FROM $this->table WHERE $this->id=?";
+        $conn = $this->_conn->connect();
+        $stmt = $conn->prepare($sql);
+
+        $stmt->bind_param('i', $id);
+        return $stmt->execute();
+    }
+
+    public function login($username, $password)
+    {
+        $sql = "SELECT * FROM $this->table WHERE username=? AND password=?";
+        $conn = $this->_conn->connect();
+        $stmt = $conn->prepare($sql);
+
+        $stmt->bind_param('ss', $username, $password);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_assoc();
     }
 
 }
