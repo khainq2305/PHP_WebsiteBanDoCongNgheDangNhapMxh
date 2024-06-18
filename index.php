@@ -4,6 +4,7 @@ use src\Controllers\Client\ForgotPasswordController;
 use src\controllers\TestController;
 use src\models\Database;
 use src\Controllers\Admin\VoucherController;
+use src\controllers\client\LoginController;
 use src\Controllers\Client\UserController;
 use src\Models\Client\HomeController;
 
@@ -63,11 +64,11 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             include $pathViews . '/register.php';
             break;
         case 'login':
-            $UserController = new UserController;
+            $UserController = new LoginController;
             $UserController->index();
             break;
         case 'login-submit':
-            $UserController = new UserController;
+            $UserController = new LoginController;
             $UserController->login();
             break;
         case 'home':

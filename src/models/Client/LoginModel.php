@@ -1,18 +1,13 @@
 <?php
 
-namespace Src\Models\Client;
-
+namespace src\models\client;
 use src\models\BaseModel;
 
-class UserModel extends BaseModel {
-    protected $table = "users";
 
+class LoginModel extends BaseModel{
+
+    protected $table = 'users';
     private $email = 'email';
-    private $password = 'password';
-
-    public function updatePassword() {
-    }
-
 
     public function login($email, $password) : bool {
         $sql = "SELECT * FROM $this->table WHERE $this->email=?";
@@ -33,8 +28,7 @@ class UserModel extends BaseModel {
                 return false;
             }
         }
+        $_SESSION['User']['Error'] = 'Thông tin đăng nhập không chính xác';
         return false;
     }
 }
-
-?>

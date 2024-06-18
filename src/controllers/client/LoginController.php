@@ -1,41 +1,33 @@
 <?php
 
-namespace src\Controllers\Client;
+namespace src\controllers\client;
 
-use src\Models\Client\UserModel;
+use src\models\client\LoginModel;
 
-class UserController {
+class  LoginController {
+    private $LoginModel;
 
-    private $UserModel;
-
-    public function __construct()
-    {
-        $this->UserModel = new UserModel;
+    public function __construct() {
+        $this->LoginModel = new LoginModel();
     }
+
     public function index() {
         include './src/views/client/login.php';
     }
-
 
     public function login() {
         if(isset($_POST['submit']) && !empty($_POST['email']) && !empty($_POST['password'])) {
             $email = $_POST['email'];
             $password = $_POST['password'];
-            $result = $this->UserModel->login($email, $password);
+            $result = $this->LoginModel->login($email, $password);
             if($result) {
                 header('location: ?url=home');
             } else {
                 header('location: ?url=login');
             }
         } else {
-            header('location: ?url=404');
+            $_SESSION['User']['Error'] = 'Vui lòng nhập đầy đủ thông tin';
+            header('location: ?url=login');
         }
     }
 }
-
-
-
-
-
-
-?>
