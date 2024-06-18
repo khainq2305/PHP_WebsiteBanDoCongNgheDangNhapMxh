@@ -2,6 +2,7 @@
 
 namespace src\models;
 
+use Exception;
 use src\Interfaces\CrudInterface;
 
 abstract class BaseModel implements CrudInterface
@@ -42,31 +43,35 @@ abstract class BaseModel implements CrudInterface
         // $result = $this->_conn->connect()->query($sql);
         // return $result;
 
-
-        $sql = "INSERT INTO $this->table (";
-        foreach ($data as $key => $value) {
-            $sql .= "$key, ";
+        try {
+            $sql = "INSERT INTO $this->table (";
+            foreach ($data as $key => $value) {
+                $sql .= "$key, ";
+            }
+            // INSERT INTO $this->table (name, description, status, 
+            $sql = rtrim($sql, ", ");
+            // INSERT INTO $this->table (name, description, status
+            $sql .=   " ) VALUES (";
+            // INSERT INTO $this->table (name, description, status) VALUES (
+            foreach ($data as $key => $value) {
+                $sql .= "'$value', ";
+            }
+    
+            // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1', 
+            $sql = rtrim($sql, ", ");
+            // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1'
+    
+            $sql .= ")";
+            // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1')
+    
+            $conn = $this->_conn->connect();
+            $stmt = $conn->prepare($sql);
+    
+            return $stmt->execute();
+        } catch (Exception $e) {
+            return $e->getCode();
         }
-        // INSERT INTO $this->table (name, description, status, 
-        $sql = rtrim($sql, ", ");
-        // INSERT INTO $this->table (name, description, status
-        $sql .=   " ) VALUES (";
-        // INSERT INTO $this->table (name, description, status) VALUES (
-        foreach ($data as $key => $value) {
-            $sql .= "'$value', ";
-        }
 
-        // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1', 
-        $sql = rtrim($sql, ", ");
-        // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1'
-
-        $sql .= ")";
-        // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1')
-
-        $conn = $this->_conn->connect();
-        $stmt = $conn->prepare($sql);
-
-        return $stmt->execute();
 
     }
     public function update(int $id, array $data)

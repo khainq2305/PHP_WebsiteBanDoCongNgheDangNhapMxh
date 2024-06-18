@@ -5,8 +5,10 @@ use src\controllers\TestController;
 use src\models\Database;
 use src\Controllers\Admin\VoucherController;
 use src\controllers\client\LoginController;
+use src\controllers\client\RegisterController;
 use src\Controllers\Client\UserController;
 use src\Models\Client\HomeController;
+use src\models\client\RegisterModel;
 
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
@@ -61,7 +63,12 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             include $pathViews . '/products/products.php';
             break;
         case 'register':
-            include $pathViews . '/register.php';
+            $RegisterModel = new RegisterController;
+            $RegisterModel->index();
+            break;
+        case 'register-submit':
+            $RegisterModel = new RegisterController;
+            $RegisterModel->register();
             break;
         case 'login':
             $UserController = new LoginController;
