@@ -48,10 +48,15 @@ class VoucherController
                     header('Location: /admin?url=vouchers-list');
                     exit;
                 }
-                if ($this->VoucherModel->createVoucher($data)) {
+                if ($this->VoucherModel->createVoucher($data) === true) {
                     $_SESSION['voucher']['success'] = 'Đã thêm mới voucher thành công';
                     header('Location: /admin?url=vouchers-list');
                     exit;
+                } else {
+                    if($this->VoucherModel->createVoucher($data) === 1062) {
+                        $_SESSION['voucher']['error'] = "Voucher đã tồn tại";
+                        header('Location: /admin?url=vouchers-list');
+                    };
                 };
             }
         }
