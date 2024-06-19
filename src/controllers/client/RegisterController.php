@@ -41,7 +41,6 @@ class RegisterController {
                     $_SESSION['register']['completed'] = 'Đăng ký thành công';
                     header('location: ?url=register');
                 } else {
-                    var_dump($this->RegisterModel->register($data));
                     $_SESSION['register']['error'] = 'Có lỗi đã xảy ra';
                     header('location: ?url=register');
                 }

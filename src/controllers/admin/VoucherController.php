@@ -53,7 +53,7 @@ class VoucherController
                     header('Location: /admin?url=vouchers-list');
                     exit;
                 } else {
-                    if($this->VoucherModel->createVoucher($data) === 1062) {
+                    if ($this->VoucherModel->createVoucher($data) === 1062) {
                         $_SESSION['voucher']['error'] = "Voucher đã tồn tại";
                         header('Location: /admin?url=vouchers-list');
                     };
@@ -98,7 +98,6 @@ class VoucherController
                 'dueAt' => $_POST['expired-date'],
                 'status' => $_POST['status'],
             ];
-
             $empty = array_filter($data, function ($value) {
                 return empty($value);
             });
@@ -108,10 +107,16 @@ class VoucherController
                 header('Location: /admin?url=vouchers-list');
                 exit;
             } else {
-                if ($this->VoucherModel->editVoucher($id, $data)) {
+                if ($this->VoucherModel->editVoucher($id, $data) === true) {
                     $_SESSION['voucher']['success'] = 'Đã sửa voucher thành công';
                     header('Location: /admin?url=vouchers-list');
                     exit;
+                } else {
+                    $error = $this->VoucherModel->editVoucher($id, $data);
+                    if ($error['ErrorCode'] == 1062) {
+                        $_SESSION['voucher']['error'] = 'Voucher đã tồn tại trong hệ thống';
+                        header('Location: /admin?url=vouchers-list');
+                    }
                 };
             }
         }

@@ -57,36 +57,41 @@ abstract class BaseModel implements CrudInterface
             foreach ($data as $key => $value) {
                 $sql .= "'$value', ";
             }
-    
+
             // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1', 
             $sql = rtrim($sql, ", ");
             // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1'
-    
+
             $sql .= ")";
             // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1')
-    
+
             $conn = $this->_conn->connect();
             $stmt = $conn->prepare($sql);
-    
+
             return $stmt->execute();
         } catch (Exception $e) {
             return $e->getCode();
         }
-
-
     }
     public function update(int $id, array $data)
     {
-        $sql = "UPDATE $this->table SET";
-        foreach($data as $value=>$key){
-            $sql .= " $value='$key',";
+        try {
+            $sql = "UPDATE $this->table SET";
+            foreach ($data as $value => $key) {
+                $sql .= " $value='$key',";
+            }
+            $sql = rtrim($sql, ',');
+            $sql .= " WHERE $this->id=$id";
+            $conn = $this->_conn->connect();
+            $stmt = $conn->prepare($sql);
+            return $stmt->execute();
+        } catch (Exception $e) {
+            $error = [
+                "Error" => $e->getMessage(),
+                "ErrorCode" =>  $e->getCode()
+            ];
+            return $error;
         }
-        $sql = rtrim($sql, ',');
-        $sql .= " WHERE $this->id=$id";
-        $conn = $this->_conn->connect();
-        $stmt = $conn->prepare($sql);
-        return $stmt->execute();
-        
     }
     public function delete(int $id): bool
     {
@@ -108,5 +113,4 @@ abstract class BaseModel implements CrudInterface
         $stmt->execute();
         return $stmt->get_result()->fetch_assoc();
     }
-
 }

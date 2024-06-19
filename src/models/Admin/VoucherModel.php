@@ -36,6 +36,6 @@ class VoucherModel extends BaseModel
 
     public function editVoucher(int $id, array $data)
     {
-        $this->update($id, $data);
+      return $this->update($id, $data);
     }
 }
