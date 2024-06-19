@@ -60,7 +60,7 @@
             <nav class="header__navbar">
                 <ul>
                     <li>
-                        <a href="#" data-bs-toggle="offcanvas" data-bs-target="#product-off"
+                        <a href="?url=products" data-bs-toggle="offcanvas" data-bs-target="#product-off"
                             aria-controls="product-off">
                             Sản phẩm
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"

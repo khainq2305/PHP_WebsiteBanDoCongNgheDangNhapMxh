@@ -21,7 +21,7 @@ class Database
         $this->password = getenv('DB_PASSWORD');
         $this->database = getenv('DB_NAME');
     }
-
+  
     public function connect()
     {
         // Create connection

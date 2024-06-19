@@ -8,3 +8,4 @@ include './src/views/client/home/products2.php';
 include './src/views/client/home/hot-product.php';
 include './src/views/client/include/rating-footer.php';
 include './src/views/client/include/footer.php';
+var_dump($data);

@@ -2,11 +2,11 @@
 
 namespace src\models;
 
-use src\Interfaces\CrudInterface;
+use src\interfaces\CrudInterface;
 
 abstract class BaseModel implements CrudInterface
 {
-    private $_conn;
+    protected $_conn;
 
     protected $table;
     protected $id;
@@ -71,10 +71,35 @@ abstract class BaseModel implements CrudInterface
     }
     public function update(int $id, array $data)
     {
+        $sql = "UPDATE $this->table SET ";
+        foreach ($data as $key => $value) {
+            $sql .= "$key='$value', ";
+        }
+        $sql = rtrim($sql, ", ");
+        $sql .= " WHERE $this->id=$id";
+        $conn = $this->_conn->connect();
+        $stmt = $conn->prepare($sql);
+        return $stmt->execute();
     }
     public function delete(int $id): bool
     {
-        return 1;
+        $sql = "DELETE FROM $this->table WHERE $this->id=?";
+        $conn = $this->_conn->connect();
+        $stmt = $conn->prepare($sql);
+    
+        if ($stmt === false) {
+            echo "Error preparing statement: " . $conn->error;
+            return false;
+        }
+    
+        $stmt->bind_param('i', $id);
+    
+        if ($stmt->execute()) {
+            return true;
+        } else {
+            echo "Error executing statement: " . $stmt->error;
+            return false;
+        }
     }
 
     public function login($username, $password) {
