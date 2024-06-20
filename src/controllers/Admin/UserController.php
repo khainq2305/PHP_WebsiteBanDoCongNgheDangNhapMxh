@@ -46,11 +46,14 @@ class UserController
             $result = $user->createUser($data);
 
 
-            if ($result) {
+
+            if ($result === true) {
                 echo '<script>alert("Thêm người dùng thành công"); window.location.href = "?url=users";</script>';
                 exit();
             } else {
-                echo '<script>alert("Thêm người dùng thất bại"); window.location.href = "?url=users-create";</script>';
+                // echo '<script>alert("Thêm người dùng thất bại"); window.location.href = "?url=users-create";</script>';
+                var_dump($data);
+                var_dump($user->createUser($data));
             }
         }
     }

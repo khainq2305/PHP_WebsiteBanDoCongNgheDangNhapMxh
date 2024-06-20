@@ -1,6 +1,7 @@
 <?php
 // var_dump($_SERVER['REQUEST_URI']);
 use src\controllers\client\ForgotPasswordController;
+use src\controllers\client\GoogleLoginController;
 use src\controllers\client\LoginController;
 use src\controllers\client\RegisterController;
 use src\controllers\client\HomeController;
@@ -12,7 +13,6 @@ ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
 use src\controllers\Admin\UserController as AdminUserController;
-
 
 require ('./vendor/autoload.php');
 
@@ -76,6 +76,18 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'login-submit':
             $UserController = new LoginController;
             $UserController->login();
+            break;
+        case 'logged-google':
+            $GoogleLoginController = new GoogleLoginController();
+            $GoogleLoginController->access();
+            break;
+        case 'google-login':
+            $GoogleLoginController = new GoogleLoginController();
+            $GoogleLoginController->login();
+            break;
+        case 'logout':
+            $LoginController = new LoginController();
+            $LoginController->logout();
             break;
         case 'home':
             $HomeController = new HomeController();

@@ -1,4 +1,7 @@
 <?php
+if(isset($_SESSION['User'])){
+    header('location: ?url=404');
+}
 include './src/views/client/include/header.php';
 ?>
 
@@ -21,22 +24,21 @@ include './src/views/client/include/header.php';
                 </p>
 
                 <?php
-                if (isset($_SESSION['User']['Error'])) :
+                if (isset($_SESSION['user']['Error'])) :
                 ?>
                     <div class="alert alert-danger" role="alert">
-                        <?=$_SESSION['User']['Error']?>
+                        <?=$_SESSION['user']['Error']?>
                     </div>
                 <?php
-                unset($_SESSION['User']['Error']);
+                unset($_SESSION['user']['Error']);
                 endif;
                 ?>
                 <button class="login-btn" name="submit">Đăng nhập</button>
                 <div style="text-align: center; text-decoration: underline"><a href="?url=register">Đăng ký</a></div>
                 <div class="media-login">
                     <p style="text-align: center;">Hoặc tiếp tục bằng</p>
-                    <div class="social-icon">
-                        <img src="./public/assets/images/social-icon/facebook.png" alt="">
-                        <img src="./public/assets/images/social-icon/google.png" alt="">
+                    <div class="social-icon justify-content-center">
+                        <a href="?url=google-login"><img src="./public/assets/images/social-icon/google.png" alt=""></a>
                     </div>
                 </div>
 

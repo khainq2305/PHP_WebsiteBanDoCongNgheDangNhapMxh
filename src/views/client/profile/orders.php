@@ -1,4 +1,5 @@
 <?php
+if(isset($_SESSION['User'])):
 include "./src/views/client/include/header.php";
 ?>
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
@@ -127,4 +128,5 @@ include "./src/views/client/include/header.php";
 <script src="../../../../public/assets/js/order-tab.js"></script>
 <?php
 include "./src/views/client/include/footer.php";
+endif;
 ?>

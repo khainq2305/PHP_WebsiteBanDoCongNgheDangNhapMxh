@@ -26,8 +26,14 @@ class  LoginController {
                 header('location: ?url=login');
             }
         } else {
-            $_SESSION['User']['Error'] = 'Vui lòng nhập đầy đủ thông tin';
+            $_SESSION['user']['Error'] = 'Vui lòng nhập đầy đủ thông tin';
             header('location: ?url=login');
         }
+    }
+
+    public function logout()
+    {
+        unset($_SESSION['User']);
+        header('Location: ?url=home');
     }
 }

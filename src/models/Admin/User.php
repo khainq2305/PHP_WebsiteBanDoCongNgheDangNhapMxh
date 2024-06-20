@@ -48,19 +48,7 @@ class User extends BaseModel
     public function createUser($data)
     {
         try {
-            $userData = [
-                'firstName' => $data['firstName'],
-                'lastName' => $data['lastName'],
-                'username' => $data['username'],
-                'email' => $data['email'],
-                'phone' => $data['phone'],
-                'password' => $data['password'],
-                'district_id' => $data['district_id'],
-                'province_id' => $data['province_id'],
-                'address' => $data['address']
-            ];
-
-            return $this->create($userData);
+            return $this->create($data);
         } catch (\Exception $e) {
             echo 'Lỗi xảy ra: ' . $e->getMessage();
             return false;
