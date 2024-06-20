@@ -10,22 +10,24 @@
 
         <div class="product2__container">
 
-            <?php
-            for ($i = 0; $i <= 10; $i++) :
+        <?php
+            if (isset($data) && !empty($data)) :
+                foreach ($data as $r) :
             ?>
-                <div class="product__slide" >
-                    <div style="cursor:pointer" onclick="window.location.href='?url=product';" class="product__slide__image">
-                        <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700" alt="" class="product__slide__background">
+                <div class="product__slide">
+                    <div style="cursor:pointer" onclick="window.location.href='?url=product-detail-client&id=<?= $r['id'] ?>';" class="product__slide__image">
+                    <img src="/public/uploads/<?= $r['image'];
+                                                                    ?>" alt="<?= $r['name']; ?>" width="100px"class="embla__slide__background">
                     </div>
                     <div class="product__slide__number">
                         <div>
 
-                            <p class="product__slide__text">Keycapqưeqweqeq & Phụ kiện bàn phím cơ </p>
-                            <p class="product__slide__price"> eqeqeqe </p>
+                            <p class="product__slide__text"><?= $r['name'] ?></p>
+                            <p class="product__slide__price"><?= $r['description'] ?></p>
                         </div>
                         <div class="product__slide__number__imgs">
-                            <p class="product__slide__number__imgs__price">1.200.000 đ</p>
-                            <p style="cursor:pointer" onclick="window.location.href='?url=product';" class="product__slide__number__imgs__buy">Mua ngay</p>
+                            <p class="product__slide__number__imgs__price"><?= $r['price'] ?></p>
+                            <p style="cursor:pointer" onclick="window.location.href='?url=product-detail-client&id=<?= $r['id'] ?>';" class="product__slide__number__imgs__buy">Mua ngay</p>
                             <!-- <div class="product__slide__number__img">
                             <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
                                 alt="" class="product__slide__background__number__img">
@@ -44,8 +46,13 @@
 
                     </div>
                 </div>
+                <?php
+                endforeach;
+            else :
+            ?>
+                <p>No products available.</p>
             <?php
-            endfor;
+            endif;
             ?>
         </div>
     </div>

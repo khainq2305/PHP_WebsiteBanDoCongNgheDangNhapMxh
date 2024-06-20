@@ -9,10 +9,12 @@
     <!-- base:css -->
     <link rel="stylesheet" href="./public/assets/admin/vendors/typicons/typicons.css">
     <link rel="stylesheet" href="./public/assets/admin/vendors/css/vendor.bundle.base.css">
+    
     <!-- endinject -->
     <!-- plugin css for this page -->
     <!-- End plugin css for this page -->
     <!-- inject:css -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./public/assets/admin/css/vertical-layout-light/style.css">
     <!-- endinject -->
     <link rel="shortcut icon" href="./public/assets/admin/images/favicon.png" />

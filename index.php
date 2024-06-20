@@ -6,7 +6,8 @@ use src\controllers\client\LoginController;
 use src\controllers\client\RegisterController;
 use src\controllers\client\HomeController;
 use src\controllers\admin\VoucherController;
-
+use src\controllers\admin\ProductController;
+use src\controllers\client\ProductController as ClientProductController;
 use src\models\Database;
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
@@ -27,6 +28,7 @@ putenv('DB_PASSWORD=' . $_ENV['DB_PASSWORD']);
 
 
 $url = isset($_GET['url']) ? $_GET['url'] : '';
+
 
 if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     $pathViews = './src/views/client/';
@@ -51,15 +53,17 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'profile':
             include $pathViews . 'profile/my-account.php';
             break;
-
-        case 'product':
-            include $pathViews . 'product/index.php';
+            
+        case 'product-detail-client':
+            $product = new ClientProductController();
+            $product->show();
             break;
         case 'cart':
             include $pathViews . 'carts/cart.php';
             break;
         case 'products':
-            include $pathViews . '/products/products.php';
+            $productList = new ClientProductController();
+            $productList->index();
             break;
         case 'register':
             $RegisterModel = new RegisterController;
@@ -137,9 +141,35 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             $VoucherController = new VoucherController;
             $VoucherController->index();
             break;
-        case 'products-list':
-            include $pathViews . 'pages/products/products.php';
-            break;
+            case 'products':
+                $productList = new ProductController;
+                $productList->index();
+                break;
+            case 'product-add':
+                $product = new ProductController;
+                $product->create();
+                break;
+            case 'product-store':
+                $product = new ProductController;
+                $product->store();
+                break;
+            
+            case 'products-detail':
+                $product = new ProductController;
+                $product->show();
+                break;
+            case 'products-edit':
+                $product = new ProductController;
+                $product->edit();
+                break;
+            case 'products-update':
+                $product = new ProductController;
+                $product->update();
+                break;
+            case 'products-delete':
+                $product = new ProductController;
+                $product->delete();
+                break;
         case 'brands-list':
             include $pathViews . 'pages/brands/brands.php';
             break;

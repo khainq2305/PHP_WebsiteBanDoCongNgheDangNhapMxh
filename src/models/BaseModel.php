@@ -3,7 +3,7 @@
 namespace src\models;
 
 use Exception;
-use src\Interfaces\CrudInterface;
+use src\interfaces\CrudInterface;
 use mysqli;
 
 abstract class BaseModel implements CrudInterface

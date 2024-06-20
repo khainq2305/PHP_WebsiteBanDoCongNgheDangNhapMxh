@@ -27,7 +27,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="?url=products-list">
+            <a class="nav-link" href="?url=products">
                 <i class="typcn typcn-archive menu-icon"></i>
                 <span class="menu-title">Sản phẩm</span>
             </a>

@@ -1,6 +1,6 @@
 <?php
 
-namespace src\Interfaces;
+namespace src\interfaces;
 
 interface CrudInterface
 {
