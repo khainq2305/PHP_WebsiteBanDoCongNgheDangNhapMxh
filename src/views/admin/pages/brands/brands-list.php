@@ -16,9 +16,7 @@
                                 Hình ảnh
                             </th>
 
-                            <th>
-                                Số lượng
-                            </th>
+                           
                             <th>
                                 Trạng thái
                             </th>
@@ -40,13 +38,10 @@
 
                                 </td>
                                 <td>
-                                   <img src="./public/uploads/<?= $d['image'] ?>" alt="" width="100%">
+                                   <img src="./public/uploads/brands/<?= $d['image'] ?>" alt="" width="100%">
 
                                 </td>
-                                <td>
-                                    <?= $d['quantity'] ?>
-
-                                </td>
+                           
                                 <td>
                                 <?= $d['status'] == 1 ? 'Hoạt động' : 'Không hoạt động' ?>
 

@@ -33,11 +33,6 @@ include './src/views/admin/layouts/header.php';
                                         aria-label="Category Name">
                                 </div>
                                 <div class="form-group">
-                                    <label>Số Lượng Thương hiệu</label>
-                                    <input type="number" class="form-control form-control-lg" value="<?= $data['quantity'] ?>" name="quantity"
-                                        placeholder="Nhập số lượng" aria-label="Category Name">
-                                </div>
-                                <div class="form-group">
                                     <label>Trạng thái</label>
                                     <div class="form-check form-check-success ">
                                         <select class="form-control form-control-sm col-lg-2"  name="status">

@@ -9,7 +9,7 @@
                     foreach($data as $d):
                 ?>
                 <div class="brand-card__item">
-                    <img src="./public/uploads/<?=$d['image']?>" alt="Filco" class="brand-card__image">
+                    <img src="./public/uploads/brands/<?=$d['image']?>" alt="anh brand" class="brand-card__image">
                 </div>
             <?php
                 endforeach;
