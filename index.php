@@ -5,6 +5,9 @@ use src\controllers\TestController;
 use src\models\Database;
 use src\Controllers\Admin\VoucherController;
 use src\Controllers\Client\UserController;
+use src\Controllers\Admin\BrandController;
+
+
 use src\Models\Client\HomeController;
 
 ini_set('display_errors', '1');
@@ -12,7 +15,7 @@ ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
 
 
-require('./vendor/autoload.php');
+require ('./vendor/autoload.php');
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();
@@ -99,11 +102,12 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             $ForgotPasswordController = new ForgotPasswordController;
             $ForgotPasswordController->updatePassword();
             break;
-        case'changed-success':
+        case 'changed-success':
             include $pathViews . 'success.php';
             break;
         default:
-            include $pathViews . 'home/index.php';
+            $BrandController = new src\Controllers\client\BrandController;
+            $BrandController->indexBrand();
     }
 } else {
     $pathViews = './src/views/admin/';
@@ -121,7 +125,8 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             include $pathViews . 'pages/products/products.php';
             break;
         case 'brands-list':
-            include $pathViews . 'pages/brands/brands.php';
+            $BrandController = new BrandController;
+            $BrandController->index();
             break;
         case 'dashboard':
             include $pathViews . 'index.php';
@@ -132,22 +137,39 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'users-list':
             include $pathViews . 'pages/Users/users.php';
             break;
+        case 'add-Brand':
+            $BrandController = new BrandController;
+            $BrandController->addBrand();
+            break;
+        case 'edit-Brand':
+            $BrandController = new BrandController;
+            $BrandController->editBrand();
+            break;
+        case 'update-Brand':
+
+            $BrandController = new BrandController;
+            $BrandController->updateBrand();
+            break;
+        case 'delete-Brand':
+            $BrandController = new BrandController;
+            $BrandController->deleteBrand();
+            break;
         case 'add-voucher':
             $VoucherController = new VoucherController;
             $VoucherController->add();
-        break;
+            break;
         case 'delete-voucher':
             $VoucherController = new VoucherController;
             $VoucherController->deleteVoucher();
-        break;
+            break;
         case 'edit-voucher':
             $VoucherController = new VoucherController();
             $VoucherController->editVoucher();
-        break;
+            break;
         case 'edit-voucher-submit':
             $VoucherController = new VoucherController();
             $VoucherController->editHandle();
-        break;
+            break;
         default:
             include $pathViews . 'index.php';
     }

@@ -84,7 +84,7 @@ abstract class BaseModel implements CrudInterface
     }
     public function delete(int $id): bool
     {
-        $sql = "DELETE FROM $this->table WHERE $this->id=$id";
+        $sql = "DELETE FROM `$this->table` WHERE $this->id=$id";
         $result = $this->_conn->connect()->query($sql);
         if($result){
             return 1;
