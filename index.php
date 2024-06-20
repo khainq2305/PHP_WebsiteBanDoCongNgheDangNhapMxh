@@ -1,5 +1,6 @@
 <?php
 // var_dump($_SERVER['REQUEST_URI']);
+use src\Controllers\Client\CategoryController;
 use src\controllers\client\ForgotPasswordController;
 use src\controllers\client\GoogleLoginController;
 use src\controllers\client\LoginController;
@@ -34,6 +35,11 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     $pathViews = './src/views/client/';
     session_name('client');
     session_start();
+    $Category = new CategoryController;
+    $categoryData = $Category->getAllCategory();
+    if(isset($Category) && !empty($Category)) {
+        $GLOBALS['category'] = $categoryData;
+    }
     switch ($url) {
         case 'my-account':
             include $pathViews . 'profile/my-account.php';

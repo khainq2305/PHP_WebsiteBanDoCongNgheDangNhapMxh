@@ -19,4 +19,9 @@ class CategoryController
         }
         return false;
     }
+    public function getAllCategory() {
+        $category = new CategoryModel;
+        $result = $category->getAllCategory();
+        return $result;
+    }
 }
