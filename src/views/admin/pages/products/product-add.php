@@ -114,13 +114,12 @@ unset($_SESSION['errors']);
 
                 <div class="form-group">
                     <label>Trạng thái</label>
-                    <div class="form-check form-check-success">
-                        <label class="toggle-switch toggle-switch-success">
-                            <input type="checkbox" name="status">
-                            <span class="toggle-slider round"></span>
-                        </label>
+                    <div class="form-check form-check-success ">
+                        <select class="form-control form-control-sm col-lg-2" name="status">
+                            <option value="1">Hoạt động</option>
+                            <option value="2">Không hoạt động</option>
+                        </select>
                     </div>
-                    <span class="text-danger" id="status-error"><?= $errors['status'] ?? ''; ?></span>
                 </div>
                 <button type="submit" class="btn btn-primary mr-2" name="submit">Cập nhật</button>
                 <a href="/admin?url=products" class="btn btn-light">Hủy bỏ</a>

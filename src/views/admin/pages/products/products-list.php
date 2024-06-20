@@ -88,7 +88,7 @@
                                          <?= $item['discountRate']; ?>
                                      </td>
                                      <td>
-                                         <?= ($item['status'] == 2) ? "Hidden" : "Active" ?>
+                                     <td><?= ($item['status'] == 1) ? "Hoạt động" : "Không hoạt động" ?></td>
                                      </td>
                                      <td>
                                          <div class="d-flex align-items-center">

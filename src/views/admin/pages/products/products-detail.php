@@ -70,13 +70,9 @@ include './src/views/admin/layouts/sidebar.php';
                 </div>
                 <div class="form-group">
                     <label>Trạng thái</label>
-                    <div class="form-check form-check-success">
-                        <label class="toggle-switch toggle-switch-success">
-                            <input type="checkbox" name="status" <?= $result['status'] ? 'checked' : ''; ?> disabled>
-                            <span class="toggle-slider round"></span>
-                        </label>
+                    <div class="form-check form-check-success ">
+                    <input type="text" class="form-control" name="status" value="<?= ($result['status'] == 1) ? "Hoạt động" : "Không hoạt động" ?>" readonly>
                     </div>
-
                 </div>
                 <a href="/admin?url=products" class="btn btn-light">Quay lại</a>
                 </form>
