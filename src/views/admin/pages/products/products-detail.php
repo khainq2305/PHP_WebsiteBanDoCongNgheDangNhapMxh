@@ -23,6 +23,14 @@ include './src/views/admin/layouts/sidebar.php';
                     <textarea class="form-control" id="description" rows="4" name="description" readonly><?= $result['description']; ?></textarea>
                 </div>
                 <div class="form-group">
+                    <label for="description">Thương hiệu</label>
+                    <textarea class="form-control" id="description" rows="4" name="description" readonly><?= $result['brand_id']; ?></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="description">Loại sản phẩm</label>
+                    <textarea class="form-control" id="description" rows="4" name="description" readonly><?= $result['category_id']; ?></textarea>
+                </div>
+                <div class="form-group">
                     <label for="price">Giá tiền</label>
                     <input type="number" class="form-control" name="price" id="price" value="<?= $$result['price']; ?>" placeholder="Price" readonly>
 

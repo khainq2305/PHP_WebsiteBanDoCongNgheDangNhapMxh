@@ -23,6 +23,12 @@
                                  Description
                              </th>
                              <th>
+                                 Thương hiệu
+                             </th>
+                             <th>
+                                 Loại sản phẩm
+                             </th>
+                             <th>
                                  Thumbnail
                              </th>
                              <th>
@@ -59,6 +65,12 @@
                                          <?= $item['description']; ?>
                                      </td>
                                      <td>
+                                         <?= $item['brand_id']; ?>
+                                     </td>
+                                     <td>
+                                         <?= $item['category_id']; ?>
+                                     </td>
+                                     <td>
                                          <img src="/public/uploads/<?= $item['thumbnail'];
                                                                     ?>" alt="<?= $item['name']; ?>" width="100px">
                                      </td>
@@ -76,7 +88,7 @@
                                          <?= $item['discountRate']; ?>
                                      </td>
                                      <td>
-                                         <?= ($item['status'] == 0) ? "Hiden" : "Active" ?>
+                                         <?= ($item['status'] == 2) ? "Hidden" : "Active" ?>
                                      </td>
                                      <td>
                                          <div class="d-flex align-items-center">

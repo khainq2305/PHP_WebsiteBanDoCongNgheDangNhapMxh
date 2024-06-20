@@ -45,11 +45,13 @@
 
                         </div>
                     </div>
-            <?php
-                // endfor;
+                    <?php
                 endforeach;
-            endif
-
+            else :
+            ?>
+                <p>No products available.</p>
+            <?php
+            endif;
             ?>
         </div>
     </div>

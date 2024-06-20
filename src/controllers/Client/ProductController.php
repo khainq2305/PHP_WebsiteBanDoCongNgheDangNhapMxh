@@ -16,7 +16,7 @@ class ProductController
             include './src/views/client/home/index.php';
            
         } else {
-            // include 'App/Views/Admin/product/productList.php';
+            include './src/views/client/home/index.php';
         }
     }
 
@@ -32,7 +32,7 @@ class ProductController
             include 'src/views/client/product/index.php';
             // var_dump($result);
         }else{
-           echo 'no';
+            include 'src/views/client/product/index.php';
         }
     }
 

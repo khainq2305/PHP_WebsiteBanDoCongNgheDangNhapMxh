@@ -24,7 +24,7 @@
             } else {
                 ?>
                 <tr>
-                    <td colspan="10" style="text-align: center;">Không có sản phẩm</td>
+                    <td colspan="10" style="text-align: center;">No products available.</td>
                 </tr>
             <?php
             }

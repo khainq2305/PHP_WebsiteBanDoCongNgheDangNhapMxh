@@ -51,10 +51,33 @@ class Product extends BaseModel
     }
     public function updateProduct($id, $data)
     {
-        // return $this->insertDataWithTimestamp($data);
-      
         return $this->update($id, $data);
     }
+    public function getAllBrands()
+{
+    $sql = "SELECT * FROM brands";
+    $conn = $this->_conn->connect();
+    $result = $conn->query($sql);
+
+    if ($result === false) {
+        die("Lỗi truy vấn: " . $conn->error);
+    }
+
+    return $result->fetch_all(MYSQLI_ASSOC);
+}
+
+public function getAllCategories()
+{
+    $sql = "SELECT * FROM categories";
+    $conn = $this->_conn->connect();
+    $result = $conn->query($sql);
+
+    if ($result === false) {
+        die("Lỗi truy vấn: " . $conn->error);
+    }
+
+    return $result->fetch_all(MYSQLI_ASSOC);
+}
 
   
 }

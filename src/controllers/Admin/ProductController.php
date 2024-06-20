@@ -10,12 +10,14 @@ class ProductController
         $status = 1;
         $product = new Product();
         $results = $product->getAllProduct($status);
+        $brands = $product->getAllBrands();
+        $categories = $product->getAllCategories();
         if ($results->num_rows > 0) {
             $data = $results->fetch_all(MYSQLI_ASSOC);
             include 'src/views/admin/pages/products/products.php';
            
         } else {
-            // include 'App/Views/Admin/product/productList.php';
+            include 'src/views/admin/pages/products/products.php';
         }
     }
 
@@ -42,10 +44,10 @@ class ProductController
                 'weight' => '',
                 'height' => '',
                 'width' => '',
-                'status' => '',
+                'brand_id' => '',
+                'category_id' => '',
+              
             ];
-    
-            // Kiểm tra các trường không được để trống
             if (empty($_POST['name'])) {
                 $errors['name'] = "Tên không được để trống.";
             }
@@ -79,9 +81,12 @@ class ProductController
             if (empty($_POST['width'])) {
                 $errors['width'] = "Chiều rộng không được để trống.";
             }
-           
-    
-            // Nếu có lỗi, hiển thị lỗi và dừng lại
+            if (empty($_POST['brand_id'])) {
+                $errors['brand_id'] = "Thương hiệu không được để trống.";
+            }
+            if (empty($_POST['category_id'])) {
+                $errors['category_id'] = "Loại sản phẩm không được để trống.";
+            }
             $hasErrors = false;
             foreach ($errors as $field => $error) {
                 if (!empty($error)) {
@@ -91,7 +96,7 @@ class ProductController
             }
 
             if ($hasErrors) {
-                // Truyền biến lỗi vào giao diện
+                // Truyền biến lỗi vào giao diện form thêm//
                 $_SESSION['errors'] = $errors;
                 $product = new Product();
                 $results = $product->getAllProduct(1);
@@ -109,8 +114,6 @@ class ProductController
                 header('Location: /admin?url=products');
                 exit();
             }
-          
-
             $target_dir = "public/uploads/";
             $imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
             $thumbnailFileType = strtolower(pathinfo($_FILES["thumbnail"]["name"], PATHINFO_EXTENSION));
@@ -146,7 +149,9 @@ class ProductController
                         'weight' => $_POST['weight'],
                         'height' => $_POST['height'],
                         'width' => $_POST['width'],
-                        'status' => isset($_POST['status']) ? 1 : 0,
+                        'brand_id' => $_POST['brand_id'],
+                        'category_id' => $_POST['category_id'],
+                        'status' => isset($_POST['status']) ? 1 : 2,
                     ];
 
                     $results = $product->createProduct($data);
@@ -176,9 +181,8 @@ class ProductController
             $product = new Product();
             $result = $product->getOneProduct($id);
             include 'src/views/admin/pages/products/products-detail.php';
-            // var_dump($result);
         }else{
-           echo 'no';
+            include 'src/views/admin/pages/products/products-detail.php';
         }
     }
 
@@ -223,7 +227,7 @@ class ProductController
             'weight' => $_POST['weight'],
             'height' => $_POST['height'],
             'width' => $_POST['width'],
-            'status' => isset($_POST['status']) ? 1 : 0,
+            'status' => isset($_POST['status']) ? 1 : 2,
         ];
 
         // Check if image file is uploaded
@@ -303,6 +307,7 @@ class ProductController
         exit();
     }
 }
+
     // thực hiện xoá
 
     public function delete()
@@ -319,7 +324,7 @@ class ProductController
             }
             header('Location: /admin?url=products');
         } else {
-            echo 'KHÔNG CÓ ID BẠN ÊI';
+            echo 'Không có id này!';
         }
     }
 }
