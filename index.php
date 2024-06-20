@@ -1,14 +1,12 @@
 <?php
 // var_dump($_SERVER['REQUEST_URI']);
-use src\Controllers\Client\ForgotPasswordController;
-use src\models\Database;
-use src\Controllers\Admin\VoucherController;
+use src\controllers\client\ForgotPasswordController;
 use src\controllers\client\LoginController;
 use src\controllers\client\RegisterController;
-use src\Controllers\Client\UserController;
-use src\Models\Client\HomeController;
-use src\models\client\RegisterModel;
+use src\controllers\client\HomeController;
+use src\controllers\admin\VoucherController;
 
+use src\models\Database;
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
@@ -108,11 +106,12 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             $ForgotPasswordController = new ForgotPasswordController;
             $ForgotPasswordController->updatePassword();
             break;
-        case'changed-success':
+        case 'changed-success':
             include $pathViews . 'success.php';
             break;
         default:
-            include $pathViews . 'home/index.php';
+            HomeController::index();
+            break;
     }
 } else {
     $pathViews = './src/views/admin/';

@@ -45,7 +45,7 @@
             <nav class="header__navbar">
                 <ul>
                     <li>
-                        <a href="#" data-bs-toggle="offcanvas" data-bs-target="#product-off" aria-controls="product-off">
+                        <a href="?url=?" data-bs-toggle="offcanvas" data-bs-target="#product-off" aria-controls="product-off">
                             Sản phẩm
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
@@ -104,21 +104,10 @@
         </div>
     </div>
     <div class="offcanvas offcanvas-start" data-bs-backdrop="product-off" tabindex="-1" id="product-off" aria-labelledby="staticBackdropLabel">
-        <div class="offcanvas-header">
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body">
-            <div class="offcanvas-inner">
-                <a href="">In ra danh mục</a>
-            </div>
-        </div>
+    <div class="offcanvas-header">
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffCanvas" aria-labelledby="offcanvasRightLabel">
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="offcanvasRightLabel">Giỏ Hàng</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body">
-            ...
-        </div>
-    </div>
+    <?php
+    include 'src/views/client/products/category-offcanvas.php';
+    ?>
+</div>
