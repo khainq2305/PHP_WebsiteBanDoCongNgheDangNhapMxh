@@ -10,6 +10,8 @@ use src\controllers\admin\VoucherController;
 use src\controllers\admin\ProductController;
 use src\controllers\client\ProductController as ClientProductController;
 use src\models\Database;
+use src\Controllers\Admin\BrandController;
+
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
 error_reporting(E_ALL);
@@ -19,7 +21,7 @@ use src\controllers\Admin\UserController as AdminUserController;
 use src\controllers\admin\CategoriesController as CategoriesController;
 
 
-require('./vendor/autoload.php');
+require ('./vendor/autoload.php');
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();
@@ -180,7 +182,8 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
                 $product->delete();
                 break;
         case 'brands-list':
-            include $pathViews . 'pages/brands/brands.php';
+            $BrandController = new BrandController;
+            $BrandController->index();
             break;
         case 'dashboard':
             include $pathViews . 'index.php';
@@ -188,21 +191,38 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'categories-list':
             include $pathViews . 'pages/Categories/categories.php';
             break;
-        case 'users':
-            AdminUserController::index();
+            case 'users':
+                AdminUserController::index();
+                break;
+            case 'users-store':
+                AdminUserController::store();
+                break;
+            case 'users-edit':
+                AdminUserController::edit();
+                break;
+            case 'users-update':
+                AdminUserController::update();
+                break;
+            case 'users-delete':
+                AdminUserController::destroy();
+    
             break;
-        case 'users-store':
-            AdminUserController::store();
+        case 'add-Brand':
+            $BrandController = new BrandController;
+            $BrandController->addBrand();
             break;
-        case 'users-edit':
-            AdminUserController::edit();
+        case 'edit-Brand':
+            $BrandController = new BrandController;
+            $BrandController->editBrand();
             break;
-        case 'users-update':
-            AdminUserController::update();
-            break;
-        case 'users-delete':
-            AdminUserController::destroy();
+        case 'update-Brand':
 
+            $BrandController = new BrandController;
+            $BrandController->updateBrand();
+            break;
+        case 'delete-Brand':
+            $BrandController = new BrandController;
+            $BrandController->deleteBrand();
             break;
         case 'add-voucher':
             $VoucherController = new VoucherController;
@@ -216,6 +236,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             $VoucherController = new VoucherController();
             $VoucherController->editVoucher();
             break;
+
         case 'edit-voucher-submit':
             $VoucherController = new VoucherController();
             $VoucherController->editHandle();

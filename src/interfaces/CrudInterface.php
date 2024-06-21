@@ -34,5 +34,5 @@ interface CrudInterface
      * Phương thức delete dùng để xoá dữ liệu
      * @return 
      */
-    public function delete(int $id): bool;
+    public function delete(int $id);
 }
