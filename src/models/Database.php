@@ -16,7 +16,7 @@ class Database
 
     public function __construct()
     {
-        $this->servername ='127.0.0.1';
+        $this->servername = '127.0.0.1';
         $this->username = getenv('DB_USER');
         $this->password = getenv('DB_PASSWORD');
         $this->database = getenv('DB_NAME');
@@ -25,7 +25,12 @@ class Database
     public function connect()
     {
         // Create connection
-        $conn = new mysqli($this->servername, $this->username, $this->password, $this->database);
+        $conn = new mysqli(
+            $this->servername,
+            $this->username,
+            $this->password,
+            $this->database
+        );
 
         // Check connection
 
@@ -35,6 +40,4 @@ class Database
         }
         return $conn;
     }
-
-
 }

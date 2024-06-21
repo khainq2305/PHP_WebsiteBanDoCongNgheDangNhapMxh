@@ -16,7 +16,10 @@ error_reporting(E_ALL);
 
 use src\controllers\Admin\UserController as AdminUserController;
 
-require ('./vendor/autoload.php');
+use src\controllers\admin\CategoriesController as CategoriesController;
+
+
+require('./vendor/autoload.php');
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();
@@ -201,21 +204,51 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             AdminUserController::destroy();
 
             break;
-            case 'add-voucher':
-                $VoucherController = new VoucherController;
-                $VoucherController->add();
+        case 'add-voucher':
+            $VoucherController = new VoucherController;
+            $VoucherController->add();
             break;
-            case 'delete-voucher':
-                $VoucherController = new VoucherController;
-                $VoucherController->deleteVoucher();
+        case 'delete-voucher':
+            $VoucherController = new VoucherController;
+            $VoucherController->deleteVoucher();
             break;
-            case 'edit-voucher':
-                $VoucherController = new VoucherController();
-                $VoucherController->editVoucher();
+        case 'edit-voucher':
+            $VoucherController = new VoucherController();
+            $VoucherController->editVoucher();
             break;
-            case 'edit-voucher-submit':
-                $VoucherController = new VoucherController();
-                $VoucherController->editHandle();
+        case 'edit-voucher-submit':
+            $VoucherController = new VoucherController();
+            $VoucherController->editHandle();
+            break;
+
+        case 'categories':
+            $CategoriesController = new CategoriesController();
+            $CategoriesController->index();
+            break;
+
+        case 'create-categories':
+            $CategoriesController = new CategoriesController();
+            $CategoriesController->create();
+            break;
+
+        case 'store-categories':
+            $CategoriesController = new CategoriesController();
+            $CategoriesController->store();
+            break;
+
+        case 'edit-categories':
+            $CategoriesController = new CategoriesController();
+            $CategoriesController->edit();
+            break;
+
+        case 'update-categories':
+            $CategoriesController = new CategoriesController();
+            $CategoriesController->update();
+            break;
+
+        case 'delete-categories':
+            $CategoriesController = new CategoriesController();
+            $CategoriesController->destroy();
             break;
         default:
             include $pathViews . 'index.php';

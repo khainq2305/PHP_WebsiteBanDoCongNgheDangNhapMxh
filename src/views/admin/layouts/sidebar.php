@@ -15,7 +15,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="?url=categories-list">
+            <a class="nav-link" href="?url=categories">
                 <i class="typcn typcn-th-small menu-icon"></i>
                 <span class="menu-title">Phân loại sản phẩm</span>
             </a>

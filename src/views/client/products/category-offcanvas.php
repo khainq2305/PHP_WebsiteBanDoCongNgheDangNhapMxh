@@ -1,6 +1,6 @@
 <div class="offcanvas-body">
-        <?php if (!empty($categoryData)): ?>
-            <?php foreach ($categoryData as $item): ?>
+        <?php if (!empty($GLOBALS['category'])): ?>
+            <?php foreach ($GLOBALS['category'] as $item): ?>
                 <div class="offcanvas-inner">
                     <a href="#"><?= htmlspecialchars($item['name']) ?></a >
                     <pre></pre>
