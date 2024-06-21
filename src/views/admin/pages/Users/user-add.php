@@ -67,7 +67,6 @@
                                 <div class="col-sm-9">
                                     <select class="form-control" name="province_id" id="city">
                                         <option value="">Tỉnh/Thành Phố</option>
-                                        <option value="1">1</option>
                                     </select>
                                 </div>
                             </div>
@@ -78,7 +77,6 @@
                                 <div class="col-sm-9">
                                     <select class="form-control" name="district_id" id="district">
                                         <option value="">Quận/Huyện</option>
-                                        <option value="1">1</option>
                                     </select>
                                 </div>
                             </div>

@@ -1,3 +1,4 @@
+
 <div class="row">
     <div class="col-md-12">
         <div class="card">
@@ -30,8 +31,8 @@
                                 <td><?= $user['firstName'] ?></td>
                                 <td><?= $user['email'] ?></td>
                                 <td><?= $user['phone'] ?></td>
-                                <td><?= $user['province_id'] ?></td>
-                                <td><?= $user['district_id'] ?></td>
+                                <td><?= $user['province_name'] ?></td>
+                                <td><?= $user['district_name'] ?></td>
                                 <td><?= $user['address'] ?></td>
                                 <td>Active</td>
                                 <td>Admin</td>

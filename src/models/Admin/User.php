@@ -12,7 +12,14 @@ class User extends BaseModel
 
     public function getAllUser()
     {
-        return parent::getAll();
+        $sql = "SELECT users.*, 
+        provinces.name AS province_name, 
+        districts.name AS district_name 
+        FROM $this->table 
+        JOIN provinces ON provinces.id = users.province_id 
+        JOIN districts ON districts.id = users.district_id";
+        $result = $this->_conn->connect()->query($sql);
+        return $result;
     }
     public function getOneUser($id)
     {

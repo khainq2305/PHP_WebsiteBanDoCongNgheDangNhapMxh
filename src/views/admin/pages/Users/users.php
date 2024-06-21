@@ -28,6 +28,7 @@ include './src/views/admin/layouts/header.php';
 <?php
 include './src/views/admin/layouts/script.php';
 ?>
+<script src="./public/assets/js/provinceAPI.js"></script>
 </body>
 
 </html>
