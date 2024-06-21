@@ -23,7 +23,18 @@ class User extends BaseModel
     }
     public function getOneUser($id)
     {
-        return $this->getOne($id);
+        $sql = "SELECT users.*, 
+        provinces.name AS province_name, 
+        districts.name AS district_name 
+        FROM $this->table 
+        JOIN provinces ON provinces.id = users.province_id 
+        JOIN districts ON districts.id = users.district_id WHERE users.$this->id=?";
+        $conn = $this->_conn->connect();
+        $stmt = $conn->prepare($sql);
+
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_assoc();
     }
     public function deleteUser($id)
     {

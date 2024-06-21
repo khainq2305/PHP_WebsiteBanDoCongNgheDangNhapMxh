@@ -91,8 +91,8 @@ include './src/views/admin/layouts/header.php';
                                             <div class="form-group row">
                                                 <label class="col-sm-3 col-form-label">Tỉnh/Thành</label>
                                                 <div class="col-sm-9">
-                                                    <select class="form-control" name="province_id">
-                                                        <option value=""><?php echo $userData['province_id']; ?>
+                                                    <select class="form-control" name="province_id" id="city">
+                                                        <option value=""><?php echo $userData['province_name']; ?>
                                                         </option>
                                                         <option value="2">2</option>
                                                        
@@ -104,10 +104,9 @@ include './src/views/admin/layouts/header.php';
                                             <div class="form-group row">
                                                 <label class="col-sm-3 col-form-label">Quận/Huyện</label>
                                                 <div class="col-sm-9">
-                                                    <select class="form-control" name="district_id">
-                                                        <option value=""><?php echo $userData['district_id']; ?>
+                                                    <select class="form-control" name="district_id" id="district">
+                                                        <option value=""><?php echo $userData['district_name']; ?>
                                                         </option>
-                                                        <option value="2">2</option>
                                                    
                                                     </select>
                                                 </div>
@@ -144,6 +143,8 @@ include './src/views/admin/layouts/header.php';
 <?php
 include './src/views/admin/layouts/script.php';
 ?>
+<script src="./public/assets/js/provinceAPI.js"></script>
+
 </body>
 
 </html>
