@@ -121,3 +121,22 @@
             ...
         </div>
     </div>
+<div class="offcanvas offcanvas-end searchOffCanvas__main" tabindex="-1" id="searchOffCanvas" aria-labelledby="offcanvasRightLabel" style="width: 600px;"  >
+        <div class="offcanvas-header">
+        <form class="searchOffCanvas__form" action="?url=search" method="post">
+            <input class="searchOffCanvas" type="text" placeholder="Tìm kiếm" name="search" >
+            <button type="submit"></button>
+            </form>
+           
+    
+   
+
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+       
+
+
+
+        </div>
+    </div>

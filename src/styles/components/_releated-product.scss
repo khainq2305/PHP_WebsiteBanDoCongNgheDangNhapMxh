@@ -99,6 +99,10 @@
         clear: both;
         &__item {
           color: red;
+          font-size: 25px;
+        }
+        &__delete{
+          text-decoration: line-through;
         }
       }
       &__subImgs {
@@ -215,6 +219,10 @@
           clear: both;
           &__item {
             color: red;
+            font-size: 20px;
+          }
+          &__delete{
+            text-decoration: line-through;
           }
         }
         &__subImgs {

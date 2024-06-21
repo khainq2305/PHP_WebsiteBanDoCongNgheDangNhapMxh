@@ -1,4 +1,5 @@
 <?php
+
 namespace src\controllers\Admin;
 
 use src\models\Admin\Product;
@@ -15,7 +16,6 @@ class ProductController
         if ($results->num_rows > 0) {
             $data = $results->fetch_all(MYSQLI_ASSOC);
             include 'src/views/admin/pages/products/products.php';
-           
         } else {
             include 'src/views/admin/pages/products/products.php';
         }
@@ -25,7 +25,6 @@ class ProductController
     public function create()
     {
         include 'src/views/admin/pages/products/product-add.php';
-
     }
     // xử lý form thêm
 
@@ -46,7 +45,7 @@ class ProductController
                 'width' => '',
                 'brand_id' => '',
                 'category_id' => '',
-              
+
             ];
             if (empty($_POST['name'])) {
                 $errors['name'] = "Tên không được để trống.";
@@ -65,9 +64,6 @@ class ProductController
             }
             if (empty($_POST['quantity'])) {
                 $errors['quantity'] = "Số lượng không được để trống.";
-            }
-            if (empty($_POST['discountPrice'])) {
-                $errors['discountPrice'] = "Giá giảm không được để trống.";
             }
             if (empty($_POST['discountRate'])) {
                 $errors['discountRate'] = "Tỷ lệ giảm giá không được để trống.";
@@ -137,6 +133,15 @@ class ProductController
                 $target_thumbnail_file = $target_dir . $unique_thumbnail_name;
 
                 if (move_uploaded_file($_FILES["image"]["tmp_name"], $target_image_file) && move_uploaded_file($_FILES["thumbnail"]["tmp_name"], $target_thumbnail_file)) {
+                    $sale['price'] = (float)$_POST['price'];
+                    $sale['discountRate'] = (float)$_POST['discountRate'];
+
+                    // Tính số tiền giảm giá
+                    $reducedPrice = ($sale['price'] * $sale['discountRate']) / 100;
+
+                    // Tính giá sau khi giảm
+                    $priceAfterSale = $sale['price'] - $reducedPrice;
+
                     $data = [
                         'name' => $name,
                         'price' => $_POST['price'],
@@ -144,7 +149,8 @@ class ProductController
                         'thumbnail' => $unique_thumbnail_name,
                         'image' => $unique_image_name,
                         'quantity' => $_POST['quantity'],
-                        'discountPrice' => $_POST['discountPrice'],
+                        'reducedPrice' => $reducedPrice,
+                        'priceAfterSale' => $priceAfterSale,
                         'discountRate' => $_POST['discountRate'],
                         'weight' => $_POST['weight'],
                         'height' => $_POST['height'],
@@ -176,12 +182,12 @@ class ProductController
     // hiển thị chi tiết
     public function show()
     {
-        if(isset($_GET['id']) && $_GET['id']){
+        if (isset($_GET['id']) && $_GET['id']) {
             $id = $_GET['id'];
             $product = new Product();
             $result = $product->getOneProduct($id);
             include 'src/views/admin/pages/products/products-detail.php';
-        }else{
+        } else {
             include 'src/views/admin/pages/products/products-detail.php';
         }
     }
@@ -198,115 +204,114 @@ class ProductController
         } else {
             echo 'Invalid product ID';
         }
-  
     }
     // xử lý form chỉnh sửa (cập nhật)
 
     public function update()
-{
-    if (isset($_POST['submit'])) {
-        $name = $_POST['name'];
+    {
+        if (isset($_POST['submit'])) {
+            $name = $_POST['name'];
 
-        $product = new Product();
-        $existingProduct = $product->getProductByName($name);
+            $product = new Product();
+            $existingProduct = $product->getProductByName($name);
 
-        if ($existingProduct) {
-            $_SESSION['error'] = "Sản phẩm đã tồn tại";
+            if ($existingProduct) {
+                $_SESSION['error'] = "Sản phẩm đã tồn tại";
+                header('Location: /admin?url=products');
+                exit();
+            }
+
+            $target_dir = "public/uploads/";
+            $data = [
+                'name' => $name,
+                'price' => $_POST['price'],
+                'description' => $_POST['description'],
+                'quantity' => $_POST['quantity'],
+                'discountPrice' => $_POST['discountPrice'],
+                'discountRate' => $_POST['discountRate'],
+                'weight' => $_POST['weight'],
+                'height' => $_POST['height'],
+                'width' => $_POST['width'],
+                'status' => isset($_POST['status']) ? 1 : 2,
+            ];
+
+            // Check if image file is uploaded
+            if (!empty($_FILES["image"]["name"])) {
+                $imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
+                $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
+
+                if (!in_array($imageFileType, $allowedTypes)) {
+                    $_SESSION['error'] = "Chỉ cho phép tải lên các tệp hình ảnh (JPG, JPEG, PNG, GIF)";
+                    header('Location: /admin?url=products');
+                    exit();
+                }
+
+                $checkImage = getimagesize($_FILES["image"]["tmp_name"]);
+                if ($checkImage !== false) {
+                    $unique_image_name = uniqid() . '.' . $imageFileType;
+                    $target_image_file = $target_dir . $unique_image_name;
+
+                    if (move_uploaded_file($_FILES["image"]["tmp_name"], $target_image_file)) {
+                        $data['image'] = $unique_image_name;
+                    } else {
+                        $_SESSION['error'] = "Đã có lỗi xảy ra khi tải lên hình ảnh.";
+                        header('Location: /admin?url=products');
+                        exit();
+                    }
+                } else {
+                    $_SESSION['error'] = "Tệp không phải là hình ảnh.";
+                    header('Location: /admin?url=products');
+                    exit();
+                }
+            }
+
+            // Check if thumbnail file is uploaded
+            if (!empty($_FILES["thumbnail"]["name"])) {
+                $thumbnailFileType = strtolower(pathinfo($_FILES["thumbnail"]["name"], PATHINFO_EXTENSION));
+                $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
+
+                if (!in_array($thumbnailFileType, $allowedTypes)) {
+                    $_SESSION['error'] = "Chỉ cho phép tải lên các tệp hình ảnh (JPG, JPEG, PNG, GIF)";
+                    header('Location: /admin?url=products');
+                    exit();
+                }
+
+                $checkThumb = getimagesize($_FILES["thumbnail"]["tmp_name"]);
+                if ($checkThumb !== false) {
+                    $unique_thumbnail_name = uniqid() . '.' . $thumbnailFileType;
+                    $target_thumbnail_file = $target_dir . $unique_thumbnail_name;
+
+                    if (move_uploaded_file($_FILES["thumbnail"]["tmp_name"], $target_thumbnail_file)) {
+                        $data['thumbnail'] = $unique_thumbnail_name;
+                    } else {
+                        $_SESSION['error'] = "Đã có lỗi xảy ra khi tải lên hình thu nhỏ.";
+                        header('Location: /admin?url=products');
+                        exit();
+                    }
+                } else {
+                    $_SESSION['error'] = "Tệp không phải là hình ảnh.";
+                    header('Location: /admin?url=products');
+                    exit();
+                }
+            }
+
+            $id = intval($_POST['id']);
+            $result = $product->updateProduct($id, $data);
+
+            if ($result) {
+                $_SESSION['success'] = "Cập nhật sản phẩm thành công";
+            } else {
+                $_SESSION['error'] = "Cập nhật sản phẩm không thành công";
+            }
+
+            header('Location: /admin?url=products');
+            exit();
+        } else {
+            $_SESSION['error'] = "Vui lòng gửi biểu mẫu.";
             header('Location: /admin?url=products');
             exit();
         }
-
-        $target_dir = "public/uploads/";
-        $data = [
-            'name' => $name,
-            'price' => $_POST['price'],
-            'description' => $_POST['description'],
-            'quantity' => $_POST['quantity'],
-            'discountPrice' => $_POST['discountPrice'],
-            'discountRate' => $_POST['discountRate'],
-            'weight' => $_POST['weight'],
-            'height' => $_POST['height'],
-            'width' => $_POST['width'],
-            'status' => isset($_POST['status']) ? 1 : 2,
-        ];
-
-        // Check if image file is uploaded
-        if (!empty($_FILES["image"]["name"])) {
-            $imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
-            $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
-
-            if (!in_array($imageFileType, $allowedTypes)) {
-                $_SESSION['error'] = "Chỉ cho phép tải lên các tệp hình ảnh (JPG, JPEG, PNG, GIF)";
-                header('Location: /admin?url=products');
-                exit();
-            }
-
-            $checkImage = getimagesize($_FILES["image"]["tmp_name"]);
-            if ($checkImage !== false) {
-                $unique_image_name = uniqid() . '.' . $imageFileType;
-                $target_image_file = $target_dir . $unique_image_name;
-
-                if (move_uploaded_file($_FILES["image"]["tmp_name"], $target_image_file)) {
-                    $data['image'] = $unique_image_name;
-                } else {
-                    $_SESSION['error'] = "Đã có lỗi xảy ra khi tải lên hình ảnh.";
-                    header('Location: /admin?url=products');
-                    exit();
-                }
-            } else {
-                $_SESSION['error'] = "Tệp không phải là hình ảnh.";
-                header('Location: /admin?url=products');
-                exit();
-            }
-        }
-
-        // Check if thumbnail file is uploaded
-        if (!empty($_FILES["thumbnail"]["name"])) {
-            $thumbnailFileType = strtolower(pathinfo($_FILES["thumbnail"]["name"], PATHINFO_EXTENSION));
-            $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
-
-            if (!in_array($thumbnailFileType, $allowedTypes)) {
-                $_SESSION['error'] = "Chỉ cho phép tải lên các tệp hình ảnh (JPG, JPEG, PNG, GIF)";
-                header('Location: /admin?url=products');
-                exit();
-            }
-
-            $checkThumb = getimagesize($_FILES["thumbnail"]["tmp_name"]);
-            if ($checkThumb !== false) {
-                $unique_thumbnail_name = uniqid() . '.' . $thumbnailFileType;
-                $target_thumbnail_file = $target_dir . $unique_thumbnail_name;
-
-                if (move_uploaded_file($_FILES["thumbnail"]["tmp_name"], $target_thumbnail_file)) {
-                    $data['thumbnail'] = $unique_thumbnail_name;
-                } else {
-                    $_SESSION['error'] = "Đã có lỗi xảy ra khi tải lên hình thu nhỏ.";
-                    header('Location: /admin?url=products');
-                    exit();
-                }
-            } else {
-                $_SESSION['error'] = "Tệp không phải là hình ảnh.";
-                header('Location: /admin?url=products');
-                exit();
-            }
-        }
-
-        $id = intval($_POST['id']);
-        $result = $product->updateProduct($id, $data);
-
-        if ($result) {
-            $_SESSION['success'] = "Cập nhật sản phẩm thành công";
-        } else {
-            $_SESSION['error'] = "Cập nhật sản phẩm không thành công";
-        }
-
-        header('Location: /admin?url=products');
-        exit();
-    } else {
-        $_SESSION['error'] = "Vui lòng gửi biểu mẫu.";
-        header('Location: /admin?url=products');
-        exit();
     }
-}
 
     // thực hiện xoá
 
@@ -317,10 +322,10 @@ class ProductController
             $product = new Product();
             $result = $product->deleteProduct($id);
             if ($result) {
-                $_SESSION['success'] ="Xóa thành công";
+                $_SESSION['success'] = "Xóa thành công";
                 header('Location: /admin?url=products');
             } else {
-                $_SESSION['error'] ="Xóa thất bại";
+                $_SESSION['error'] = "Xóa thất bại";
             }
             header('Location: /admin?url=products');
         } else {
@@ -328,4 +333,3 @@ class ProductController
         }
     }
 }
-    

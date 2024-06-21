@@ -1,5 +1,6 @@
 <?php
 // var_dump($_SERVER['REQUEST_URI']);
+use src\Controllers\Client\SearchController;
 use src\Controllers\Client\CategoryController;
 use src\controllers\client\ForgotPasswordController;
 use src\controllers\client\GoogleLoginController;
@@ -131,6 +132,10 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'changed-success':
             include $pathViews . 'success.php';
             break;
+        case 'search':
+            $search = new  src\Controllers\Client\SearchController;
+            $search->search();
+            break;    
         default:
             HomeController::index();
             break;
