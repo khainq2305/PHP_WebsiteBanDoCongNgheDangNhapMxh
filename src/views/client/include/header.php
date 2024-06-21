@@ -45,8 +45,7 @@
             <nav class="header__navbar">
                 <ul>
                     <li>
-                        <a href="#" data-bs-toggle="offcanvas" data-bs-target="#product-off"
-                            aria-controls="product-off">
+                        <a href="#" data-bs-toggle="offcanvas" data-bs-target="#product-off" aria-controls="product-off">
                             Sản phẩm
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
@@ -73,12 +72,12 @@
                 </ul>
             </nav>
             <div class="header__icon">
-                <a href="#">
+                <a href="#" data-bs-toggle="offcanvas" data-bs-target="#searchOffCanvas" aria-controls="searchCanvas">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                     </svg>
                 </a>
-                <a href="<?= isset($_SESSION['User']) === true ? '?url=my-account': '?url=login'?>" data-toggle="modal" data-target="#loginModal">
+                <a href="<?= isset($_SESSION['User']) === true ? '?url=my-account' : '?url=login' ?>" data-toggle="modal" data-target="#loginModal">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-6 h-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                     </svg>
@@ -97,7 +96,7 @@
         </div>
         <div class="offcanvas-body">
             <div class="offcanvas-inner">
-                <a href="<?= isset($_SESSION['User']) === true ? '?url=my-account': '?url=login'?>">Tài khoản</a>
+                <a href="<?= isset($_SESSION['User']) === true ? '?url=my-account' : '?url=login' ?>">Tài khoản</a>
                 <a href="">Sản phẩm</a>
                 <a href="">Dịch vụ</a>
                 <a href="">Liên hệ</a>
@@ -105,19 +104,38 @@
         </div>
     </div>
     <div class="offcanvas offcanvas-start" data-bs-backdrop="product-off" tabindex="-1" id="product-off" aria-labelledby="staticBackdropLabel">
-    <div class="offcanvas-header">
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        <div class="offcanvas-header">
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <?php
+        include 'src/views/client/products/category-offcanvas.php';
+        ?>
     </div>
-    <?php
-    include 'src/views/client/products/category-offcanvas.php';
-    ?>
-</div>
-<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffCanvas" aria-labelledby="offcanvasRightLabel">
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffCanvas" aria-labelledby="offcanvasRightLabel">
         <div class="offcanvas-header">
             <h5 class="offcanvas-title" id="offcanvasRightLabel">Giỏ Hàng</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
             ...
+        </div>
+    </div>
+    <div class="offcanvas offcanvas-end searchOffCanvas__main" tabindex="-1" id="searchOffCanvas" aria-labelledby="offcanvasRightLabel" style="width: 600px;">
+        <div class="offcanvas-header">
+            <form class="searchOffCanvas__form" action="?url=search" method="post">
+                <input class="searchOffCanvas" type="text" placeholder="Tìm kiếm" name="search">
+                <button type="submit"></button>
+            </form>
+
+
+
+
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+
+
+
+
         </div>
     </div>

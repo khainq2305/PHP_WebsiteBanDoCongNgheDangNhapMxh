@@ -75,11 +75,6 @@ unset($_SESSION['errors']);
                     <span class="text-danger" id="quantity-error"><?= $errors['quantity'] ?? ''; ?></span>
                 </div>
                 <div class="form-group">
-                    <label for="discountPrice">Giá giảm (VNĐ)</label>
-                    <input type="number" class="form-control" name="discountPrice" id="discountPrice" value="<?= $_POST['discountPrice'] ?? ''; ?>" placeholder="Discount Price" oninput="removeError('discountPrice-error')">
-                    <span class="text-danger" id="discountPrice-error"><?= $errors['discountPrice'] ?? ''; ?></span>
-                </div>
-                <div class="form-group">
                     <label for="discountRate">Giá giảm (%)</label>
                     <input type="number" class="form-control" name="discountRate" id="discountRate" value="<?= $_POST['discountRate'] ?? ''; ?>" placeholder="Discount Rate" oninput="removeError('discountRate-error')">
                     <span class="text-danger" id="discountRate-error"><?= $errors['discountRate'] ?? ''; ?></span>
