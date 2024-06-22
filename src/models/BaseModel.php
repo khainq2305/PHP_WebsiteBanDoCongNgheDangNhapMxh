@@ -70,7 +70,7 @@ abstract class BaseModel implements CrudInterface
 
             return $stmt->execute();
         } catch (Exception $e) {
-            return $e->getMessage();
+            return $e->getCode();
         }
     }
     public function update(int $id, array $data)

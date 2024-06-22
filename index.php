@@ -8,10 +8,10 @@ use src\controllers\client\LoginController;
 use src\controllers\client\RegisterController;
 use src\controllers\client\HomeController;
 use src\controllers\admin\VoucherController;
-use src\controllers\admin\ProductController;
+use src\controllers\client\UserController;use src\controllers\admin\ProductController;
 use src\controllers\client\ProductController as ClientProductController;
 use src\models\Database;
-use src\Controllers\Admin\BrandController;
+use src\controllers\admin\BrandController;
 
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
@@ -50,9 +50,6 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'my-account':
             include $pathViews . 'profile/my-account.php';
             break;
-        case 'my-account-change-password':
-            include $pathViews . 'profile/change-password.php';
-            break;
         case 'my-account-orders':
             include $pathViews . 'profile/orders.php';
             break;
@@ -63,7 +60,16 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             include $pathViews . 'payments/payment.php';
             break;
         case 'profile':
-            include $pathViews . 'profile/my-account.php';
+            src\controllers\client\UserController::edit();
+            break;
+        case 'profile-update':
+            src\controllers\client\UserController::update();
+            break;
+        case 'my-account-change-password':
+            src\controllers\client\UserController::changePasswordform();
+            break;
+        case 'my-account-change-password-action':
+            src\controllers\client\UserController::changePassword();
             break;
             
         case 'product-detail-client':
@@ -241,10 +247,9 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             $VoucherController = new VoucherController();
             $VoucherController->editVoucher();
             break;
-
-        case 'edit-voucher-submit':
-            $VoucherController = new VoucherController();
-            $VoucherController->editHandle();
+            case 'edit-voucher-submit':
+                $VoucherController = new VoucherController();
+                $VoucherController->editHandle();
             break;
 
         case 'categories':

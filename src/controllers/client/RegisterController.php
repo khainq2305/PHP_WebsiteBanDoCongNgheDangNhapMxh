@@ -33,7 +33,6 @@ class RegisterController {
                     'password' => $password,
                     'username' => $username
                 ];
-
                 if($this->RegisterModel->register($data) === 1062) {
                     $_SESSION['register']['error'] = 'Tên đăng nhập hoặc email đã tồn tại';
                     header('location: ?url=register');

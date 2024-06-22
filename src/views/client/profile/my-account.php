@@ -5,38 +5,41 @@ include "./src/views/client/include/header.php";
 <section class="account">
     <div class="container-fluid">
         <div class="row g-0">
-        <?php
-            include './src/views/client/profile/account-sidebar.php';
-            ?>
+            <?php include './src/views/client/profile/account-sidebar.php'; ?>
             <div class="col-lg-9">
                 <div class="account-info">
                     <div class="account-info-title">
                         <p>THÔNG TIN CÁ NHÂN</p>
                     </div>
                     <div class="account-info-form">
-                        <form action="">
+                        <form method="POST" action="?url=profile-update&id=<?php echo $userData['id']; ?>">
                             <div class="form-group">
-                                <label for="" class="form-label">USERNAME</label>
-                                <input type="text" class="form-control form-control-lg">
+                                <label for="username" class="form-label">USERNAME</label>
+                                <input type="text" id="username" name="username" class="form-control form-control-lg"
+                                    value="<?php echo isset($userData['username']) ? htmlspecialchars($userData['username']) : ''; ?>">
                             </div>
                             <div class="form-group">
-                                <label for="" class="form-label">FIRST NAME</label>
-                                <input type="text" class="form-control form-control-lg">
+                                <label for="firstName" class="form-label">FIRST NAME</label>
+                                <input type="text" id="firstName" name="firstName" class="form-control form-control-lg"
+                                    value="<?php echo isset($userData['firstName']) ? htmlspecialchars($userData['firstName']) : ''; ?>">
                             </div>
                             <div class="form-group">
-                                <label for="" class="form-label">LAST NAME</label>
-                                <input type="text" class="form-control form-control-lg">
+                                <label for="lastName" class="form-label">LAST NAME</label>
+                                <input type="text" id="lastName" name="lastName" class="form-control form-control-lg"
+                                    value="<?php echo isset($userData['lastName']) ? htmlspecialchars($userData['lastName']) : ''; ?>">
                             </div>
                             <div class="form-group">
-                                <label for="" class="form-label">PHONE</label>
-                                <input type="text" class="form-control form-control-lg">
+                                <label for="phone" class="form-label">PHONE</label>
+                                <input type="text" id="phone" name="phone" class="form-control form-control-lg"
+                                    value="<?php echo isset($userData['phone']) ? htmlspecialchars($userData['phone']) : ''; ?>">
                             </div>
                             <div class="form-group">
-                                <label for="" class="form-label">EMAIL</label>
-                                <input type="text" class="form-control form-control-lg">
+                                <label for="email" class="form-label">EMAIL</label>
+                                <input type="text" id="email" name="email" class="form-control form-control-lg"
+                                    value="<?php echo isset($userData['email']) ? htmlspecialchars($userData['email']) : ''; ?>">
                             </div>
                             <div class="form-group">
-                                <button class="btn btn-success btn-lg">
+                                <button type="submit" name="submit" class="btn btn-success btn-lg">
                                     Lưu thay đổi
                                 </button>
                             </div>
