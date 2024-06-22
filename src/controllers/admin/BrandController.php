@@ -1,8 +1,8 @@
 <?php
 
-namespace src\Controllers\Admin;
+namespace src\controllers\admin;
 
-use src\Models\Admin\BrandModel;
+use src\models\admin\BrandModel;
 
 class BrandController
 {
@@ -14,9 +14,7 @@ class BrandController
     public function index()
     {
         $data = $this->BrandModel->getAllBrand();
-        if ($data->num_rows > 0) {
-            include './src/views/admin/pages/brands/brands.php';
-        }
+        include './src/views/admin/pages/brands/brands.php';
     }
     public function addBrand()
     {
@@ -25,7 +23,7 @@ class BrandController
             $target_dir = "public/uploads/brands/";
             $imageFileType = strtolower(pathinfo(basename($_FILES["image"]["name"]), PATHINFO_EXTENSION));
             date_default_timezone_set('Asia/Ho_Chi_Minh');
-            $nameImage = date('YmdHmi') . '.' . $imageFileType;
+            $nameImage = date('YmdHmi') . basename($_FILES["image"]["name"]) . '.' . $imageFileType;
             $target_file = $target_dir . $nameImage;
             echo $nameImage;
             if (move_uploaded_file($_FILES["image"]["tmp_name"], $target_file)) {

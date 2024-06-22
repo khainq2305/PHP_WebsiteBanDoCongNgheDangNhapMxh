@@ -82,7 +82,7 @@
                                          <?= $item['quantity']; ?>
                                      </td>
                                      <td>
-                                         <?= $item['discountPrice']; ?>
+                                         <?= $item['reducedPrice']; ?>
                                      </td>
                                      <td>
                                          <?= $item['discountRate']; ?>
