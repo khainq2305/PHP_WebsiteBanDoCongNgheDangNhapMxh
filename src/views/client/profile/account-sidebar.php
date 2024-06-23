@@ -6,7 +6,7 @@ if(!isset($_SESSION['User'])) {
 <div class="col-lg-3">
                 <div class="account-sidebar">
                     <div class="account-sidebar-title">
-                        <p>Xin Chào, Nguyễn Hoài Bão!</p>
+                        <p>Xin Chào, <?=$_SESSION['User']['username']?>!</p>
                     </div>
                     <div class="account-sidebar-main">
                         <ul>

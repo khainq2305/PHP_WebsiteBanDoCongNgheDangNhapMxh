@@ -4,15 +4,18 @@ namespace src\controllers\client;
 
 use Google\Service\Oauth2;
 use Google_Service;
-use src\Models\Client\LoginGoogleModel;
+use src\models\Client\LoginGoogleModel;
+use src\models\Client\UserModel;
 
 class GoogleLoginController
 {
 
     private $client;
     private $LoginGoogleModel;
+    private $UserModel;
     public function __construct()
     {
+        $this->UserModel = new UserModel();
         $this->LoginGoogleModel = new LoginGoogleModel();
         $this->client = new \Google\Client();
         $this->client->setAuthConfig($_ENV['SECRET_PATH']);
@@ -35,31 +38,31 @@ class GoogleLoginController
             $oAuth = new \Google\Service\Oauth2($this->client);
             $accountInfo = $oAuth->userinfo->get();
             $_SESSION['access_token'] = $token['access_token'];
-            echo "<pre>";
-            var_dump($accountInfo);
             $existedUser = $this->LoginGoogleModel->checkUser($accountInfo->getId());
-
             if ($existedUser > 0) {
 
                 $googleId = $accountInfo->getId;
                 $data = [
-                    'google_id' => $googleId,
-                    'email' => $accountInfo->getEmail,
-                    'username' => $accountInfo->getName,
+                    'google_id' => $accountInfo->getId(),
+                    'email' => $accountInfo->getEmail(),
+                    'username' => $accountInfo->getName(),
                 ];
-
                 $this->LoginGoogleModel->updateUser($googleId, $data);
             } else {
 
                 $data = [
-                    'google_id' => $accountInfo->getId,
-                    'email' => $accountInfo->getEmail,
-                    'username' => $accountInfo->getName,
+                    'google_id' => $accountInfo->getId(),
+                    'email' => $accountInfo->getEmail(),
+                    'username' => $accountInfo->getName(),
                 ];
                 $this->LoginGoogleModel->createUser($data);
             }
 
-            $_SESSION['User'] = $accountInfo;
+            $dataUser = $this->UserModel->getOneUserByGoogleId($accountInfo->getId());
+            $_SESSION['User']['google_id'] = $accountInfo->getId();
+            $_SESSION['User']['username'] = $dataUser['username'];
+            $_SESSION['User']['id'] = $dataUser['id'];
+            $_SESSION['User']['role'] = $dataUser['role'];
             header('Location: ?url=home');
         } else {
             header('Location: ?url=login');

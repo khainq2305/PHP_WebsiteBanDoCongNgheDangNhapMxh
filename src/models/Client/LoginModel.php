@@ -22,7 +22,7 @@ class LoginModel extends BaseModel
         if ($result->num_rows > 0) {
             $data = $result->fetch_assoc();
             if (password_verify($password, $data['password'])) {
-                $_SESSION['User']['Username'] = $data['username'];
+                $_SESSION['User']['username'] = $data['username'];
                 $_SESSION['User']['id'] = $data['id'];
                 $_SESSION['User']['role'] = $data['role'];
                 return true;

@@ -14,27 +14,27 @@ include "./src/views/client/include/header.php";
                     <div class="account-info-form">
                         <form method="POST" action="?url=profile-update&id=<?php echo $userData['id']; ?>">
                             <div class="form-group">
-                                <label for="username" class="form-label">USERNAME</label>
+                                <label for="username" class="form-label">Tên đăng nhập</label>
                                 <input type="text" id="username" name="username" class="form-control form-control-lg"
                                     value="<?php echo isset($userData['username']) ? htmlspecialchars($userData['username']) : ''; ?>">
                             </div>
                             <div class="form-group">
-                                <label for="firstName" class="form-label">FIRST NAME</label>
+                                <label for="firstName" class="form-label">Họ</label>
                                 <input type="text" id="firstName" name="firstName" class="form-control form-control-lg"
                                     value="<?php echo isset($userData['firstName']) ? htmlspecialchars($userData['firstName']) : ''; ?>">
                             </div>
                             <div class="form-group">
-                                <label for="lastName" class="form-label">LAST NAME</label>
+                                <label for="lastName" class="form-label">Tên</label>
                                 <input type="text" id="lastName" name="lastName" class="form-control form-control-lg"
                                     value="<?php echo isset($userData['lastName']) ? htmlspecialchars($userData['lastName']) : ''; ?>">
                             </div>
                             <div class="form-group">
-                                <label for="phone" class="form-label">PHONE</label>
+                                <label for="phone" class="form-label">Số điện thoại</label>
                                 <input type="text" id="phone" name="phone" class="form-control form-control-lg"
                                     value="<?php echo isset($userData['phone']) ? htmlspecialchars($userData['phone']) : ''; ?>">
                             </div>
                             <div class="form-group">
-                                <label for="email" class="form-label">EMAIL</label>
+                                <label for="email" class="form-label">Địa chỉ Emaikl</label>
                                 <input type="text" id="email" name="email" class="form-control form-control-lg"
                                     value="<?php echo isset($userData['email']) ? htmlspecialchars($userData['email']) : ''; ?>">
                             </div>

@@ -34,14 +34,26 @@ async function fetchDistricts(provinceId) {
         return [];
     }
 }
-
+async function fetchWards(districtId) {
+    try {
+        const response = await fetch(`https://vapi.vnappmob.com/api/province/ward/${districtId}`);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        return data.results;
+    } catch (error) {
+        console.error('There was a problem with the fetch operation:', error);
+        return [];
+    }
+}
 
 
 async function updateProvincesDropdown() {
     const provinces = await fetchProvinces();
 
 
-    city.innerHTML = '<option value="">Tỉnh/Thành Phố</option>';
+    city.innerHTML = '<option value="">Tỉnh/Thành</option>';
 
     provinces.forEach(province => {
         const option = document.createElement('option');
@@ -54,6 +66,18 @@ async function updateProvincesDropdown() {
 
 
 
+
+async function updateWardsDropdown(districtId) {
+    const wards = await fetchWards(districtId);
+    const selectWard = document.getElementById('wards');
+    selectWard.innerHTML = '<option value="">Phường/Xã</option>';
+    wards.forEach(ward => {
+        const option = document.createElement('option');
+        option.value = ward.ward_id;
+        option.textContent = ward.ward_name;
+        selectWard.appendChild(option);
+    });
+}
 
 
 
@@ -77,6 +101,16 @@ document.getElementById('city').addEventListener('change', (event) => {
         updateDistrictsDropdown(provinceId);
     } else {
         document.getElementById('district').innerHTML = '<option value="">Quận/Huyện</option>';
+    }
+});
+
+
+document.getElementById('district').addEventListener('change', (event) => {
+    const districtId = event.target.value;
+    if (districtId) {
+        updateWardsDropdown(districtId);
+    } else {
+        document.getElementById('wards').innerHTML = '<option value="">Phường/xã</option>';
     }
 });
 
