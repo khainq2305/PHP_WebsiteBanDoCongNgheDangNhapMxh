@@ -1,8 +1,8 @@
 <?php
 namespace src\controllers\Client;
 
-use src\models\Client\Product;
-use src\models\Client\CategoryModel;
+use src\models\client\Product;
+use src\models\client\CategoryModel;
 
 
 class ProductController

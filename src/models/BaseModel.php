@@ -118,7 +118,12 @@ abstract class BaseModel implements CrudInterface
         $stmt->execute();
         return $stmt->get_result()->fetch_assoc();
     }
-    
+    public function getAllByStatus()
+    {
+        $sql = "SELECT * FROM $this->table WHERE status=1";
+        $result = $this->_conn->connect()->query($sql);
+        return $result;
+    }
     
 }
 

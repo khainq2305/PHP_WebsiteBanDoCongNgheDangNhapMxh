@@ -1,6 +1,6 @@
 <?php
 
-namespace src\models\Client;
+namespace src\models\client;
 
 use src\models\BaseModel;
 
@@ -66,5 +66,10 @@ class Product extends BaseModel
         return $result->fetch_all(MYSQLI_ASSOC);
     }
 
-  
+    public function getAllProductByStatus()
+    {
+        return $this->getAllByStatus();
+    }
+    
+
 }

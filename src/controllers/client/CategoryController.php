@@ -1,6 +1,6 @@
 <?php
 
-namespace src\Controllers\Client;
+namespace src\controllers\client;
 
 use src\models\Client\CategoryModel;
 
