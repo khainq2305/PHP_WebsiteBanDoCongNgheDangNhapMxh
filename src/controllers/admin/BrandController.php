@@ -50,6 +50,7 @@ class BrandController
                     }
                     if ($this->BrandModel->createBrand($data) === true) {
                         $_SESSION['Brand']['success'] = 'Đã thêm mới Brand thành công';
+                        var_dump($this->BrandModel->createBrand($data));
                         header('Location: /admin?url=brands-list');
                         exit;
                     } else {

@@ -21,12 +21,7 @@ class BrandModel extends BaseModel
 
     public function createBrand($data)
     {
-        try {
-            $this->create($data);
-            return true;
-        } catch(Exception $e) {
-            return $e->getCode();
-        }
+        return $this->create($data);
     }
 
     public function deleteBrand(int $id)
