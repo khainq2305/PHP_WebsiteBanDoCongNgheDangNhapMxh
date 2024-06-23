@@ -54,7 +54,8 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             include $pathViews . 'profile/orders.php';
             break;
         case 'my-account-address':
-            include $pathViews . 'profile/address.php';
+            $UserController = new UserController;
+            $UserController->showChangeAddressPage();
             break;
         case 'payment':
             include $pathViews . 'payments/payment.php';
@@ -132,6 +133,15 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'new-password':
             $ForgotPasswordController = new ForgotPasswordController;
             $ForgotPasswordController->changePassword();
+            break;
+        case 'new-address':
+            $UserController = new UserController;
+            $UserController->changeAddress();
+            break;
+
+        case 'delete-address':
+            $UserController = new UserController;
+            $UserController->deleteUserAddress();
             break;
         case '404';
             include $pathViews . '/404.php';

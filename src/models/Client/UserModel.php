@@ -2,6 +2,7 @@
 
 namespace src\models\Client;
 
+use Exception;
 use src\models\BaseModel;
 use mysqli;
 
@@ -17,6 +18,21 @@ class UserModel extends BaseModel
     public function getOneUser($id)
     {
         return $this->getOne($id);
+    }
+
+    public function getOneUserByGoogleId($googleId)
+    {
+        try {
+            $sql = "SELECT * FROM USERS WHERE google_id = ?";
+            $conn = $this->_conn->connect();
+            $stmt = $conn->prepare($sql);
+            $stmt->bind_param('s', $googleId);
+            $stmt->execute();
+            $data = $stmt->get_result()->fetch_assoc();
+            return $data;
+        } catch (Exception $e) {
+            return $e->getCode();
+        }
     }
     public function updateUser($id, $data)
     {
@@ -48,9 +64,9 @@ class UserModel extends BaseModel
             $stmt->execute();
 
             if ($stmt->affected_rows > 0) {
-                return true; 
+                return true;
             } else {
-                return false; 
+                return false;
             }
         } catch (\Exception $e) {
             echo 'Lỗi xảy ra: ' . $e->getMessage();
@@ -58,4 +74,44 @@ class UserModel extends BaseModel
         }
     }
 
+    public function getUserAddress(int $id)
+    {
+        try {
+            $sql = "SELECT provinces.name AS province_name, districts.name 
+            AS district_name, wards.name AS ward_name 
+            FROM users 
+            JOIN provinces ON users.province_id = provinces.id 
+            JOIN districts ON users.district_id = districts.id 
+            JOIN wards ON users.ward_id = wards.id 
+            WHERE users.id = $id";
+            $conn = $this->_conn->connect();
+            $stmt = $conn->prepare($sql);
+            $stmt->execute();
+            return $stmt->get_result()->fetch_assoc();
+        } catch (Exception $e) {
+            var_dump($sql);
+
+            return $e->getMessage();
+        }
+    }
+
+    public function deleteUserAddress($id) {
+        try {
+            $sql = "UPDATE $this->table 
+            SET province_id = NULL, 
+                district_id = NULL, 
+                ward_id = NULL 
+            WHERE $this->id = $id;";
+            $conn = $this->_conn->connect();
+            $stmt = $conn->prepare($sql);
+            $stmt->execute();
+            if($stmt->affected_rows > 0):
+                return true;
+            endif;
+            return false;
+        } catch (Exception $e) {
+            return $e->getMessage();
+        }
+
+    }
 }

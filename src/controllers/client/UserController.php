@@ -1,8 +1,9 @@
 <?php
 
-namespace src\Controllers\Client;
+namespace src\controllers\client;
 
-use src\models\Client\UserModel;
+use src\controllers\ProvinceController;
+use src\models\client\UserModel;
 
 class UserController
 {
@@ -48,6 +49,9 @@ class UserController
 
             if ($result) {
                 echo "<script>alert('Cập nhật thành công!'); window.location.href = '?url=?';</script>";
+                $_SESSION['User']['username'] =$_POST['username'];
+                $_SESSION['User']['firstName'] = $_POST['firstName'];
+                $_SESSION['User']['lastName'] = $_POST['lastName'];
                 exit;
             } else {
                 echo "<script>alert('Update failed');  window.location.href = '?url=?';</script>";
@@ -97,4 +101,70 @@ class UserController
         }
     }
 
+
+    public function changeAddress()
+    {
+        if (isset($_POST['submit'])) {
+            $data = [
+                'province_id' =>  $_POST['city'],
+                'district_id' => $_POST['district'],
+                'ward_id' => $_POST['ward'],
+                'address' => $_POST['address']
+            ];
+
+            $invalid = [];
+            foreach ($data as $address) {
+                if (empty($address)) {
+                    $invalid[]  = [$address];
+                }
+            }
+
+            if (count($invalid) > 0) {
+                $_SESSION['address']['error'] = "Vui lòng nhập đầy đủ thông tin địa chỉ";
+                header('location: ?url=my-account-address');
+                exit();
+            } else {
+                $UserModel = new UserModel();
+                if ($UserModel->update($_SESSION['User']['id'], $data) === true) {
+                    $_SESSION['address']['completed'] = 'Thêm địa chỉ thành công';
+                    header('location: ?url=my-account-address');
+
+                    exit;
+                } else {
+                    $_SESSION['address']['completed'] = 'Thêm địa chỉ thất bại';
+                    header('location: ?url=my-account-address');
+
+                    exit;
+                }
+            }
+        } else {
+            header('location: ?url=404');
+            exit;
+        }
+    }
+
+
+
+    public function showChangeAddressPage()
+    {
+        $UserModel = new UserModel();
+        $dataUser = $UserModel->getOneUser($_SESSION['User']['id']);
+        $address = $UserModel->getUserAddress($_SESSION['User']['id']);
+        include './src/views/client/profile/address.php';
+    }
+
+    public function deleteUserAddress()
+    {
+        if (isset($_SESSION['User'])) {
+            $id = $_SESSION['User']['id'];
+            $UserModel = new UserModel();
+        }
+        $result = $UserModel->deleteUserAddress($id);
+        if ($result === true) {
+            header('location: ?url=my-account-address');
+        } else {
+            $_SESSION['address']['error'] = 'Có lỗi đã xảy ra, mã lỗi: ' . $result;
+            header('location: ?url=my-account-address');
+        }
+    }
 }
