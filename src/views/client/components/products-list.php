@@ -48,34 +48,44 @@
     </div>
     <div class="row mt-5">
         <?php
-        foreach ($result as $r):
-            ?>
-            <div class="col-lg-3">
-                <div class="product__card">
-                <!-- onmouseover="imageHoverChange(this);"
+      if (isset($result) && !empty($result)):
+  
+            foreach ($result as $r):
+                ?>
+                <div class="col-lg-3">
+                    <div class="product__card">
+                        <!-- onmouseover="imageHoverChange(this);"
                 onmouseleave="imageDefaultChange(this)" -->
-                    <figure class="product__card__img" >
-                        <img src="./public/uploads/<?= $r['thumbnail'] ?>" style="max-width: 340px; max-height: 340px; object-fit: cover;" alt=""
-                            class="product__card__img__product fade-animation">
-                        
-                    </figure>
-                    <div class="product__card__quickbuy">
-                        <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
-                    </div>
-                    <div class="product__card__info">
-                        <span class="product__card__info__title"><?= $r['name'] ?></span>
-                        <span class="product__card__info__price">
-                            <?= $r['reducedPrice'] ?>₫
-                        </span>
+                        <figure class="product__card__img">
+                            <img src="./public/uploads/<?= $r['thumbnail'] ?>"
+                                style="max-width: 340px; max-height: 340px; object-fit: cover;" alt=""
+                                class="product__card__img__product fade-animation">
+
+                        </figure>
+                        <div class="product__card__quickbuy">
+                            <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
+                        </div>
+                        <div class="product__card__info">
+                            <span class="product__card__info__title"><?= $r['name'] ?></span>
+                            <span class="product__card__info__price">
+                                <?= $r['reducedPrice'] ?>₫
+                            </span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <?php
-        endforeach;
-        ?>
+                <?php
+            endforeach;
+            ?>
+
+
+      
+      <p>No Products available.</p>
+      <?php
+  endif;
+  ?>
 
     </div>
-    
+
 
 </div>
 <script src="./../../../../public/assets/js/products-list.js"></script>

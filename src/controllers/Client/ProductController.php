@@ -61,10 +61,7 @@ class ProductController
             $getCategory = $category->getOneCategory($id);
 
             $result = $product->getProductByCategory($id);
-            if($result){
-                include 'src/views/client/products/products.php';
-                echo'<pre>';
-            }
+            include 'src/views/client/products/products.php';
         }else{
             include 'src/views/client/products/products.php';
 
