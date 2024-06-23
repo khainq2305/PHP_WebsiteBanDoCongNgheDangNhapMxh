@@ -47,178 +47,35 @@
         </div>
     </div>
     <div class="row mt-5">
-        <div class="col-lg-3">
-            <div class="product__card">
-                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
-                    onmouseleave="imageDefaultChange(this)">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
-                        alt="" class="product__card__img__product fade-animation">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
-                        alt="" class="product__card__img__product__hover" style="display: none;">
-                </figure>
-                <div class="product__card__quickbuy">
-                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
-                </div>
-                <div class="product__card__info">
-                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
-                        4KHz Polling Rate</span>
-                    <span class="product__card__info__price">
-                        3.190.000₫
-                    </span>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3">
-            <div class="product__card">
-                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
-                    onmouseleave="imageDefaultChange(this)">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
-                        alt="" class="product__card__img__product fade-animation">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
-                        alt="" class="product__card__img__product__hover" style="display: none;">
-                </figure>
-                <div class="product__card__quickbuy">
-                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
-                </div>
-                <div class="product__card__info">
-                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
-                        4KHz Polling Rate</span>
-                    <span class="product__card__info__price">
-                        3.190.000₫
-                    </span>
+        <?php
+        foreach ($result as $r):
+            ?>
+            <div class="col-lg-3">
+                <div class="product__card">
+                <!-- onmouseover="imageHoverChange(this);"
+                onmouseleave="imageDefaultChange(this)" -->
+                    <figure class="product__card__img" >
+                        <img src="./public/uploads/<?= $r['thumbnail'] ?>" style="max-width: 340px; max-height: 340px; object-fit: cover;" alt=""
+                            class="product__card__img__product fade-animation">
+                        
+                    </figure>
+                    <div class="product__card__quickbuy">
+                        <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
+                    </div>
+                    <div class="product__card__info">
+                        <span class="product__card__info__title"><?= $r['name'] ?></span>
+                        <span class="product__card__info__price">
+                            <?= $r['reducedPrice'] ?>₫
+                        </span>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col-lg-3">
-            <div class="product__card">
-                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
-                    onmouseleave="imageDefaultChange(this)">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
-                        alt="" class="product__card__img__product fade-animation">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
-                        alt="" class="product__card__img__product__hover" style="display: none;">
-                </figure>
-                <div class="product__card__quickbuy">
-                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
-                </div>
-                <div class="product__card__info">
-                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
-                        4KHz Polling Rate</span>
-                    <span class="product__card__info__price">
-                        3.190.000₫
-                    </span>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3">
-            <div class="product__card">
-                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
-                    onmouseleave="imageDefaultChange(this)">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
-                        alt="" class="product__card__img__product fade-animation">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
-                        alt="" class="product__card__img__product__hover" style="display: none;">
-                </figure>
-                <div class="product__card__quickbuy">
-                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
-                </div>
-                <div class="product__card__info">
-                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
-                        4KHz Polling Rate</span>
-                    <span class="product__card__info__price">
-                        3.190.000₫
-                    </span>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row mt-5">
-        <div class="col-lg-3">
-            <div class="product__card">
-                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
-                    onmouseleave="imageDefaultChange(this)">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
-                        alt="" class="product__card__img__product fade-animation">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
-                        alt="" class="product__card__img__product__hover" style="display: none;">
-                </figure>
-                <div class="product__card__quickbuy">
-                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
-                </div>
-                <div class="product__card__info">
-                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
-                        4KHz Polling Rate</span>
-                    <span class="product__card__info__price">
-                        3.190.000₫
-                    </span>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3">
-            <div class="product__card">
-                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
-                    onmouseleave="imageDefaultChange(this)">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
-                        alt="" class="product__card__img__product fade-animation">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
-                        alt="" class="product__card__img__product__hover" style="display: none;">
-                </figure>
-                <div class="product__card__quickbuy">
-                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
-                </div>
-                <div class="product__card__info">
-                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
-                        4KHz Polling Rate</span>
-                    <span class="product__card__info__price">
-                        3.190.000₫
-                    </span>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3">
-            <div class="product__card">
-                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
-                    onmouseleave="imageDefaultChange(this)">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
-                        alt="" class="product__card__img__product fade-animation">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
-                        alt="" class="product__card__img__product__hover" style="display: none;">
-                </figure>
-                <div class="product__card__quickbuy">
-                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
-                </div>
-                <div class="product__card__info">
-                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
-                        4KHz Polling Rate</span>
-                    <span class="product__card__info__price">
-                        3.190.000₫
-                    </span>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3">
-            <div class="product__card">
-                <figure class="product__card__img" onmouseover="imageHoverChange(this);"
-                    onmouseleave="imageDefaultChange(this)">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478256373.jpg?v=1716367472&width=1200"
-                        alt="" class="product__card__img__product fade-animation">
-                    <img src="https://www.phongcachxanh.vn/cdn/shop/files/pre-order-chu-t-khong-day-sieu-nh-vancer-groove-di-kem-dongle-lcd-4khz-polling-rate-40842478354677.jpg?v=1716367462&width=1200"
-                        alt="" class="product__card__img__product__hover" style="display: none;">
-                </figure>
-                <div class="product__card__quickbuy">
-                    <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
-                </div>
-                <div class="product__card__info">
-                    <span class="product__card__info__title">Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD
-                        4KHz Polling Rate</span>
-                    <span class="product__card__info__price">
-                        3.190.000₫
-                    </span>
-                </div>
-            </div>
-        </div>
+            <?php
+        endforeach;
+        ?>
 
     </div>
+    
 
 </div>
 <script src="./../../../../public/assets/js/products-list.js"></script>

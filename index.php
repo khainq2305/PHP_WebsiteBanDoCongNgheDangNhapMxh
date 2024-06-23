@@ -8,7 +8,8 @@ use src\controllers\client\LoginController;
 use src\controllers\client\RegisterController;
 use src\controllers\client\HomeController;
 use src\controllers\admin\VoucherController;
-use src\controllers\client\UserController;use src\controllers\admin\ProductController;
+use src\controllers\client\UserController;
+use src\controllers\admin\ProductController;
 use src\controllers\client\ProductController as ClientProductController;
 use src\models\Database;
 use src\controllers\admin\BrandController;
@@ -43,7 +44,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     session_start();
     $Category = new CategoryController;
     $categoryData = $Category->getAllCategory();
-    if(isset($Category) && !empty($Category)) {
+    if (isset($Category) && !empty($Category)) {
         $GLOBALS['category'] = $categoryData;
     }
     switch ($url) {
@@ -71,7 +72,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'my-account-change-password-action':
             src\controllers\client\UserController::changePassword();
             break;
-            
+
         case 'product-detail-client':
             $product = new ClientProductController();
             $product->show();
@@ -81,7 +82,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             break;
         case 'products':
             $productList = new ClientProductController();
-            $productList->index();
+            $productList->getProductByCategory();
             break;
         case 'register':
             $RegisterModel = new RegisterController;
@@ -144,9 +145,9 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             include $pathViews . 'success.php';
             break;
         case 'search':
-            $search = new  src\Controllers\Client\SearchController;
+            $search = new src\Controllers\Client\SearchController;
             $search->search();
-            break;    
+            break;
         default:
             HomeController::index();
             break;
@@ -163,35 +164,35 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             $VoucherController = new VoucherController;
             $VoucherController->index();
             break;
-            case 'products':
-                $productList = new ProductController;
-                $productList->index();
-                break;
-            case 'product-add':
-                $product = new ProductController;
-                $product->create();
-                break;
-            case 'product-store':
-                $product = new ProductController;
-                $product->store();
-                break;
-            
-            case 'products-detail':
-                $product = new ProductController;
-                $product->show();
-                break;
-            case 'products-edit':
-                $product = new ProductController;
-                $product->edit();
-                break;
-            case 'products-update':
-                $product = new ProductController;
-                $product->update();
-                break;
-            case 'products-delete':
-                $product = new ProductController;
-                $product->delete();
-                break;
+        case 'products':
+            $productList = new ProductController;
+            $productList->index();
+            break;
+        case 'product-add':
+            $product = new ProductController;
+            $product->create();
+            break;
+        case 'product-store':
+            $product = new ProductController;
+            $product->store();
+            break;
+
+        case 'products-detail':
+            $product = new ProductController;
+            $product->show();
+            break;
+        case 'products-edit':
+            $product = new ProductController;
+            $product->edit();
+            break;
+        case 'products-update':
+            $product = new ProductController;
+            $product->update();
+            break;
+        case 'products-delete':
+            $product = new ProductController;
+            $product->delete();
+            break;
         case 'brands-list':
             $BrandController = new BrandController;
             $BrandController->index();
@@ -202,21 +203,21 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'categories-list':
             include $pathViews . 'pages/Categories/categories.php';
             break;
-            case 'users':
-                AdminUserController::index();
-                break;
-            case 'users-store':
-                AdminUserController::store();
-                break;
-            case 'users-edit':
-                AdminUserController::edit();
-                break;
-            case 'users-update':
-                AdminUserController::update();
-                break;
-            case 'users-delete':
-                AdminUserController::destroy();
-    
+        case 'users':
+            AdminUserController::index();
+            break;
+        case 'users-store':
+            AdminUserController::store();
+            break;
+        case 'users-edit':
+            AdminUserController::edit();
+            break;
+        case 'users-update':
+            AdminUserController::update();
+            break;
+        case 'users-delete':
+            AdminUserController::destroy();
+
             break;
         case 'add-Brand':
             $BrandController = new BrandController;
@@ -247,9 +248,9 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             $VoucherController = new VoucherController();
             $VoucherController->editVoucher();
             break;
-            case 'edit-voucher-submit':
-                $VoucherController = new VoucherController();
-                $VoucherController->editHandle();
+        case 'edit-voucher-submit':
+            $VoucherController = new VoucherController();
+            $VoucherController->editHandle();
             break;
 
         case 'categories':

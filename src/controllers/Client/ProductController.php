@@ -2,6 +2,8 @@
 namespace src\controllers\Client;
 
 use src\models\Client\Product;
+use src\models\Client\CategoryModel;
+
 
 class ProductController
 {
@@ -11,6 +13,21 @@ class ProductController
         $product = new Product();
         $results = $product->getAllProduct($status);
         $data = $results->fetch_all(MYSQLI_ASSOC);
+       
+        
+        return $data;
+    }
+    public function indexProducts(){
+        $status = 1;
+        $product = new Product();
+        $results = $product->getAllProduct($status);
+        $data = $results->fetch_all(MYSQLI_ASSOC);
+       
+        
+        if($results->num_rows > 0){
+            include 'src/views/client/products/products.php';
+
+        }
         return $data;
 
     }
@@ -32,6 +49,25 @@ class ProductController
     }
 
     // hiển thị giao diện form chỉnh sửa
-
     
+    
+    public function getProductByCategory()
+    {
+        if(isset($_GET['id']) && $_GET['id']){
+            $id = $_GET['id'];
+            $product = new Product();
+            $category = new CategoryModel();
+
+            $getCategory = $category->getOneCategory($id);
+
+            $result = $product->getProductByCategory($id);
+            if($result){
+                include 'src/views/client/products/products.php';
+                echo'<pre>';
+            }
+        }else{
+            include 'src/views/client/products/products.php';
+
+        }
+    }
 }
