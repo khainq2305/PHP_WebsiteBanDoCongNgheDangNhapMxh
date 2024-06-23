@@ -28,6 +28,7 @@ class Categories extends BaseModel
             $categoriesData = [
                 'id' => $data['id'],
                 'name' => $data['name'],
+                'description' => $data['description'],
                 'status' => $data['status'],
             ];
             return $this->update($id, $categoriesData);

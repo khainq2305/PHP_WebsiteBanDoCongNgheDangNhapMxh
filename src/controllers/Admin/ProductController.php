@@ -114,7 +114,7 @@ class ProductController
             $imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
             $thumbnailFileType = strtolower(pathinfo($_FILES["thumbnail"]["name"], PATHINFO_EXTENSION));
 
-            $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
+            $allowedTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 
             if (!in_array($imageFileType, $allowedTypes) || !in_array($thumbnailFileType, $allowedTypes)) {
                 $_SESSION['error'] = "Chỉ cho phép tải lên các tệp hình ảnh (JPG, JPEG, PNG, GIF)";
