@@ -8,6 +8,10 @@
                     <input type="text" class="form-control form-control-lg" placeholder="Bàn phím.." aria-label="Category Name" name="name">
                 </div>
                 <div class="form-group">
+                    <label>Mô tả loại sản phẩm</label>
+                    <input type="text" class="form-control form-control-lg" placeholder="Bàn phím.." aria-label="Category Name" name="description">
+                </div>
+                <div class="form-group">
                     <label>Trạng thái</label>
                     <div class="form-check form-check-success ">
                         <select class="form-control form-control-sm col-lg-2" name="status">

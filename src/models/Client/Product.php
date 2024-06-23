@@ -55,6 +55,16 @@ class Product extends BaseModel
       
         return $this->update($id, $data);
     }
+    public function getProductByCategory($id){
+        $sql = "SELECT * FROM $this->table WHERE category_id = ?";
+       
+        $conn = $this->_conn->connect();
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("s", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
 
   
 }

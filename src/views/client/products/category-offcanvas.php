@@ -2,7 +2,7 @@
         <?php if (!empty($GLOBALS['category'])): ?>
             <?php foreach ($GLOBALS['category'] as $item): ?>
                 <div class="offcanvas-inner">
-                    <a href="#"><?= htmlspecialchars($item['name']) ?></a >
+                    <a href="?url=products&id=<?=$item['id']?>"><?= htmlspecialchars($item['name']) ?></a >
                     <pre></pre>
                 </div>
             <?php endforeach; ?>

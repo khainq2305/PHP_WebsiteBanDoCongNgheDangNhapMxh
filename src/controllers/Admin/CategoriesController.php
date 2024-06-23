@@ -32,6 +32,7 @@ class CategoriesController
         if (isset($_POST['submit'])) {
             $data = [
                 'name' => $_POST['name'],
+                'description' => $_POST['description'],
                 'status' => $_POST['status'],
             ];
 
@@ -77,6 +78,7 @@ class CategoriesController
             $categoriesData = [
                 'id' => $id,
                 'name' => $_POST['name'],
+                'description' => $_POST['description'],
                 'status' => $_POST['status'],
             ];
             $result = $categories->updateCategories($id, $categoriesData);
