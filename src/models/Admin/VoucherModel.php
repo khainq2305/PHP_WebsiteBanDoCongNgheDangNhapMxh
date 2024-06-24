@@ -1,6 +1,6 @@
 <?php
 
-namespace src\Models\Admin;
+namespace src\models\admin;
 
 use Exception;
 use src\models\BaseModel;

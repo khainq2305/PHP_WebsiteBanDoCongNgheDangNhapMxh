@@ -1,5 +1,6 @@
 <?php
 // var_dump($_SERVER['REQUEST_URI']);
+use src\controllers\client\CartController;
 use src\Controllers\Client\SearchController;
 use src\Controllers\Client\CategoryController;
 use src\controllers\client\ForgotPasswordController;
@@ -79,7 +80,19 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             $product->show();
             break;
         case 'cart':
-            include $pathViews . 'carts/cart.php';
+            CartController::index();
+            break;
+        case 'cart-add':
+            CartController::addToCart();
+            break;
+        case 'delete-all-cart':
+            CartController::deleteCart();
+            break;
+        case 'update-cart':
+            CartController::updateCartItem();
+            break;
+        case 'delete-cart-item':
+            CartController::deleteCartItem();
             break;
         case 'products':
             $productList = new ClientProductController();
@@ -113,6 +126,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             $LoginController = new LoginController();
             $LoginController->logout();
             break;
+
         case 'home':
             $HomeController = new HomeController();
             $HomeController->index();

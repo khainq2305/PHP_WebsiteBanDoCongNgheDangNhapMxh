@@ -1,6 +1,6 @@
 <?php
 
-namespace Src\Models\Client;
+namespace src\models\client;
 use src\models\BaseModel;
 
 class SearchModel extends BaseModel
