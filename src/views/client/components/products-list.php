@@ -11,8 +11,7 @@
             <div class="filter__products__byDetail__brand">
                 <span>Thương hiệu</span>
                 <button class="chervon-down-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
-                        stroke="currentColor" class="size-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                     </svg>
                 </button>
@@ -20,8 +19,7 @@
             <div class="filter__products__byDetail__category">
                 <span>Loại sản phẩm</span>
                 <button class="chervon-down-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
-                        stroke="currentColor" class="size-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                     </svg>
                 </button>
@@ -29,8 +27,7 @@
             <div class="filter__products__byDetail__price">
                 <span>Giá</span>
                 <button class="chervon-down-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
-                        stroke="currentColor" class="size-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-6">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                     </svg>
                 </button>
@@ -39,8 +36,7 @@
         <div class="filter__products__orderBy">
             <span>Sắp xếp</span>
             <button class="chervon-down-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
-                    stroke="currentColor" class="size-6">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="size-6">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                 </svg>
             </button>
@@ -48,22 +44,23 @@
     </div>
     <div class="row mt-5">
         <?php
-      if (isset($result) && !empty($result)):
-  
-            foreach ($result as $r):
-                ?>
+        if (isset($result) && !empty($result)) :
+
+            foreach ($result as $r) :
+        ?>
                 <div class="col-lg-3">
                     <div class="product__card">
                         <!-- onmouseover="imageHoverChange(this);"
                 onmouseleave="imageDefaultChange(this)" -->
                         <figure class="product__card__img">
-                            <img src="./public/uploads/<?= $r['thumbnail'] ?>"
-                                style="max-width: 340px; max-height: 340px; object-fit: cover;" alt=""
-                                class="product__card__img__product fade-animation">
+                            <img src="./public/uploads/<?= $r['thumbnail'] ?>" style="max-width: 340px; max-height: 340px; object-fit: cover;" alt="" class="product__card__img__product fade-animation">
 
                         </figure>
                         <div class="product__card__quickbuy">
-                            <button class="btn btn-quickbuy btn__quickbuy-position">+ Thêm nhanh</button>
+                            <form action="?url=cart-add" method="post">
+                                <input type="hidden" name="id" value="<?= $r['id']?>">
+                                <button class="btn btn-quickbuy btn__quickbuy-position" name="add-to-cart">+ Thêm nhanh</button>
+                            </form>
                         </div>
                         <div class="product__card__info">
                             <span class="product__card__info__title"><?= $r['name'] ?></span>
@@ -73,16 +70,16 @@
                         </div>
                     </div>
                 </div>
-                <?php
+            <?php
             endforeach;
             ?>
 
 
-      
-      <p>No Products available.</p>
-      <?php
-  endif;
-  ?>
+
+            <p>No Products available.</p>
+        <?php
+        endif;
+        ?>
 
     </div>
 

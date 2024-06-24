@@ -25,11 +25,14 @@
                                 <p class="product__slide__price"><?= $r['description'] ?></p>
                             </div>
                             <div class="product__slide__number__imgs">
-                                <p class="product__slide__number__imgs__price"> <?= number_format($r['reducedPrice']) ?> <span class="product__slide__number__imgs__price-sale" style="color: black;  ">
+                                <p class="product__slide__number__imgs__price" > <?= number_format($r['reducedPrice']) ?> <span class="product__slide__number__imgs__price-sale" style="color: black;  ">
                                         <?= number_format($r['price']) ?>
                                     </span> </p>
+                                <form action="?url=cart-add" method="post" >
+                                    <input type="hidden" name="id" value="<?=$r['id']?>">
+                                <button name="add-to-cart" style="cursor:pointer" onclick="window.location.href='?url=product-detail-client&id=<?= $r['id'] ?>';" class="product__slide__number__imgs__buy" >Mua ngay</button>
 
-                                <p style="cursor:pointer" onclick="window.location.href='?url=product-detail-client&id=<?= $r['id'] ?>';" class="product__slide__number__imgs__buy">Mua ngay</p>
+                                </form>
                                 <!-- <div class="product__slide__number__img">
                             <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
                                 alt="" class="product__slide__background__number__img">
