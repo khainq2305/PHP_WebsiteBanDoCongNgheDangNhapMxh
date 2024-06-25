@@ -24,7 +24,7 @@ use src\controllers\Admin\UserController as AdminUserController;
 use src\controllers\admin\CategoriesController as CategoriesController;
 
 
-require ('./vendor/autoload.php');
+require('./vendor/autoload.php');
 
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
 $dotenv->load();

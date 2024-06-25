@@ -1,3 +1,6 @@
+<?php
+include './src/views/client/include/header.php';
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -28,7 +31,7 @@
                 <div class="payment__section__left-text">
                     <div class="payment__section__left-ttlh">
                         <h3>Thông tin liên hệ</h3>
-                        <a>Đăng nhập</a>
+                        <p><a href="">Đăng nhập</a></p>
                     </div>
 
                     <div class="form-group">
@@ -47,8 +50,57 @@
 
                     <h3 class="payment__section__left-ttlh ">Giao hàng</h3>
 
+                    <div class="option">
+                        <input type="radio" id="van_chuyen" name="shipping" value="van_chuyen" checked />
+                        <label for="van_chuyen">
+                            <span class="text">Vận chuyển</span>
+                            <span class="icon">&#128663;</span>
+                        </label>
+                    </div>
 
+                    <div class="option">
+                        <input type="radio" id="nhan_tai_cua_hang" name="shipping" value="nhan_tai_cua_hang" />
+                        <label for="nhan_tai_cua_hang">
+                            <span class="text">Nhận hàng tại cửa hàng</span>
+                            <span class="icon">&#127970;</span>
+                        </label>
+                    </div>
 
+                    <div class="shipping-details">
+                        <select>
+                            <option>Việt Nam</option>
+                        </select>
+                        <div class="name">
+                            <input type="text" placeholder="Tên" />
+                            <input type="text" placeholder="Họ" />
+                        </div>
+                        <input type="text" placeholder="Công ty (không bắt buộc)" />
+                        <input type="text" placeholder="Địa chỉ" />
+                        <input type="text" placeholder="Thành phố" />
+                        <input type="text" placeholder="Mã bưu chính (không bắt buộc)" />
+                        <input type="text" placeholder="Điện thoại" />
+                        <div class="checkbox">
+                            <input type="checkbox" id="save-info" />
+                            <label for="save-info">Lưu lại thông tin</label>
+                        </div>
+                    </div>
+
+                    <div class="shipping-methods">
+                        <h3>Phương thức vận chuyển</h3>
+                        <div class="method">
+                            <input type="radio" id="grab" name="delivery-method" />
+                            <label for="grab">Khách tự book Grab (TP.HCM)</label>
+                        </div>
+                        <div class="method">
+                            <input type="radio" id="free-hcm" name="delivery-method" checked />
+                            <label for="free-hcm">Miễn phí HCM (trong ngày)</label>
+                        </div>
+                        <div class="method">
+                            <input type="radio" id="free-national" name="delivery-method" />
+                            <label for="free-national">Miễn phí toàn quốc (2 ~ 7 ngày)</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="button_thanhtoan">THANH TOÁN NGAY</button>
                 </div>
             </div>
 
@@ -81,10 +133,42 @@
                             <p>1,200,000 đ</p>
                         </div>
                     </div>
+
+                    <div class="order-summary">
+                        <h2>Order Summary</h2>
+                        <div class="item">
+                            <p>
+                                Chuột không dây siêu nhẹ Vancer Thrash - Đi kèm dongle LCD 4KHz
+                                Polling Rate
+                            </p>
+                            <p>3.190.000 ₫</p>
+                        </div>
+                        <div class="discount">
+                            <input type="text" placeholder="Mã giảm giá hoặc thẻ quà tặng" />
+                            <button>Áp dụng</button>
+                        </div>
+                        <div class="totals">
+                            <p>Tổng phụ: 3.190.000 ₫</p>
+                            <p>Vận chuyển: MIỄN PHÍ</p>
+                            <h3>Tổng: 3.190.000 ₫</h3>
+                            <p>Bao gồm 290.000 ₫ tiền thuế</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
+
+
+
+
+
+
+
 </body>
 
 </html>
+
+<?php
+include './src/views/client/include/footer.php';
+?>
