@@ -1,6 +1,6 @@
 <div class="product-detal__container">
     <div class="product__carousel">
-        <div class="product__main-carousel-ids">
+        <!-- <div class="product__main-carousel-ids">
             <button onclick="currentSlide(1)">
                 <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123612504309.jpg?v=1677164588&width=800" alt="">
             </button>
@@ -12,7 +12,7 @@
             </button>
             <button onclick="currentSlide(5)"> <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123641405685.jpg?v=1677164582&width=800" alt="">
             </button>
-        </div>
+        </div> -->
         <div class="product__carousel-wrapper">
             <div style="display: block;" class="product__carousel-wrapper__slide">
                 <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123612504309.jpg?v=1677164588&width=800" alt="">
