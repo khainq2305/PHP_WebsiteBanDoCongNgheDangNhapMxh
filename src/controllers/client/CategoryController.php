@@ -14,8 +14,6 @@ class CategoryController
         if ($result !== false && $result->num_rows > 0) {
             $result = $result->fetch_all(MYSQLI_ASSOC);
             return $result;
-        } else {
-            echo "Không có dữ liệu hoặc xảy ra lỗi trong quá trình truy vấn.";
         }
         return false;
     }
