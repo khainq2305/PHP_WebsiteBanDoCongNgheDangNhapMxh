@@ -1,6 +1,8 @@
 <?php
 namespace src\controllers\Client;
 
+use src\models\admin\BrandModel;
+use src\models\client\BrandModel as ClientBrandModel;
 use src\models\client\Product;
 use src\models\client\CategoryModel;
 
@@ -40,6 +42,8 @@ class ProductController
         if(isset($_GET['id']) && $_GET['id']){
             $id = $_GET['id'];
             $product = new Product();
+            $BrandModel = new ClientBrandModel;
+            $brand = $BrandModel->getBrandByProductId($id);
             $result = $product->getOneProduct($id);
             include 'src/views/client/product/index.php';
             // var_dump($result);

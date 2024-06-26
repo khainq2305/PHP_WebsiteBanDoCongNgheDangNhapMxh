@@ -5,17 +5,17 @@ include './src/views/client/include/header.php';
 
 <body>
 <?php if(count($results) > 0 ) :
-?>
+    ?>
     <h1 style="padding: 20px;" >Có <?=count($results)?> kết quả được tìm thấy cho '<?= $keyword ?>'</h1>
     <?php
         else:
     ?>
         <h1 style="padding: 20px;" >Không có kết quả được tìm thấy cho '<?= $keyword ?>'</h1>
 
-<?php 
-endif;
-?>
-    
+    <?php
+    endif;
+    ?>
+
     <div class="search_results">
         <div class="related-cards">
 
@@ -55,7 +55,7 @@ endif;
                             </div>
                             <div class="related-card__sub-price">
                                 <span class="related-card__sub-price__item">
-                                    <?= number_format($r['reducedPrice']) ?>
+                                    <?= number_format($r['priceAfterSale']) ?>
                                 </span>
                                 <span class="related-card__sub-price__delete">
                                     <?= number_format($r['price']) ?>
