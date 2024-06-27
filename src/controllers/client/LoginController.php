@@ -21,8 +21,12 @@ class  LoginController {
             $password = $_POST['password'];
             $result = $this->LoginModel->login($email, $password);
             if($result) {
+                $_SESSION['User']['username'] = $result['username'];
+                $_SESSION['User']['id'] = $result['id'];
+                $_SESSION['User']['role'] = $result['role'];
                 header('location: ?url=home');
-            } else {
+            } elseif($result === false) {
+                $_SESSION['user']['Error'] = 'Thông tin đăng nhập không chính xác';
                 header('location: ?url=login');
             }
         } else {
