@@ -20,7 +20,7 @@ class UserController
                 var_dump($userData);
             }
         } else {
-            echo '<script>alert("Đã cón lỗi xảy ra!"); window.location.href = "?url=?";</script>';
+            echo '<script>alert("Đã cón lỗi xảy ra!"); window.location.href = "?url=my-account";</script>';
         }
     }
 
@@ -32,7 +32,7 @@ class UserController
             $id = (int) $_GET['id'];
             $userData = $user->getOneUser($id);
         } else {
-            echo "<script>alert('Invalid user ID.'); window.location.href = '?url=';</script>";
+            echo "<script>alert('Invalid user ID.'); window.location.href = '?url=home';</script>";
             exit;
         }
 
@@ -49,16 +49,18 @@ class UserController
             $result = $user->updateUser($id, $userData);
 
             if ($result) {
-                echo "<script>alert('Cập nhật thành công!'); window.location.href = '?url=?';</script>";
+                echo "<script>alert('Cập nhật thành công!'); window.location.href = '?url=my-account';</script>";
                 $_SESSION['User']['username'] =$_POST['username'];
                 $_SESSION['User']['firstName'] = $_POST['firstName'];
                 $_SESSION['User']['lastName'] = $_POST['lastName'];
+                $_SESSION['User']['email'] = $_POST['email'];
+                $_SESSION['User']['phone'] = $_POST['phone'];
                 exit;
             } else {
-                echo "<script>alert('Update failed');  window.location.href = '?url=?';</script>";
+                echo "<script>alert('Update failed');  window.location.href = '?url=my-account';</script>";
             }
         } else {
-            echo "<script>alert('Form submission failed');  window.location.href = '?url=?';</script>";
+            echo "<script>alert('Form submission failed');  window.location.href = '?url=my-account';</script>";
         }
     }
 

@@ -11,7 +11,7 @@ class LoginModel extends BaseModel
     protected $table = 'users';
     private $email = 'email';
 
-    public function login($email, $password): bool
+    public function login($email, $password)
     {
         $sql = "SELECT * FROM $this->table WHERE $this->email=?";
         $conn = $this->_conn->connect();
@@ -22,12 +22,11 @@ class LoginModel extends BaseModel
         if ($result->num_rows > 0) {
             $data = $result->fetch_assoc();
             if (password_verify($password, $data['password'])) {
-                $_SESSION['User']['username'] = $data['username'];
-                $_SESSION['User']['id'] = $data['id'];
-                $_SESSION['User']['role'] = $data['role'];
-                return true;
+                // $_SESSION['User']['username'] = $data['username'];
+                // $_SESSION['User']['id'] = $data['id'];
+                // $_SESSION['User']['role'] = $data['role'];
+                return $data;
             } else {
-                $_SESSION['user']['Error'] = 'Thông tin đăng nhập không chính xác';
                 return false;
             }
         }
