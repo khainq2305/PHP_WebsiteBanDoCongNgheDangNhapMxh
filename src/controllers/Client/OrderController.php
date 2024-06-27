@@ -2,6 +2,7 @@
 
 namespace src\controllers\client;
 
+use Google\Service\IDS\IdsEmpty;
 use src\models\client\OrderDetailModel;
 use src\models\client\OrderModel;
 use src\models\client\Product;
@@ -12,8 +13,7 @@ class OrderController
 
     public static function index()
     {
-
-        echo 'Lich su dat hang';
+        include './src/views/client/profile/orders.php';
     }
 
     public static function store()
@@ -36,8 +36,14 @@ class OrderController
                     'address' => $address,
                     'price' => $price,
                     'user_id' => $user_id
-
                 ];
+                foreach($data as $key=>$value) {
+                    if(empty($value)) {
+                        $_SESSION['checkout']['error'] = 'Vui lòng điền đầy đủ thông tin';
+                        header('location: ?url=checkout');
+                        exit();
+                    }
+                }
                 $order = new OrderModel();
                 $result = $order->createOrder($data);
                 // var_dump($result->insert_id);

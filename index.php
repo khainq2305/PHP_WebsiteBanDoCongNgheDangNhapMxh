@@ -59,9 +59,6 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             $UserController = new UserController;
             $UserController->showChangeAddressPage();
             break;
-        case 'payment':
-            include $pathViews . 'payments/payment.php';
-            break;
         case 'profile':
             src\controllers\client\UserController::edit();
             break;

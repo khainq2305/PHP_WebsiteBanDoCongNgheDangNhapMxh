@@ -16,7 +16,7 @@ if (isset($_SESSION['User'])) :
                             </div>
                             <div class="address-info-add-modal">
                                 <?php
-                                if (is_null($dataUser['ward_id'])) {
+                                if (!isset($dataUser['ward_id']) ) {
                                 ?>
                                     <div class="address-info-add-modal-icon">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="0.5" stroke="currentColor" class="size-6">

@@ -4,6 +4,7 @@ namespace src\controllers\client;
 
 use src\models\client\Product;
 use src\models\client\UserModel;
+use src\models\ProvinceModel;
 
 class CartController
 {
@@ -180,7 +181,8 @@ class CartController
         if (isset($_SESSION['User']['username']) && $_SESSION['User']['id'] && $_SESSION['User']['role']) {
             if (empty($_COOKIE['cart'])) {
                 // $result = false;
-                echo 'Gio hang trong';
+                $_SESSION['cart']['error'] = 'Giỏ hàng trống';
+                header('location: ?url=cart');
             } else {
                 $productModel = new Product();
 
@@ -201,16 +203,21 @@ class CartController
                 // echo "<pre>";
 
                 $user = new UserModel();
+                $province = new ProvinceModel();
                 $user_data = $user->getOneUser($_SESSION['User']['id']);
+                $province_data = $province->getNameAddress($user_data['ward_id']);
+
                 // var_dump($user_data);
                 // var_dump($_SESSION['User']['id']);
                 if (empty($user_data)) {
                     header('location: ?url=cart');
                 }
-                include './src/views/client/carts/checkout.php';
+                include './src/views/client/payments/payment.php';
+                // include './src/views/client/carts/checkout.php';
+                // header('location: ?url=payment');
             }
         } else {
-            echo 'chua dang nhap';
+            header('location: ?url=login');
         }
     }
 }

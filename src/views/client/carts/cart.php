@@ -7,6 +7,16 @@ include './src/views/client/include/header.php';
         <form action="?url=delete-all-cart" method="post">
             <button style="align-self: flex-start; border:none; background:#fff" name="delete-cart" onclick="return confirm('Bạn chắc chứ?')">Xóa toàn bộ sản phẩm</button>
         </form>
+        <?php
+        if(isset($_SESSION['cart']['error'])):
+        ?>
+            <div class="alert alert-danger" style="text-align: center;" role="alert">
+            <?=$_SESSION['cart']['error']?>
+        </div>
+        <?php
+        unset($_SESSION['cart']['error']);
+        endif;
+        ?>
         <p class="cart__subtitle">Bạn được giao hàng miễn phí!</p>
 
         <div class="cart__content">
@@ -76,7 +86,7 @@ include './src/views/client/include/header.php';
                     <p class="cart__summary-note">Đã bao gồm thuế; Phí ship sẽ được tính khi thanh toán</p>
                 </div>
                 <!-- <textarea class="cart__summary-remarks" placeholder="Ghi chú"></textarea> -->
-                <a class="cart__summary-button" href="?url=checkout"><i class="fa-solid fa-lock"></i>Thanh toán</a>
+                <a class="cart__summary-button " href="?url=checkout"><i class="fa-solid fa-lock"></i>Thanh toán</a>
             </div>
         </div>
     </div>

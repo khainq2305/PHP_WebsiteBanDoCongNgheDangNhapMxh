@@ -10,13 +10,14 @@ class UserController
     public static function edit()
     {
         $user = new UserModel();
-        if (isset($_GET['id'])) {
-            $id = (int) $_GET['id'];
+        if (isset($_SESSION['User']['id'])) {
+            $id = $_SESSION['User']['id'];
             $userData = $user->getOneUser($id);
             if ($userData) {
                 include './src/views/client/profile/my-account.php';
             } else {
-                echo '<script>alert("Đã có lỗi xảy ra!"); window.location.href = "?url=?";</script>';
+                // echo '<script>alert("Đã có lỗi xảy ra!"); window.location.href = "?url=?";</script>';
+                var_dump($userData);
             }
         } else {
             echo '<script>alert("Đã cón lỗi xảy ra!"); window.location.href = "?url=?";</script>';
@@ -131,9 +132,8 @@ class UserController
 
                     exit;
                 } else {
-                    $_SESSION['address']['completed'] = 'Thêm địa chỉ thất bại';
+                    $_SESSION['address']['fail'] = 'Thêm địa chỉ thất bại';
                     header('location: ?url=my-account-address');
-
                     exit;
                 }
             }

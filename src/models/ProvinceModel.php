@@ -43,4 +43,26 @@ class ProvinceModel extends BaseModel
     }
 
 
+    public function getNameAddress($id)
+    {
+        $sql = "SELECT 
+        provinces.name AS province_name, 
+        districts.name AS district_name, 
+        wards.name AS ward_name
+    FROM 
+        wards
+    JOIN 
+        districts ON wards.district_id = districts.id
+    JOIN 
+        provinces ON districts.province_id = provinces.id
+    WHERE 
+        wards.id = ?";
+
+        $conn = $this->_conn->connect();
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        return $stmt->get_result()->fetch_assoc();
+
+    }
 }

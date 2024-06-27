@@ -41,4 +41,6 @@ class ProvinceController
 
         $this->ProvinceModel->insertWard($allWards);
     }
+
+
 }
