@@ -3,6 +3,7 @@
 namespace src\controllers\client;
 
 use src\models\client\Product;
+use src\models\client\UserModel;
 
 class CartController
 {
@@ -145,7 +146,7 @@ class CartController
             // } else {
             //     echo 'Trong';
             // }
-        } 
+        }
     }
 
     public static function deleteCartItem()
@@ -172,5 +173,44 @@ class CartController
             setcookie("cart", "", time() -  3600 * 24 * 30 * 12);
         }
         header('location: ?url=cart');
+    }
+
+    public static function checkout()
+    {
+        if (isset($_SESSION['User']['username']) && $_SESSION['User']['id'] && $_SESSION['User']['role']) {
+            if (empty($_COOKIE['cart'])) {
+                // $result = false;
+                echo 'Gio hang trong';
+            } else {
+                $productModel = new Product();
+
+                $cookie_data = $_COOKIE['cart'];
+                $cart_data = json_decode($cookie_data, true);
+                // // echo "<pre>";
+                // echo "<pre>";
+                // var_dump($cart_data);
+                foreach ($cart_data as  $key => $value) {
+                    $product_id = $value['product_id'];
+                    // var_dump($product_id);
+                    $result = $productModel->getOneProduct($product_id);
+                    // var_dump($result);
+                    $cart_data[$key]['data'] = $result;
+
+                    // var_dump($cart_data);
+                }
+                // echo "<pre>";
+
+                $user = new UserModel();
+                $user_data = $user->getOneUser($_SESSION['User']['id']);
+                // var_dump($user_data);
+                // var_dump($_SESSION['User']['id']);
+                if (empty($user_data)) {
+                    header('location: ?url=cart');
+                }
+                include './src/views/client/carts/checkout.php';
+            }
+        } else {
+            echo 'chua dang nhap';
+        }
     }
 }

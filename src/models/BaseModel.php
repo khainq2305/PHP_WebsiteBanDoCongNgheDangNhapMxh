@@ -70,7 +70,7 @@ abstract class BaseModel implements CrudInterface
 
             return $stmt->execute();
         } catch (Exception $e) {
-            return $e->getCode();
+            return $e;
         }
     }
     public function update(int $id, array $data)
@@ -124,6 +124,41 @@ abstract class BaseModel implements CrudInterface
         $result = $this->_conn->connect()->query($sql);
         return $result;
     }
-    
+    public function createReturnId(array $data)
+    {
+        // $sql ="INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1')";
+
+        // $result = $this->_conn->connect()->query($sql);
+        // return $result;
+
+        try {
+            $sql = "INSERT INTO $this->table (";
+            foreach ($data as $key => $value) {
+                $sql .= "$key, ";
+            }
+            // INSERT INTO $this->table (name, description, status, 
+            $sql = rtrim($sql, ", ");
+            // INSERT INTO $this->table (name, description, status
+            $sql .=   " ) VALUES (";
+            // INSERT INTO $this->table (name, description, status) VALUES (
+            foreach ($data as $key => $value) {
+                $sql .= "'$value', ";
+            }
+
+            // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1', 
+            $sql = rtrim($sql, ", ");
+            // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1'
+
+            $sql .= ")";
+            // INSERT INTO $this->table (name, description, status) VALUES ('category test', 'category test description', '1')
+
+            $conn = $this->_conn->connect();
+            $stmt = $conn->prepare($sql);
+            $stmt->execute();
+            return $conn->insert_id;
+        } catch (Exception $e) {
+            return $e;
+        }
+    }
 }
 

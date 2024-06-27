@@ -19,8 +19,11 @@ include './src/views/client/include/header.php';
                 </div>
                 <table class="cart__table">
                     <?php
+                    $total_price = 0;
                     if ($result != false) :
                         foreach ($cart_data as $cart) :
+                            $unit_price = $cart['quantity'] * $cart['data']['priceAfterSale'];
+                            $total_price += $unit_price;
                     ?>
                             <tr class="cart__product">
                                 <td>
@@ -40,7 +43,7 @@ include './src/views/client/include/header.php';
                                         <input type="hidden" name="update-cart-item">
                                     </form>
                                     <form action="?url=delete-cart-item" method="post" class="delete-form">
-                                        <input type="hidden" name="id" value="<?=$cart['data']['id']?>">
+                                        <input type="hidden" name="id" value="<?= $cart['data']['id'] ?>">
                                         <button name="delete-cart-item" onclick="return confirm('Bạn chắc chắn muốn xóa sản phẩm này ra khỏi giỏ hàng chứ?')">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="size-6">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -63,17 +66,17 @@ include './src/views/client/include/header.php';
                 <div class="cart__summary-details">
                     <div class="cart__summary-item">
                         <span class="cart__summary-label">Tổng phụ</span>
-                        <span class="cart__summary-price">2.750.000₫</span>
+                        <span class="cart__summary-price"><?= number_format($total_price) ?></span>
                     </div>
                     <div class="cart__summary-item">
                         <h3 class="cart__summary-total">Tổng
-                            <span class="cart__summary-amount">2.750.000 VND</span>
+                            <span class="cart__summary-amount"><?= number_format($total_price) ?></span>
                         </h3>
                     </div>
                     <p class="cart__summary-note">Đã bao gồm thuế; Phí ship sẽ được tính khi thanh toán</p>
                 </div>
-                <textarea class="cart__summary-remarks" placeholder="Ghi chú"></textarea>
-                <button class="cart__summary-button"><i class="fa-solid fa-lock"></i>Thanh toán</button>
+                <!-- <textarea class="cart__summary-remarks" placeholder="Ghi chú"></textarea> -->
+                <a class="cart__summary-button" href="?url=checkout"><i class="fa-solid fa-lock"></i>Thanh toán</a>
             </div>
         </div>
     </div>

@@ -22,7 +22,7 @@ error_reporting(E_ALL);
 use src\controllers\Admin\UserController as AdminUserController;
 
 use src\controllers\admin\CategoriesController as CategoriesController;
-
+use src\controllers\client\OrderController;
 
 require('./vendor/autoload.php');
 
@@ -171,6 +171,15 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'search':
             $search = new src\Controllers\Client\SearchController;
             $search->search();
+            break;
+        case 'checkout':
+            CartController::checkout();
+            break;
+        case 'order':
+            OrderController::store();
+            break;
+        case 'order-list':
+            OrderController::index();
             break;
         default:
             HomeController::index();
