@@ -1,4 +1,7 @@
-<?php include "./src/views/client/include/header.php"; ?>
+<?php include "./src/views/client/include/header.php"; 
+
+if(!isset($_SESSION['access_token'])):
+?>
 
 <section class="account">
     <div class="container-fluid">
@@ -39,4 +42,23 @@
     </div>
 </section>
 
-<?php include "./src/views/client/include/footer.php"; ?>
+<?php 
+else :
+?>
+<section class="account">
+    <div class="container-fluid">
+        <div class="row g-0">
+        <?php include './src/views/client/profile/account-sidebar.php'; ?>
+        <div class="col-lg-6" style="margin-left: 1rem">
+        <div class="alert alert-danger" role="alert">
+            Bạn không thể đổi mật khẩu vì đã đăng nhập bằng google!
+</div>
+        </div>
+        </div>
+    </div>
+</section>
+
+<?php
+endif;
+include "./src/views/client/include/footer.php"; 
+?>
