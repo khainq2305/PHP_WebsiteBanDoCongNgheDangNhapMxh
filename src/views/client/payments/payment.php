@@ -35,7 +35,7 @@ include './src/views/client/include/header.php';
                     <form action="/order" method="post" id="paymentForm">
                         <input type="hidden" name="method" value="POST">
                         <div class="form-group">
-                            <input type="email" class="form-control hkt2" id="exampleInputEmail1" aria-describedby="emailHelp" name='email' value='<?= $user_data['email'] ?>' placeholder="Email">
+                            <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name='email' value='<?= $user_data['email'] ?>' placeholder="Email">
                         </div>
 
 
@@ -64,22 +64,22 @@ include './src/views/client/include/header.php';
 
                         <div class="shipping-details">
                             <div class="name">
-                                <input type="text" placeholder="Tên" name="name" value="<?= $user_data['firstName'] . ' ' . $user_data['lastName'] ?>" />
+                                <input class="cnvc" type="text" placeholder="Tên" name="name" value="<?= $user_data['firstName'] . ' ' . $user_data['lastName'] ?>" />
                             </div>
                             <?php
                             if (isset($province_data)) :
                             ?>
-                                <input type="text" placeholder="Địa chỉ" name="address" value="<?= $province_data['province_name'] . ', ' . $province_data['district_name'] . ', ' . $province_data['ward_name'] . ', ' . $user_data['address'] ?>" />
+                                <input class="cnvc" type="text" placeholder="Địa chỉ" name="address" value="<?= $province_data['province_name'] . ', ' . $province_data['district_name'] . ', ' . $province_data['ward_name'] . ', ' . $user_data['address'] ?>" />
                             <?php
                             else :
                             ?>
-                                <input type="text" placeholder="Địa chỉ" name="address" />
+                                <input class="cnvc" type="text" placeholder="Địa chỉ" name="address" />
                             <?php
                             endif
                             ?>
-                            <input type="text" placeholder="Điện thoại" name="phone" value="<?= $user_data['phone'] ?>" />
+                            <input class="cnvc" type="text" placeholder="Điện thoại" name="phone" value="<?= $user_data['phone'] ?>" />
                             <div class="checkbox">
-                                <input type="checkbox" id="save-info" />
+                                <input  type="checkbox" id="save-info" />
                                 <label for="save-info">Lưu lại thông tin</label>
                             </div>
                         </div>
@@ -119,8 +119,8 @@ include './src/views/client/include/header.php';
                                 <div class="payment__section__right-circle">1</div>
                                 <img src="./public/uploads/<?= $cart['data']['image'] ?>" style="object-fit:cover; width:100%; height:100%">
                             </div>
-                            <div class="payment__section__right-description">
-                                <p><?= $cart['data']['name'] ?></p>
+                            <div class="payment__section__right-description dlnonene ">
+                                <p class="clamp-text" ><?= $cart['data']['name'] ?></p>
                                 <p><?= $cart['quantity'] ?></p>
                             </div>
                             <div class="payment__section__right-pcire">
@@ -136,7 +136,7 @@ include './src/views/client/include/header.php';
 
                     <div class="order-summary">
                         <div class="discount">
-                            <input type="text" placeholder="Mã giảm giá hoặc thẻ quà tặng" />
+                            <input class="cnvc" type="text" placeholder="Mã giảm giá hoặc thẻ quà tặng" />
                             <button>Áp dụng</button>
                         </div>
                         <div class="totals">

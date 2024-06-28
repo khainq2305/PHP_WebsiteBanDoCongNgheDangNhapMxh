@@ -53,7 +53,7 @@
                         <!-- onmouseover="imageHoverChange(this);"
                 onmouseleave="imageDefaultChange(this)" -->
                         <figure class="product__card__img">
-                            <img src="./public/uploads/<?= $r['thumbnail'] ?>" style="max-width: 340px; max-height: 340px; object-fit: cover;" alt="" class="product__card__img__product fade-animation">
+                            <img src="/public/uploads/<?= $r['image'] ?>" style="max-width: 340px; max-height: 340px; object-fit: cover;" alt="" class="product__card__img__product fade-animation">
 
                         </figure>
                         <div class="product__card__quickbuy">
@@ -64,9 +64,17 @@
                         </div>
                         <div class="product__card__info">
                             <span class="product__card__info__title"><?= $r['name'] ?></span>
-                            <span class="product__card__info__price">
-                                <?= $r['reducedPrice'] ?>₫
-                            </span>
+                            <p class="product__slide__number__imgs__price">
+                                    <?php if ($r['reducedPrice'] == 0) : ?>
+                                        <?= number_format($r['priceAfterSale']) ?>
+                                    <?php else : ?>
+                                        <?= number_format($r['priceAfterSale']) ?>
+                                        <span class="product__slide__number__imgs__price-sale" style="color: black;">
+                                            <?= number_format($r['price']) ?>
+                                        </span>
+                                    <?php endif; ?>
+                                </p>
+
                         </div>
                     </div>
                 </div>
