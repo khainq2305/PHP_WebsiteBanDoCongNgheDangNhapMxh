@@ -1,6 +1,14 @@
 <?php
 include './src/views/admin/layouts/header.php';
 ?>
+<div class="container-scroller">
+    <?php
+    include './src/views/admin/layouts/navbar.php';
+    ?>
+    <div class="container-fluid page-body-wrapper">
+        <?php
+            include './src/views/admin/layouts/sidebar.php';
+        ?>
 <?php
 $errors = $_SESSION['errors'] ?? [];
 unset($_SESSION['errors']);

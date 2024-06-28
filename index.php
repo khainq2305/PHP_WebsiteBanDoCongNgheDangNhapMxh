@@ -42,6 +42,7 @@ $url = isset($_GET['url']) ? $_GET['url'] : '';
 if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     $pathViews = './src/views/client/';
     session_name('client');
+
     session_start();
     $Category = new CategoryController;
     $categoryData = $Category->getAllCategory();
