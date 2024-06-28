@@ -75,13 +75,17 @@
                     <li>XXL</li>
                 </ul>
                 <p>Số lượng:</p>
+                <form action="/add-to-cart" method="post">
+                    <input type="hidden" name="id" value="<?=$result['id']?>">
+                    <input type="hidden" name="method" value="POST">
                 <div class="product__info__buy__quantity">
                     <button onclick="decrementProduct()" class="product__info__buy__button-l">-</button>
                     <p id="quantityProduct">0</p>
                     <button onclick="incrementProduct()" class="product__info__buy__button-r">+</button>
                 </div>
                 <p>Chọn mua:</p>
-                <button class="product__info__buy__button">Chọn mua</button>
+                <button class="product__info__buy__button" name="add-to-cart">Chọn mua</button>
+                </form>
             </div>
         </div>
     <?php endif; ?>
@@ -100,7 +104,7 @@
     });
 
     let value = 0;
-
+    
     function incrementProduct() {
         value++;
         document.getElementById('quantityProduct').innerText = value;

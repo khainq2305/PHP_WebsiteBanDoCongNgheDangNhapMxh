@@ -29,10 +29,11 @@ include './src/views/admin/layouts/header.php';
                                         placeholder="Bàn phím.." value="<?= $data['name'] ?>" aria-label="Category Name">
                                 </div>
                                 <div class="form-group">
-                                    <label>Hình Ảnh Thưởng Hiệu</label>
+                                    <label>Hình Ảnh Thương Hiệu</label>
                                     <input type="file" class="form-control form-control-lg" value="<?= $data['image'] ?>" name="image"
                                         aria-label="Category Name">
                                 </div>
+
                                 <div class="form-group">
                                     <label>Trạng thái</label>
                                     <div class="form-check form-check-success ">

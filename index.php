@@ -75,6 +75,8 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     Route::get('/new-password', 'src\controllers\client\ForgotPasswordController@changePassword');
     Route::get('/change-success', 'src\controllers\client\HomeController@showSuccess');
     Route::get('/product-detail/{id}', 'src\controllers\client\ProductController@show');
+    Route::get('/logged-google', 'src\controllers\client\GoogleLoginController@access');
+    Route::get('/brand/{id}', 'src\controllers\client\ProductController@getProductByBrand');
 
     
     Route::post('/search', 'src\controllers\client\SearchController@search');
@@ -127,5 +129,4 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     Route::post('/admin/add-voucher', 'src\controllers\admin\VoucherController@add');
     Route::post('/admin/update-product', 'src\controllers\admin\ProductController@update');
 }
-
 Route::dispatch($_SERVER['REQUEST_URI']);

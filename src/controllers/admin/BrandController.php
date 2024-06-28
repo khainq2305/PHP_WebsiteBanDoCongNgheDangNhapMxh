@@ -30,7 +30,8 @@ class BrandController
                 $data = [
                     'name' => $_POST['name'],
                     'image' => $nameImage,
-                    'status' => $_POST['status']
+                    'status' => $_POST['status'],
+                    'description' => $_POST['description']
                 ];
                 $empty = array_filter($data, function ($value) {
                     return empty($value);
@@ -98,7 +99,7 @@ class BrandController
                 $data = [
                     'name' => $_POST['name'],
                     'image' => $nameImage,
-                    'status' => $_POST['status']
+                    'status' => $_POST['status'],
                 ];
                 $empty = array_filter($data, function ($value) {
                     return empty($value);

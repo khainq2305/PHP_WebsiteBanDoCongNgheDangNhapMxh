@@ -63,7 +63,7 @@ class GoogleLoginController
             $_SESSION['User']['username'] = $dataUser['username'];
             $_SESSION['User']['id'] = $dataUser['id'];
             $_SESSION['User']['role'] = $dataUser['role'];
-            header('Location: ?url=home');
+            header('Location: /home');
         } else {
             header('Location: /login');
         }

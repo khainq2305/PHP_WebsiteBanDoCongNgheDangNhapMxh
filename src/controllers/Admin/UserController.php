@@ -41,7 +41,7 @@ class UserController
                 'district_id' => $_POST['district_id'],
                 'province_id' => $_POST['province_id'],
                 'address' => $_POST['address'],
-                'role' => $_POST['role']
+                'role' => $_POST['role']    
             ];
 
             $result = $user->createUser($data);

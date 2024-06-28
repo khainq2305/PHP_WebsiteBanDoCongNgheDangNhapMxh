@@ -57,23 +57,24 @@
 
                         </figure>
                         <div class="product__card__quickbuy">
-                            <form action="?url=cart-add" method="post">
-                                <input type="hidden" name="id" value="<?= $r['id']?>">
+                            <form action="/add-to-cart" method="post">
+                                <input type="hidden" name="id" value="<?= $r['id'] ?>">
+                                <input type="hidden" name="method" value="POST">">
                                 <button class="btn btn-quickbuy btn__quickbuy-position" name="add-to-cart">+ Thêm nhanh</button>
                             </form>
                         </div>
                         <div class="product__card__info">
                             <span class="product__card__info__title"><?= $r['name'] ?></span>
                             <p class="product__slide__number__imgs__price">
-                                    <?php if ($r['reducedPrice'] == 0) : ?>
-                                        <?= number_format($r['priceAfterSale']) ?>
-                                    <?php else : ?>
-                                        <?= number_format($r['priceAfterSale']) ?>
-                                        <span class="product__slide__number__imgs__price-sale" style="color: black;">
-                                            <?= number_format($r['price']) ?>
-                                        </span>
-                                    <?php endif; ?>
-                                </p>
+                                <?php if ($r['reducedPrice'] == 0) : ?>
+                                    <?= number_format($r['priceAfterSale']) ?>
+                                <?php else : ?>
+                                    <?= number_format($r['priceAfterSale']) ?>
+                                    <span class="product__slide__number__imgs__price-sale" style="color: black;">
+                                        <?= number_format($r['price']) ?>
+                                    </span>
+                                <?php endif; ?>
+                            </p>
 
                         </div>
                     </div>

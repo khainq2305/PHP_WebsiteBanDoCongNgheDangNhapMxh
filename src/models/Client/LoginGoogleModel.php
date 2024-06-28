@@ -17,7 +17,6 @@ class LoginGoogleModel extends BaseModel {
         $stmt = $conn->prepare($sql);
         $stmt->bind_param('i', $id);
         $stmt->execute();
-        var_dump($sql);
         return $stmt->get_result()->num_rows;
     }
 

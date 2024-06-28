@@ -16,15 +16,19 @@
                         Tiết kiệm <?= number_format($r['reducedPrice']) ?>đ
                     </span>
                 </div>
-                <div class="related-card__img"  onclick="window.location.href='?url=product-detail-client&id=<?= $r['id'] ?>';" class="product__slide__image" >
+                <div class="related-card__img"  onclick="window.location.href='/product-detail/<?= $r['id'] ?>';" class="product__slide__image" >
                     <img src="/public/uploads/<?= $r['image']; ?>" alt="<?= $r['name']; ?>"
                         alt="" class="related-card__img-item" id="slide">
 
                 </div>
                 <div class="related-card__button">
-                    <a href="" class="related-card__button-item" onclick="window.location.href='?url=product-detail-client&id=<?= $r['id'] ?>';" >
-                        + Thêm nhanh
-                    </a>
+                    <form action="/add-to-cart" method="post">
+                        <input type="hidden" name="method" value="POST">
+                        <input type="hidden" name="id" value="<?=$r['id']?>">
+                        <button class="btn btn-quickbuy btn__quickbuy-position" name="add-to-cart">
+                            + Thêm nhanh
+                        </button>
+                    </form>
                 </div>
             </div>
             <div class="related-card__sub">
@@ -274,7 +278,7 @@
                 </div>
             </div>
 
-        </div> -->
+        </div>
     </div>
 </div>
 <script src="../../../../public/assets/js/releated-product.js"></script>

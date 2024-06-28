@@ -10,8 +10,12 @@
                         aria-label="Category Name">
                 </div>
                 <div class="form-group">
-                    <label>Hình Ảnh Thưởng Hiệu</label>
+                    <label>Hình Ảnh Thương Hiệu</label>
                     <input type="file" class="form-control form-control-lg" name="image" aria-label="Category Name">
+                </div>
+                <div class="form-group">
+                    <label>Mô tả</label>
+                    <input type="text" class="form-control form-control-lg" name="description">
                 </div>
                 <div class="form-group">
                     <label>Trạng thái</label>

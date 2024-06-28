@@ -23,13 +23,11 @@ class UserModel extends BaseModel
     public function getOneUserByGoogleId($googleId)
     {
         try {
-            $sql = "SELECT * FROM USERS WHERE google_id = ?";
+            $sql = "SELECT * FROM USERS WHERE google_id = $googleId";
             $conn = $this->_conn->connect();
-            $stmt = $conn->prepare($sql);
-            $stmt->bind_param('s', $googleId);
-            $stmt->execute();
-            $data = $stmt->get_result()->fetch_assoc();
-            return $data;
+            $result = $conn->query($sql);
+            var_dump($sql);
+            return $result->fetch_assoc();
         } catch (Exception $e) {
             return $e->getCode();
         }

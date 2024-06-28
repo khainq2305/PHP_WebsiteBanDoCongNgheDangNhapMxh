@@ -1,6 +1,6 @@
 <?php
 if(isset($_SESSION['User'])){
-    header('location: ?url=404');
+    header('location: /404');
 }
 include './src/views/client/include/header.php';
 ?>

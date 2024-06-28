@@ -52,10 +52,8 @@ class ProductController
     // hiển thị giao diện form chỉnh sửa
     
     
-    public function getProductByCategory()
+    public function getProductByCategory($id)
     {
-        if(isset($_GET['id']) && $_GET['id']){
-            $id = $_GET['id'];
             $product = new Product();
             $category = new CategoryModel();
 
@@ -63,15 +61,10 @@ class ProductController
 
             $result = $product->getProductByCategory($id);
             include 'src/views/client/products/products.php';
-        }else{
-            include 'src/views/client/products/products.php';
 
-        }
     }
-    public function getProductByBrand()
+    public function getProductByBrand($id)
     {
-        if(isset($_GET['id']) && $_GET['id']){
-            $id = $_GET['id'];
             $product = new Product();
             $brand = new ClientBrandModel();
 
@@ -79,10 +72,6 @@ class ProductController
 
             $result = $product->getProductByBrand($id);
             include 'src/views/client/products/products-brand.php';
-        }else{
-            include 'src/views/client/products/products-brand.php';
-
-        }
     }
 
    

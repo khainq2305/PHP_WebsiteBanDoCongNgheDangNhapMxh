@@ -11,7 +11,7 @@
                     for($i = 0; $i<$brands->num_rows; $i++):
                 ?>
                 <div class="brand-card__item">
-                    <a href="?url=products-brand&id=<?=$d[$i]['id']?>"><img src="./public/uploads/brands/<?=$d[$i]['image']?>" alt="anh brand" class="brand-card__image"></a>
+                    <a href="/brand/<?=$d[$i]['id']?>"><img src="./public/uploads/brands/<?=$d[$i]['image']?>" alt="anh brand" class="brand-card__image"></a>
                 </div>
             <?php
                 if($i >= 20):
