@@ -24,6 +24,9 @@ class ProductController
     // hiển thị giao diện form thêm
     public function create()
     {
+        $product = new Product();
+        $brands = $product->getAllBrands();
+        $categories = $product->getAllCategories();
         include 'src/views/admin/pages/products/product-add.php';
     }
     // xử lý form thêm
@@ -180,7 +183,7 @@ class ProductController
                     } else {
                         $_SESSION['error'] = "Thêm sản phẩm thất bại";
                     }
-                    header('Location: /admin?url=products-list');
+                    header('Location: /admin/products');
                 } else {
                     $_SESSION['error'] = "Sorry, there was an error uploading your file.";
                     header('Location:  /admin?url=product-add');

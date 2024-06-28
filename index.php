@@ -117,7 +117,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     Route::get('/admin/delete-order/{id}', 'src\controllers\admin\OrderController@destroy');
     Route::get('/admin/edit-order/{id}', 'src\controllers\admin\OrderController@edit');
 
-    
+    Route::post('/admin/add-product','src\controllers\admin\ProductController@store');
     Route::post('/admin/update-order','src\controllers\admin\OrderController@update');
     Route::post('/admin/category-add', 'src\controllers\admin\CategoriesController@store');
     Route::post('/admin/category-edit', 'src\controllers\admin\CategoriesController@update');

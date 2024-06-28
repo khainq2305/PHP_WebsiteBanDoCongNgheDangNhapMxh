@@ -38,6 +38,13 @@ class CategoriesController
 
             $categories = new Categories();
             $result = $categories->createCategories($data);
+            foreach($data as $key=>$value) {
+                if(empty($value)) {
+                    $_SESSION['category']['error'] = 'Vui lòng nhập đầy đủ thông tin';
+                    header('location: /admin/categories');
+                    exit();
+                }
+            }
             if ($result === true) {
                 echo '<script>alert("Thêm loại sản phẩm thành công"); window.location.href = "/admin/categories";</script>';
             } else {
@@ -70,6 +77,13 @@ class CategoriesController
             ];
             $result = $categories->updateCategories($id, $categoriesData);
 
+            foreach($categoriesData as $category=>$value) {
+                if(empty($value)) {
+                    $_SESSION['category']['error'] = 'Vui lòng nhập đầy đủ thông tin sản phẩm';
+                    header('location: /admin/categories');
+                    exit();
+                }
+            }
             if ($result) {
                 echo "<script>alert('Cập nhật thành công!'); window.location.href = '/admin/categories';</script>";
                 exit;

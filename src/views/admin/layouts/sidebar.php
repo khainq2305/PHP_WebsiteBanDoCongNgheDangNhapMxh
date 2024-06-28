@@ -39,7 +39,7 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="?url=orders">
+            <a class="nav-link" href="/admin/orders">
                 <i class="typcn typcn-clipboard menu-icon"></i>
                 <span class="menu-title">Đơn hàng</span>
             </a>

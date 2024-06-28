@@ -12,6 +12,7 @@
                     <label>Mô tả loại sản phẩm</label>
                     <input type="text" class="form-control form-control-lg" placeholder="Bàn phím.." aria-label="Category Name" name="description">
                 </div>
+                
                 <div class="form-group">
                     <label>Trạng thái</label>
                     <div class="form-check form-check-success ">
@@ -21,8 +22,17 @@
                         </select>
                     </div>
                 </div>
+                
                 <button type="submit" name="submit" class="btn btn-primary" style="justify-self: flex-end;">Thêm</button>
             </form>
+            <?php if (isset($_SESSION['category']['error'])) : ?>
+                <div class="mt-5 alert alert-danger" role="alert">
+                    <?= $_SESSION['category']['error'] ?>
+                </div>
+                <?php
+                unset($_SESSION['category']['error']);
+                endif;
+                ?>
         </div>
     </div>
 </div>

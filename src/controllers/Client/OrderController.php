@@ -63,8 +63,8 @@ class OrderController
 
                 $order = new OrderModel();
                 $result = $order->createOrder($data);
+                var_dump($result);
                 // var_dump($result->insert_id);
-                // var_dump($result);
                 if (gettype($result) == 'integer') {
                     $order_id = $result;
 
@@ -89,8 +89,9 @@ class OrderController
                         ];
 
                         $order_detail_result = $order_detail->createOrderDetail($data);
-                        // var_dump($order_detail_result);
+                        var_dump($order_detail_result);
                     }
+                    
                     // echo "<pre>";
                     if (isset($_COOKIE['cart'])) {
                         setcookie("cart", "", time() -  3600 * 24 * 30 * 12);
@@ -98,7 +99,6 @@ class OrderController
                     header('location: /my-account/orders-list');
                 }
             }
-            include './src/views/client/payments/payment.php';
         } else {
             // echo 'chua dang nhap';
             header('location: /login');

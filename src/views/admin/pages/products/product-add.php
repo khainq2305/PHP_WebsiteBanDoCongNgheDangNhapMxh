@@ -41,7 +41,8 @@ unset($_SESSION['errors']);
                 ?>
             </div>
             <h4 class="card-title">Thêm sản phẩm</h4>
-            <form class="forms-sample" action="/admin?url=product-store" method="post" enctype="multipart/form-data">
+            <form class="forms-sample" action="/admin/add-product" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="method" value="POST">
                 <div class="form-group">
                     <label for="name">Tên sản phẩm</label>
                     <input type="text" class="form-control" name="name" id="name" value="<?= $_POST['name'] ?? ''; ?>"
