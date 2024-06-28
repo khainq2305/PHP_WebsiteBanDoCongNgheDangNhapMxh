@@ -15,8 +15,9 @@ include './src/views/admin/layouts/header.php';
                 <div class="col-md-12 grid-margin stretch-card">
                     <div class="card">
                         <div class="card-body">
-                            <h4 class="card-title">Thêm Thương hiệu</h4>
-                            <form action="?url=update-Brand" method="post" enctype="multipart/form-data">
+                            <h4 class="card-title">Sửa Thương hiệu</h4>
+                            <form action="/admin/update-brand" method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="method" value="POST">
                                 <div class="form-group">
                                     <label for="name">ID</label>
                                     <input type="text" class="form-control" id="id" placeholder="id" name="id"

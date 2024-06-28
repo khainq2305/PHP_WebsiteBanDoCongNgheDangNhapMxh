@@ -193,30 +193,20 @@ class ProductController
     }
     
     // hiển thị chi tiết
-    public function show()
+    public function show($id)
     {
-        if (isset($_GET['id']) && $_GET['id']) {
-            $id = $_GET['id'];
             $product = new Product();
             $result = $product->getOneProduct($id);
             include 'src/views/admin/pages/products/products-detail.php';
-        } else {
-            include 'src/views/admin/pages/products/products-detail.php';
-        }
     }
 
     // hiển thị giao diện form chỉnh sửa
 
-    public function edit()
+    public function edit($id)
     {
-        if (isset($_GET['id']) && $_GET['id']) {
-            $id = $_GET['id'];
             $product = new Product();
             $result = $product->getOneProduct($id);
             include 'src/views/admin/pages/products/products-edit.php';
-        } else {
-            echo 'Invalid product ID';
-        }
     }
     // xử lý form chỉnh sửa (cập nhật)
 
@@ -242,7 +232,6 @@ class ProductController
                 'price' => $_POST['price'],
                 'description' => $_POST['description'],
                 'quantity' => $_POST['quantity'],
-                'discountPrice' => $_POST['discountPrice'],
                 'discountRate' => $_POST['discountRate'],
                 'weight' => $_POST['weight'],
                 'height' => $_POST['height'],
@@ -318,7 +307,7 @@ class ProductController
                 $_SESSION['error'] = "Cập nhật sản phẩm không thành công";
             }
     
-            header('Location: /admin?url=products');
+            header('Location: /admin/products');
             exit();
         } else {
             $_SESSION['error'] = "Vui lòng gửi biểu mẫu.";

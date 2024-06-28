@@ -34,17 +34,16 @@ putenv('DB_HOST=' . $_ENV['DB_HOST']);
 putenv('DB_USER=' . $_ENV['DB_USER']);
 putenv('DB_NAME=' . $_ENV['DB_NAME']);
 putenv('DB_PASSWORD=' . $_ENV['DB_PASSWORD']);
-
-
+putenv('APP_URL=' . $_ENV['APP_URL']);
 
 if ($_SERVER['REQUEST_URI'] === '/') {
     header('location: /home');
 }
-if ($_SERVER['REQUEST_URI'] === '/admin') {
+if ($_SERVER['REQUEST_URI'] == '/admin') {
     header('location: /admin/dashboard');
 }
 
-if ($_SERVER['REQUEST_URI'] !== '/admin') {
+    if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     session_name('client');
 
     session_start();
@@ -92,7 +91,33 @@ if ($_SERVER['REQUEST_URI'] !== '/admin') {
 } else {
     session_name('admin');
     session_start();
-    
+    Route::get('/admin/dashboard', 'src\controllers\admin\DashboardController@index');
+    Route::get('/admin/users', 'src\controllers\admin\UserController@index');
+    Route::get('/admin/categories', 'src\controllers\admin\CategoriesController@index');
+    Route::get('/admin/brands', 'src\controllers\admin\BrandController@index');
+    Route::get('/admin/vouchers', 'src\controllers\admin\VoucherController@index');
+    Route::get('/admin/edit-user/{id}', 'src\controllers\admin\UserController@edit');
+    Route::get('/admin/delete-user/{id}', 'src\controllers\admin\UserController@destroy');
+    Route::get('/admin/edit-category/{id}','src\controllers\admin\CategoriesController@edit');
+    Route::get('/admin/delete-category/{id}', 'src\controllers\admin\CategoriesController@destroy');
+    Route::get('/admin/edit-brand/{id}', 'src\controllers\admin\BrandController@editBrand');
+    Route::get('/admin/delete-brand/{id}', 'src\controllers\admin\BrandController@deleteBrand');
+    Route::get('/admin/edit-voucher/{id}', 'src\controllers\admin\VoucherController@editVoucher');
+    Route::get('/admin/delete-voucher/{id}','src\controllers\admin\VoucherController@deleteVoucher');
+    Route::get('/admin/products', 'src\controllers\admin\ProductController@index');
+    Route::get('/admin/products/new', 'src\controllers\admin\ProductController@create');
+    Route::get('/admin/edit-product/{id}', 'src\controllers\admin\ProductController@edit');
+    Route::get('/admin/delete-product/{id}', 'src\controllers\admin\ProductController@delete');
+    Route::get('/admin/detail-product/{id}', 'src\controllers\admin\ProductController@show');
+
+
+    Route::post('/admin/category-add', 'src\controllers\admin\CategoriesController@store');
+    Route::post('/admin/category-edit', 'src\controllers\admin\CategoriesController@update');
+    Route::post('/admin/add-brand', 'src\controllers\admin\BrandController@addBrand');
+    Route::post('/admin/update-brand', 'src\controllers\admin\BrandController@updateBrand');
+    Route::post('/admin/update-voucher', 'src\controllers\admin\VoucherController@editHandle');
+    Route::post('/admin/add-voucher', 'src\controllers\admin\VoucherController@add');
+    Route::post('/admin/update-product', 'src\controllers\admin\ProductController@update');
 }
 
 Route::dispatch($_SERVER['REQUEST_URI']);

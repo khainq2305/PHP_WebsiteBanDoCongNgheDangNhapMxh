@@ -58,19 +58,14 @@ class UserController
         }
     }
 
-    public static function edit()
+    public static function edit($id)
     {
         $user = new User();
-        if (isset($_GET['id'])) {
-            $id = (int) $_GET['id'];
-            $userData = $user->getOneUser($id);
-            if ($userData) {
-                include 'src/views/admin/pages/Users/user-edit.php';
-            } else {
-                echo '<script>alert("Không tìm thấy dữ liệu"); window.location.href = "?url=users";</script>';
-            }
+        $userData = $user->getOneUser($id);
+        if ($userData) {
+            include 'src/views/admin/pages/Users/user-edit.php';
         } else {
-            echo '<script>alert("Không nhận được ID "); window.location.href = "?url=users-edit";</script>';
+            echo '<script>alert("Không tìm thấy dữ liệu"); window.location.href = "/admin/users";</script>';
         }
     }
     public static function update()
@@ -112,23 +107,19 @@ class UserController
         }
     }
 
-    public static function destroy()
+    public static function destroy($id)
     {
-        if (isset($_GET['url']) && $_GET['url'] == 'users-delete' && isset($_GET['id'])) {
-            $id = $_GET['id'];
             $user = new User();
             $result = $user->deleteUser($id);
 
             if ($result) {
                 // Xóa thành công
-                echo '<script>alert("Xóa người dùng thành công"); window.location.href = "?url=users";</script>';
+                echo '<script>alert("Xóa người dùng thành công"); window.location.href = "/admin/users";</script>';
                 exit();
             } else {
                 // Xóa thất bại
-                echo '<script>alert("Xóa người dùng thất bại"); window.location.href = "?url=users";</script>';
+                echo '<script>alert("Xóa người dùng thất bại"); window.location.href = "/admin/users";</script>';
                 exit();
-            }
         }
     }
-
 }

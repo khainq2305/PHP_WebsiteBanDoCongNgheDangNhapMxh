@@ -12,10 +12,11 @@ include './src/views/admin/layouts/navbar.php';
         <div class="card">
             <div class="card-body">
                 <h4 class="card-title">Sửa phân loại</h4>
-                <form action="?url=update-categories" method="post">
+                <form action="/admin/category-edit" method="post">
+                    <input type="hidden" name="method" value="POST">
                     <div class="form-group">
                         <label>Tên phân loại</label>
-                        <input type="text" class="form-control form-control-lg" placeholder="ID" aria-label="ID" name="id" value="<?= $_GET['id']; ?>" readonly>
+                        <input type="text" class="form-control form-control-lg" placeholder="ID" aria-label="ID" name="id" value="<?= $categoriesData['id'];?>" readonly>
                     </div>
                     <div class="form-group">
                         <label>Tên phân loại</label>

@@ -96,6 +96,7 @@ class Route
         // không khớp với route đã định nghĩa
         else {
             // header('location:/404');
+            echo 'not found';
         }
     }
 }

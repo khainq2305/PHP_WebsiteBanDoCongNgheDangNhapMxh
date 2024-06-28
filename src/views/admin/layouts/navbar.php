@@ -1,7 +1,7 @@
 <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
     <div class="navbar-brand-wrapper d-flex justify-content-center">
         <div class="navbar-brand-inner-wrapper d-flex justify-content-between align-items-center w-100">
-            <a class="navbar-brand brand-logo" href="?url=dashboard"><img src="./public/assets/admin/images/beelogo.png"
+            <a class="navbar-brand brand-logo" href="?url=dashboard"><img src="<?=getenv('APP_URL')?>public/assets/admin/images/beelogo.png"
                     alt="logo" /></a>
             <a class="navbar-brand brand-logo-mini" href="?url=dashboard"
                 style="color: #fff; text-decoration: none;">Bee</a>

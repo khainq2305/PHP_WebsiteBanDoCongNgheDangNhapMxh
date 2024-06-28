@@ -32,7 +32,7 @@ include './src/views/admin/layouts/sidebar.php';
                 </div>
                 <div class="form-group">
                     <label for="price">Giá tiền</label>
-                    <input type="number" class="form-control" name="price" id="price" value="<?= $$result['price']; ?>" placeholder="Price" readonly>
+                    <input type="number" class="form-control" name="price" id="price" value="<?= $result['priceAfterSale']; ?>" placeholder="Price" readonly>
 
                 </div>
                 <div class="form-group">
@@ -41,7 +41,7 @@ include './src/views/admin/layouts/sidebar.php';
                 </div>
                 <div class="form-group">
                     <label for="discountPrice">Giá giảm (VNĐ)</label>
-                    <input type="number" class="form-control" name="discountPrice" id="discountPrice" value="<?= $result['discountPrice']; ?>" placeholder="Discount Price" readonly>
+                    <input type="number" class="form-control" name="discountPrice" id="discountPrice" value="<?= $result['reducedPrice']; ?>" placeholder="Discount Price" readonly>
                 </div>
                 <div class="form-group">
                     <label for="discountRate">Giá giảm (%)</label>
@@ -74,7 +74,7 @@ include './src/views/admin/layouts/sidebar.php';
                     <input type="text" class="form-control" name="status" value="<?= ($result['status'] == 1) ? "Hoạt động" : "Không hoạt động" ?>" readonly>
                     </div>
                 </div>
-                <a href="/admin?url=products" class="btn btn-light">Quay lại</a>
+                <a href="/admin/products" class="btn btn-light">Quay lại</a>
                 </form>
             </div>
         </div>

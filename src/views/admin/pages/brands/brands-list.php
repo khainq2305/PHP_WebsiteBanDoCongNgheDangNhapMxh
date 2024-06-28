@@ -38,7 +38,7 @@
 
                                 </td>
                                 <td>
-                                   <img src="./public/uploads/brands/<?= $d['image'] ?>" alt="" width="100%">
+                                   <img src="<?=getenv('APP_URL')?>public/uploads/brands/<?= $d['image'] ?>" alt="" width="100%">
 
                                 </td>
                            
@@ -49,12 +49,12 @@
                                 <td>
                                     <div class="d-flex align-items-center">
                                         
-                                        <a href="?url=edit-Brand&id=<?= $d['id'] ?>" class="btn btn-success btn-sm btn-icon-text mr-3">
+                                        <a href="/admin/edit-brand/<?= $d['id'] ?>" class="btn btn-success btn-sm btn-icon-text mr-3">
                                                 Sửa
                                                 <i class="typcn typcn-edit btn-icon-append"></i>
                                             </a>
                                      
-                                        <a href="?url=delete-Brand&id=<?= $d['id'] ?>" onclick="return confirm('Bạn chắc chứ?')" class="btn btn-danger btn-sm btn-icon-text">
+                                        <a href="/admin/delete-brand/<?= $d['id'] ?>" onclick="return confirm('Bạn chắc chứ?')" class="btn btn-danger btn-sm btn-icon-text">
                                                 Xóa
                                                 <i class="typcn typcn-delete-outline btn-icon-append"></i>
                                             </a>

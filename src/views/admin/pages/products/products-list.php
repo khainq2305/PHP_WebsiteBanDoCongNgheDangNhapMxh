@@ -44,7 +44,11 @@ unset($_SESSION['errors']);
                 endif;
                 ?>
             </div>
-             <h4 class="card-title">Danh sách sản phẩm</h4>
+            <div class="mb-5" style="display: flex; justify-content:space-between; align-items:center">
+            <h4 class="m-0 card-title">Danh sách sản phẩm</h4>
+             <a class="btn btn-primary text-light" href="/admin/products/new">Thêm mới</a>
+            </div>
+             
              <div class="table-responsive">
                  <table class="table table-striped">
                      <thead>
@@ -93,31 +97,23 @@ unset($_SESSION['errors']);
                                      <td>
                                      <td><?= ($item['status'] == 1) ? "Hoạt động" : "Không hoạt động" ?></td>
                                      </td>
-                                     <td><a href="/admin?url=product-add">
-                                             <button type="button" class="btn btn-success btn-sm btn-icon-text">
-                                                 Thêm mới
-                                                 <i class="typcn typcn-plus btn-icon-append"></i>
-
-                                                 
-                                             </button>
-                                             </a></td>
                                      <td>
                                          <div class="d-flex align-items-center">
-                                         <a  href="?url=products-detail&id=<?= $item['id']; ?>"> 
+                                         <a  href="/admin/detail-product/<?= $item['id']; ?>"> 
                                          <button type="button" class="btn btn-info btn-sm btn-icon-text mr-3">
-                                       Detail
+                                       Chi tiết
                                        <i class="typcn typcn-edit btn-icon-append"></i>
                                    </button>
                                          </a>
-                                             <a href="/admin?url=products-edit&id=<?= $item['id'] ?>">
-                                             <button type="button" class="btn btn-warning btn-sm btn-icon-text mr-3">
-                                               Edit
+                                             <a href="/admin/edit-product/<?= $item['id'] ?>">
+                                             <button type="button" class="btn btn-warning btn-sm btn-icon-text mr-3 text-light">
+                                               Chỉnh sửa
                                                <i class="typcn typcn-edit btn-icon-append"></i>
                                            </button>
                                              </a>
-                                             <a href="/admin?url=products-delete&id=<?= $item['id'] ?>">
+                                             <a href="/admin/delete-product/<?= $item['id'] ?>">
                                              <button type="button" class="btn btn-danger btn-sm btn-icon-text" onclick="return confirm('Are you sure you want to delete this product?');">
-                                                 Delete
+                                                 Xóa
                                                  <i class="typcn typcn-delete-outline btn-icon-append"></i>
                                              </button>
                                              </a>

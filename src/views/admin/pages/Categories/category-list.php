@@ -33,16 +33,16 @@
                                         <?= $item['name'] ?>
                                     </td>
                                     <td>
-                                        <?= $item['status'] == 1 ? 'HOẠT ĐỘNG' : 'KHÔNG HOẠT ĐỘNG' ?>
+                                        <?= $item['status'] == 1 ? 'Hoạt động' : 'Ẩn' ?>
                                     </td>
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            <a href="?url=edit-categories&id=<?= $item['id'] ?>" onclick="return confirm('Có muốn sửa hong?')">
+                                            <a href="/admin/edit-category/<?= $item['id'] ?>">
                                                 <button type="button" class="btn btn-success btn-sm btn-icon-text mr-3">Sửa<i class="typcn typcn-edit btn-icon-append"></i>
                                                 </button>
                                             </a>
 
-                                            <a href="?url=delete-categories&id=<?= $item['id'] ?>" onclick="return confirm('Có muốn xóa hong?')">
+                                            <a href="/admin/delete-category/<?= $item['id'] ?>" onclick="return confirm('Bạn chắc chứ?')">
                                                 <button type="button" class="btn btn-danger btn-sm btn-icon-text">Xóa<i class="typcn typcn-delete-outline btn-icon-append"></i>
                                                 </button>
                                             </a>

@@ -9,31 +9,31 @@
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="?url=users">
+            <a class="nav-link" href="/admin/users">
                 <i class="typcn typcn-business-card menu-icon"></i>
                 <span class="menu-title">Người dùng</span>
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="?url=categories">
+            <a class="nav-link" href="/admin/categories">
                 <i class="typcn typcn-th-small menu-icon"></i>
                 <span class="menu-title">Phân loại sản phẩm</span>
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="?url=brands-list">
+            <a class="nav-link" href="/admin/brands">
                 <i class="typcn typcn-tags menu-icon"></i>
                 <span class="menu-title">Thương hiệu</span>
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="?url=products">
+            <a class="nav-link" href="/admin/products">
                 <i class="typcn typcn-archive menu-icon"></i>
                 <span class="menu-title">Sản phẩm</span>
             </a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="?url=vouchers-list">
+            <a class="nav-link" href="/admin/vouchers">
                 <i class="typcn typcn-ticket menu-icon"></i>
                 <span class="menu-title">Mã giảm giá </span>
             </a>

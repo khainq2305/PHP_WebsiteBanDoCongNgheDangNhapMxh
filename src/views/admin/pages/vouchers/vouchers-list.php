@@ -7,7 +7,7 @@
                     <thead>
                         <tr>
                             <th>
-                                ID mã giảm giá
+                                ID
                             </th>
                             <th>
                                 Tên
@@ -57,11 +57,11 @@
                                     </td>
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            <a href="?url=edit-voucher&id=<?= $voucher['id'] ?>" class="btn btn-success btn-sm btn-icon-text mr-3">
+                                            <a href="/admin/edit-voucher/<?= $voucher['id'] ?>" class="btn btn-success btn-sm btn-icon-text mr-3">
                                                 Sửa
                                                 <i class="typcn typcn-edit btn-icon-append"></i>
                                             </a>
-                                            <a href="?url=delete-voucher&id=<?= $voucher['id'] ?>" onclick="return confirm('Bạn chắc chứ?')" class="btn btn-danger btn-sm btn-icon-text">
+                                            <a href="/admin/delete-voucher/<?= $voucher['id'] ?>" onclick="return confirm('Bạn chắc chứ?')" class="btn btn-danger btn-sm btn-icon-text">
                                                 Xóa
                                                 <i class="typcn typcn-delete-outline btn-icon-append"></i>
                                             </a>

@@ -2,7 +2,8 @@
     <div class="card">
         <div class="card-body">
             <h4 class="card-title">Thêm phân loại</h4>
-            <form action="/admin?url=store-categories" method="post">
+            <form action="/admin/category-add" method="post">
+                <input type="hidden" name="method" value="POST">
                 <div class="form-group">
                     <label>Tên phân loại</label>
                     <input type="text" class="form-control form-control-lg" placeholder="Bàn phím.." aria-label="Category Name" name="name">

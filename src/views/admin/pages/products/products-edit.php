@@ -13,8 +13,9 @@ include './src/views/admin/layouts/sidebar.php';
     <div class="card">
         <div class="card-body">
             <h4 class="card-title">Chỉnh sửa sản phẩm</h4>
-            <form class="forms-sample" action="/admin?url=products-update&id=<?= $result['id']; ?>" method="post" enctype="multipart/form-data">
+            <form class="forms-sample" action="/admin/update-product" method="post" enctype="multipart/form-data">
                 <input type="hidden" name="id" value="<?= $result['id']; ?>">
+                <input type="hidden" name="method" value="POST">
 
                 <div class="form-group">
                     <label for="name">Tên sản phẩm</label>
@@ -35,12 +36,6 @@ include './src/views/admin/layouts/sidebar.php';
                     <label for="quantity">Số lượng</label>
                     <input type="number" class="form-control" name="quantity" id="quantity" value="<?= $result['quantity']; ?>" placeholder="Quantity">
                 </div>
-
-                <div class="form-group">
-                    <label for="discountPrice">Giá giảm (VNĐ)</label>
-                    <input type="number" class="form-control" name="discountPrice" id="discountPrice" value="<?= $result['discountPrice']; ?>" placeholder="Discount Price">
-                </div>
-
                 <div class="form-group">
                     <label for="discountRate">Giá giảm (%)</label>
                     <input type="number" class="form-control" name="discountRate" id="discountRate" value="<?= $result['discountRate']; ?>" placeholder="Discount Rate">

@@ -39,41 +39,28 @@ class CategoriesController
             $categories = new Categories();
             $result = $categories->createCategories($data);
             if ($result === true) {
-                echo '<script>alert("Thêm loại sản phẩm thành công"); window.location.href = "?url=categories";</script>';
-                // exit();
+                echo '<script>alert("Thêm loại sản phẩm thành công"); window.location.href = "/admin/categories";</script>';
             } else {
-                echo '<script>alert("Thêm loại sản phẩm thất bại"); window.location.href = "?url=categories-add";</script>';
+                echo '<script>alert("Thêm loại sản phẩm thất bại"); window.location.href = "/admin/categories";</script>';
             }
         }
     }
 
-    public function edit()
+    public function edit($id)
     {
         $categories = new Categories();
-        if (isset($_GET['id'])) {
-            $id = (int) $_GET['id'];
-            $categoriesData = $categories->getOneCategories($id);
-            if ($categoriesData) {
-                include 'src/views/admin/pages/Categories/categories-edit.php';
-            } else {
-                echo '<script>alert("Không tìm thấy dữ liệu"); window.location.href = "?url=categories";</script>';
-            }
+        $categoriesData = $categories->getOneCategories($id);
+        if ($categoriesData) {
+            include 'src/views/admin/pages/Categories/categories-edit.php';
         } else {
-            echo '<script>alert("Không nhận được ID "); window.location.href = "?url=edit-categories";</script>';
+            echo '<script>alert("Không tìm thấy dữ liệu"); window.location.href = "?url=categories";</script>';
         }
     }
     public function update()
     {
+        $id = $_POST['id'];
         $categories = new Categories();
-
-        if (isset($_POST['id'])) {
-            $id = (int) $_POST['id'];
-            $categoriesData = $categories->getOneCategories($id);
-        } else {
-            echo "<script>alert('Invalid categories ID.'); window.location.href = '?url=categories';</script>";
-            // exit;
-        }
-
+        $categoriesData = $categories->getOneCategories($id);
         if (isset($_POST['submit'])) {
             $categoriesData = [
                 'id' => $id,
@@ -84,29 +71,26 @@ class CategoriesController
             $result = $categories->updateCategories($id, $categoriesData);
 
             if ($result) {
-                echo "<script>alert('Cập nhật thành công!'); window.location.href = '?url=categories';</script>";
+                echo "<script>alert('Cập nhật thành công!'); window.location.href = '/admin/categories';</script>";
                 exit;
             } else {
-                echo "<script>alert('Update failed');  window.location.href = '?url=edit-categories';</script>";
+                echo "<script>alert('Update failed');  window.location.href = '/admin/categories';</script>";
             }
         } else {
             echo "<script>alert('Form submission failed');</script>";
         }
     }
 
-    public function destroy()
+    public function destroy($id)
     {
-        if (isset($_GET['url']) && $_GET['url'] == 'delete-categories' && isset($_GET['id'])) {
-            $id = $_GET['id'];
             $categories = new Categories();
             $result = $categories->deleteCategories($id);
             if ($result) {
-                echo '<script>alert("Xóa loại sản phẩm thành công"); window.location.href = "?url=categories";</script>';
+                echo '<script>alert("Xóa loại sản phẩm thành công"); window.location.href = "/admin/categories";</script>';
                 exit();
             } else {
-                echo '<script>alert("Xóa loại sản phẩm thất bại"); window.location.href = "?url=categories";</script>';
+                echo '<script>alert("Xóa loại sản phẩm thất bại"); window.location.href = "/admin/categories";</script>';
                 exit();
             }
         }
     }
-}

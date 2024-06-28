@@ -2,7 +2,8 @@
     <div class="card">
         <div class="card-body">
             <h4 class="card-title">Thêm Thương hiệu</h4>
-            <form action="?url=add-Brand" method="post" enctype="multipart/form-data">
+            <form action="/admin/add-brand" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="method" value="POST">
                 <div class="form-group">
                     <label>Tên Thương hiệu</label>
                     <input type="text" class="form-control form-control-lg" name="name" placeholder="Bàn phím.."

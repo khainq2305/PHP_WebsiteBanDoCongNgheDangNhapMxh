@@ -38,13 +38,13 @@
                                 <td>Admin</td>
                                 <td>
                                     <div class="d-flex align-items-center">
-                                        <a href="?url=users-edit&id=<?= $user['id'] ?>">
+                                        <a href="/admin/edit-user/<?= $user['id'] ?>">
                                             <button type="button" class="btn btn-success btn-sm btn-icon-text mr-3">
                                                 Sửa
                                                 <i class="typcn typcn-edit btn-icon-append"></i>
                                             </button>
                                         </a>
-                                        <a href="?url=users-delete&id=<?= $user['id'] ?>"
+                                        <a href="/admin/delete-user/<?= $user['id'] ?>"
                                             onclick="return confirm('Bạn có chắc chắn muốn xóa người dùng này không?');">
                                             <button type="button" class="btn btn-danger btn-sm btn-icon-text">
                                                 Xóa

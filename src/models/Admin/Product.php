@@ -2,6 +2,7 @@
 
 namespace src\models\Admin;
 
+use Exception;
 use src\models\BaseModel;
 
 class Product extends BaseModel
@@ -33,7 +34,17 @@ class Product extends BaseModel
     }
     public function deleteProduct($id)
     {
-        return $this->delete($id);
+        try {
+            $sql = "DELETE FROM $this->table WHERE $this->id=?";
+            $conn = $this->_conn->connect();
+            $stmt = $conn->prepare($sql);
+    
+            $stmt->bind_param('i', $id);
+            $stmt->execute();
+            return true;
+        } catch (Exception $e) {
+            return $e->getCode();
+        }
     }
     public function createProduct($data)  {
         // return $this->insertDataWithTimestamp($data);
