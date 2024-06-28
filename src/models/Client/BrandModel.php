@@ -4,11 +4,13 @@ namespace src\models\client;
 
 use src\models\BaseModel;
 
-class BrandModel extends  BaseModel
+class BrandModel extends BaseModel
 {
 
 
     protected $table = 'brands';
+    protected $id = 'id';
+
 
     public function getBrandByProductId($id)
     {
@@ -16,5 +18,9 @@ class BrandModel extends  BaseModel
         $conn = $this->_conn->connect();
         $result = $conn->query($sql);
         return $result->fetch_assoc();
+    }
+    public function getOneBrand($id)
+    {
+        return $this->getOne($id);
     }
 }

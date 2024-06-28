@@ -2,6 +2,7 @@
 namespace src\controllers\Client;
 
 use src\models\admin\BrandModel;
+
 use src\models\client\BrandModel as ClientBrandModel;
 use src\models\client\Product;
 use src\models\client\CategoryModel;
@@ -43,18 +44,46 @@ class ProductController
             $BrandModel = new ClientBrandModel;
             $brand = $BrandModel->getBrandByProductId($id);
             $result = $product->getOneProduct($id);
-            include './src/views/client/product/index.php';
+            
+            $getProduct = $product->getProductRand();
+            include 'src/views/client/product/index.php';
     }
 
     // hiển thị giao diện form chỉnh sửa
     
     
-    public function getProductByCategory($id)
+    public function getProductByCategory()
     {
+        if(isset($_GET['id']) && $_GET['id']){
+            $id = $_GET['id'];
             $product = new Product();
             $category = new CategoryModel();
+
             $getCategory = $category->getOneCategory($id);
+
             $result = $product->getProductByCategory($id);
             include 'src/views/client/products/products.php';
+        }else{
+            include 'src/views/client/products/products.php';
+
+        }
     }
+    public function getProductByBrand()
+    {
+        if(isset($_GET['id']) && $_GET['id']){
+            $id = $_GET['id'];
+            $product = new Product();
+            $brand = new ClientBrandModel();
+
+            $getBrand= $brand->getOneBrand($id);
+
+            $result = $product->getProductByBrand($id);
+            include 'src/views/client/products/products-brand.php';
+        }else{
+            include 'src/views/client/products/products-brand.php';
+
+        }
+    }
+
+   
 }

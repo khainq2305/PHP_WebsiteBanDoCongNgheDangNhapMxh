@@ -14,6 +14,8 @@ use src\controllers\admin\ProductController;
 use src\controllers\client\ProductController as ClientProductController;
 use src\models\Database;
 use src\controllers\admin\BrandController;
+use src\controllers\client\BrandController as clientBrandController;
+
 
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
@@ -65,7 +67,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     Route::get('/my-account/change-password', 'src\controllers\client\UserController@showChangePassword');
     Route::get('/my-account/change-address', 'src\controllers\client\UserController@showChangeAddressPage');
     Route::get('/logout', 'src\controllers\client\LoginController@logout');
-    Route::get('/my-account/orders-list', 'src\controllers\client\OrderController@showOrders');
+    Route::get('/my-account/orders-list', 'src\controllers\client\OrderController@index');
     Route::get('/products/{id}', 'src\controllers\client\ProductController@getProductByCategory');
     Route::get('/my-account/delete-address', 'src\controllers\client\UserController@deleteUserAddress');
     Route::get('/checkout', 'src\controllers\client\CartController@checkout');
@@ -74,6 +76,7 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
     Route::get('/change-success', 'src\controllers\client\HomeController@showSuccess');
     Route::get('/product-detail/{id}', 'src\controllers\client\ProductController@show');
 
+    
     Route::post('/search', 'src\controllers\client\SearchController@search');
     Route::post('/update-password', 'src\controllers\client\ForgotPasswordController@updatePassword');
     Route::post('/reset-password', 'src\controllers\client\ForgotPasswordController@sendMail');
