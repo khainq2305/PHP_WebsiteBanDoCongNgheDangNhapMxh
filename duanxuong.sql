@@ -185,7 +185,11 @@ CREATE TABLE `products` (
   `brand_id` int NOT NULL,
   `category_id` int NOT NULL,
   `status` int NOT NULL DEFAULT '1',
-  `priceAfterSale` int NOT NULL DEFAULT '0'
+  `priceAfterSale` int NOT NULL DEFAULT '0',
+  `thumbnail2` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `thumbnail3` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `thumbnail4` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `thumbnail5` text COLLATE utf8mb4_general_ci
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --

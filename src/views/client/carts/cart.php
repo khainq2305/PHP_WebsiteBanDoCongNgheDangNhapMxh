@@ -30,7 +30,7 @@ include './src/views/client/include/header.php';
                 <table class="cart__table">
                     <?php
                     $total_price = 0;
-                    if ($result != false) :
+                    if (isset($result) && $result != false) :
                         foreach ($cart_data as $cart) :
                             $unit_price = $cart['quantity'] * $cart['data']['priceAfterSale'];
                             $total_price += $unit_price;
@@ -42,7 +42,7 @@ include './src/views/client/include/header.php';
                                 <td style="width: auto;">
                                     <div class="cart__product-details">
                                         <h2 class="cart__product-name"><?= $cart['data']['name'] ?></h2>
-                                        <p class="cart__product-price"><?= $cart['data']['priceAfterSale'] ?></p>
+                                        <p class="cart__product-price"><?= number_format($cart['data']['priceAfterSale']) ?></p>
                                         <p class="cart__product-description"><?= $cart['data']['description'] ?></p>
                                     </div>
                                 </td>

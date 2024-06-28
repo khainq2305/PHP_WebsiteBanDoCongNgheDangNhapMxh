@@ -30,7 +30,7 @@ class LoginModel extends BaseModel
                 return false;
             }
         }
-        $_SESSION['user']['Error'] = 'Thông tin đăng nhập không chính xác';
+        // $_SESSION['user']['Error'] = 'Thông tin đăng nhập không chính xác';
         return false;
     }
 }
