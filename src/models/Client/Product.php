@@ -65,6 +65,15 @@ class Product extends BaseModel
         $result = $stmt->get_result();
         return $result->fetch_all(MYSQLI_ASSOC);
     }
+    public function getProductByBrand($id){
+        $sql = "SELECT * FROM $this->table WHERE brand_id = ?";
+        $conn = $this->_conn->connect();
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("s", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
 
     public function getAllProductByStatus()
     {

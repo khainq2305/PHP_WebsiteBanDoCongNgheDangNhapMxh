@@ -2,6 +2,7 @@
 namespace src\controllers\Client;
 
 use src\models\admin\BrandModel;
+
 use src\models\client\BrandModel as ClientBrandModel;
 use src\models\client\Product;
 use src\models\client\CategoryModel;
@@ -68,6 +69,22 @@ class ProductController
             include 'src/views/client/products/products.php';
         }else{
             include 'src/views/client/products/products.php';
+
+        }
+    }
+    public function getProductByBrand()
+    {
+        if(isset($_GET['id']) && $_GET['id']){
+            $id = $_GET['id'];
+            $product = new Product();
+            $brand = new ClientBrandModel();
+
+            $getBrand= $brand->getOneBrand($id);
+
+            $result = $product->getProductByBrand($id);
+            include 'src/views/client/products/products-brand.php';
+        }else{
+            include 'src/views/client/products/products-brand.php';
 
         }
     }

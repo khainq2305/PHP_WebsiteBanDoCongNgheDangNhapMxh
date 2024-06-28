@@ -17,11 +17,13 @@ if (isset($_SESSION['User'])):
                             <div class="order-info-add-title">
                                 <p>Đơn Hàng</p>
                             </div>
-                            <div class="container-fluid">
-                                <ul class="nav nav-tabs fs">
-                                    <li class="fw-bold"><a data-toggle="tab" href="#complete">TẤT CẢ ĐƠN HÀNG</a></li>
+                            <ul class="nav nav-tabs fs">
+                                <li class="fw-bold"><a data-toggle="tab" href="">TẤT CẢ ĐƠN HÀNG</a></li>
 
-                                </ul>
+                            </ul>
+                            <div class="container-fluid"> 
+
+
                                 <?php
                                 if (empty($result)):
 
@@ -59,75 +61,78 @@ if (isset($_SESSION['User'])):
                                         </div>
                                         <?php
                                 else:
-                                    foreach($result as $r):
-                                    ?>
-                                        <div class="tab-content">
-                                            <div class="list-order-page">
-                                                <div class="items-orders-list">
-                                                    <div class="wrap-head-order">
-                                                        <div class="code-order-list">
-                                                            <h4 class="col-6"><a href="./order-detail.php"
-                                                                    aria-label="Đơn hàng ECO672454N01"
-                                                                    title="Đơn hàng ECO672454N01">Đơn hàng
-                                                                    <b><?= $r['id'] ?></b></a></h4>
-                                                            <div class="status-order col-6"><span>
-                                                            <?php
-                                                           if($r['order_status'] == 1) {
-                                                            echo'Đang chờ thanh toán';
-                                                           }else if($r['order_status'] == 2) {
-                                                            echo'Đã thanh toán';
-                                                           }else if($r['order_status'] == 3) {
-                                                            echo'Thanh công ';
-                                                           }  else{
-                                                            echo'Đã hủy';
-                                                        }                                                            
-                                                             ?>
-                                                            </span><img
-                                                                    src="https://file.hstatic.net/1000284478/file/chevron-right_570ce8b9119e4acf84d88cb705b42a64.svg"
-                                                                    alt="icon"></div>
+                                    foreach ($result as $r):
+                                        ?>
+                                            <div class="tab-content">
+                                                <div class="list-order-page">
+                                                    <div class="items-orders-list">
+                                                        <div class="wrap-head-order">
+                                                            <div class="code-order-list">
+                                                                <h4 class="col-6"><a href="./order-detail.php"
+                                                                        aria-label="Đơn hàng ECO672454N01"
+                                                                        title="Đơn hàng ECO672454N01">Đơn hàng
+                                                                        <b><?= $r['id'] ?></b></a></h4>
+                                                                <div class="status-order col-6"><span>
+                                                                        <?php
+                                                                        if ($r['order_status'] == 1) {
+                                                                            echo 'Đang chờ thanh toán';
+                                                                        } else if ($r['order_status'] == 2) {
+                                                                            echo 'Đã thanh toán';
+                                                                        } else if ($r['order_status'] == 3) {
+                                                                            echo 'Thanh công ';
+                                                                        } else {
+                                                                            echo 'Đã hủy';
+                                                                        }
+                                                                        ?>
+                                                                    </span><img
+                                                                        src="https://file.hstatic.net/1000284478/file/chevron-right_570ce8b9119e4acf84d88cb705b42a64.svg"
+                                                                        alt="icon"></div>
+                                                            </div>
+                                                            <div class="title-prod-orders">
+                                                            </div>
                                                         </div>
-                                                        <div class="title-prod-orders">
-                                                        </div>
-                                                    </div>
-                                                    <div class="content-order">
+                                                        <div class="content-order">
 
-                                                        <div class="items-prod-in-orders">
-                                                            <div class="media-prod"><img
-                                                                    src=" <?= $r['category_name'] ?> "
-                                                                    alt="Rubik MSO Limited (Hàng tặng không bán)"></div>
-                                                            <div class="info-prod">
-                                                    <div class="vendor-prod">
-                                                    <?= $r['category_name'] ?>
+                                                            <div class="items-prod-in-orders">
+                                                                <div class="media-prod"><img src=" <?= $r['category_name'] ?> "
+                                                                        alt="Rubik MSO Limited (Hàng tặng không bán)"></div>
+                                                                <div class="info-prod">
+                                                                    <div class="vendor-prod">
+                                                                        <?= $r['category_name'] ?>
 
-                                                    </div>
+                                                                    </div>
 
-                                                                <div class="title-prod">
-                                                            <?= $r['product_name'] ?>
+                                                                    <div class="title-prod">
+                                                                        <?= $r['product_name'] ?>
 
-                                                                </div>
-                                                                <div class="wrap-price-quantity">
-                                                                    <div class="price-prod "><span>
-                                                            <?= $r['order_price'] ?>
-                                                                        
-                                                                    </span></div>
+                                                                    </div>
+                                                                    <div class="wrap-price-quantity">
+                                                                        <div class="price-prod "><span>
+                                                                                <?= $r['order_price'] ?>
+
+                                                                            </span></div>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
+                                                <div class="paginate-list-order d-none"></div>
                                             </div>
-                                            <div class="paginate-list-order d-none"></div>
                                         </div>
-                                    </div>
-                                </div>
-                                <?php
-                                endforeach;
+
+                                        <?php
+                                    endforeach;
                                 endif;
+
                                 ?>
+                            </div>
+
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
     </section>
     <script src="../../../../public/assets/js/order-tab.js"></script>
     <?php

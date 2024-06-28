@@ -14,6 +14,8 @@ use src\controllers\admin\ProductController;
 use src\controllers\client\ProductController as ClientProductController;
 use src\models\Database;
 use src\controllers\admin\BrandController;
+use src\controllers\client\BrandController as clientBrandController;
+
 
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
@@ -95,6 +97,10 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
         case 'products':
             $productList = new ClientProductController();
             $productList->getProductByCategory();
+            break;
+        case 'products-brand':
+            $productList = new ClientProductController();
+            $productList->getProductByBrand();
             break;
         case 'register':
             $RegisterModel = new RegisterController;
