@@ -19,16 +19,12 @@ if (isset($_SESSION['User'])):
                             </div>
                             <ul class="nav nav-tabs fs">
                                 <li class="fw-bold"><a data-toggle="tab" href="">TẤT CẢ ĐƠN HÀNG</a></li>
-
                             </ul>
-                            <div class="container-fluid"> 
-
-
+                            <div class="container-fluid">
                                 <?php
                                 if (empty($result)):
-
-
                                     ?>
+
                                     <div class="tab-content">
                                         <div id="in-progess" class="tab-pane fade in active">
                                             <div class="order-info-add-modal">
@@ -94,7 +90,8 @@ if (isset($_SESSION['User'])):
                                                         <div class="content-order">
 
                                                             <div class="items-prod-in-orders">
-                                                                <div class="media-prod"><img src=" <?= $r['category_name'] ?> "
+                                                                <div class="media-prod"><img width="100px"
+                                                                        src="./public/uploads/<?= $r['image_name'] ?> "
                                                                         alt="Rubik MSO Limited (Hàng tặng không bán)"></div>
                                                                 <div class="info-prod">
                                                                     <div class="vendor-prod">
@@ -119,13 +116,14 @@ if (isset($_SESSION['User'])):
                                                 </div>
                                                 <div class="paginate-list-order d-none"></div>
                                             </div>
-                                        </div>
 
-                                        <?php
+                                            <?php
                                     endforeach;
                                 endif;
 
                                 ?>
+                                </div>
+
                             </div>
 
                         </div>
