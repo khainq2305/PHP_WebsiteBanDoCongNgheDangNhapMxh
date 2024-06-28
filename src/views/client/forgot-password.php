@@ -15,7 +15,7 @@ include './src/views/client/include/header.php';
                     <label for="floatingInput">Email</label>
                 </div>
                 <button class="login-btn" onsubmit="return validate()">Gửi</button>
-                <div style="text-align: center; text-decoration: underline"><a href="?url=register">Đăng ký</a></div>
+                <div style="text-align: center; text-decoration: underline"><a href="/register">Đăng ký</a></div>
             </div>
         </form>
         <?php

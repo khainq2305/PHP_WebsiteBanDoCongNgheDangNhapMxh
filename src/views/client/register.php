@@ -30,7 +30,7 @@ include './src/views/client/include/header.php';
                         <label for="floatingPassword">Password</label>
                     </div>
                     <button class="login-btn" name="submit">Tạo tài khoản</button>
-                    <div style="text-align: center; text-decoration: underline"><a href="?url=login">Đăng nhập</a></div>
+                    <div style="text-align: center; text-decoration: underline"><a href="/login">Đăng nhập</a></div>
                     <?php
                     if (isset($_SESSION['register']['error'])) :
                     ?>

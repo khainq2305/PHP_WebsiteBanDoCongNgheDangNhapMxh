@@ -44,6 +44,12 @@ class OrderController
                         exit();
                     }
                 }
+                if (!ctype_digit($data['phone'])) {
+                    $_SESSION['checkout']['error'] = 'Số điện thoại không hợp lệ';
+                    header('location: /checkout');
+                    exit();
+                  }
+
                 $order = new OrderModel();
                 $result = $order->createOrder($data);
                 // var_dump($result->insert_id);
@@ -81,7 +87,7 @@ class OrderController
                     header('location: /my-account/orders-list');
                 }
             }
-            include './src/views/client/carts/checkout.php';
+            include './src/views/client/payments/payment.php';
         } else {
             // echo 'chua dang nhap';
             header('location: /login');

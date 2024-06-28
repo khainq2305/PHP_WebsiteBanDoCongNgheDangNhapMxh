@@ -8,58 +8,54 @@
 
         <div class="products__container">
 
+
             <?php
-
             if (isset($data) && !empty($data)) :
-                foreach ($data as $r) :
-
+                $totalProducts = count($data);
+                $numProductsToShow = min($totalProducts, 8);
+                $randomKeys = array_rand($data, $numProductsToShow);
+                if ($numProductsToShow == 1) {
+                    $randomKeys = [$randomKeys];
+                }
+                foreach ($randomKeys as $key) :
+                    $r = $data[$key];
             ?>
                     <div class="product__slide">
-                        <div style="cursor:pointer" onclick="window.location.href='?url=product-detail-client&id=<?= $r['id'] ?>';" class="product__slide__image">
-                            <img src="/public/uploads/<?= $r['image'];
-                                                        ?>" alt="<?= $r['name']; ?>" width="100px" class="embla__slide__background">
+                        <div style="cursor:pointer" onclick="window.location.href='/product-detail/<?= $r['id'] ?>';" class="product__slide__image">
+                            <img src="/public/uploads/<?= $r['image']; ?>" alt="<?= $r['name']; ?>" width="100px" class="embla__slide__background">
                         </div>
                         <div class="product__slide__number">
                             <div>
-                                <p class="product__slide__text"><?= $r['name'] ?></p>
-                                <p class="product__slide__price"><?= $r['description'] ?></p>
+                                <p class="product__slide__text clamp-text"><?= $r['name'] ?></p>
                             </div>
                             <div class="product__slide__number__imgs">
-                                <p class="product__slide__number__imgs__price" > <?= number_format($r['reducedPrice']) ?> <span class="product__slide__number__imgs__price-sale" style="color: black;  ">
-                                        <?= number_format($r['price']) ?>
-                                    </span> </p>
-                                <form action="/add-to-cart" method="post" >
-                                    <input type="hidden" name="method" value="POST">
-                                    <input type="hidden" name="id" value="<?=$r['id']?>">
-                                <button name="add-to-cart" style="cursor:pointer" onclick="window.location.href='?url=product-detail-client&id=<?= $r['id'] ?>';" class="product__slide__number__imgs__buy" >Mua ngay</button>
+                                <p class="product__slide__number__imgs__price">
+                                    <?php if ($r['reducedPrice'] == 0) : ?>
+                                        <?= number_format($r['priceAfterSale']) ?>
+                                    <?php else : ?>
+                                        <?= number_format($r['priceAfterSale']) ?>
+                                        <span class="product__slide__number__imgs__price-sale" style="color: black;">
+                                            <?= number_format($r['price']) ?>
+                                        </span>
+                                    <?php endif; ?>
+                                </p>
 
+                                <form action="/add-to-cart" method="post">
+                                <input type="hidden" name="method" value="POST">
+                                    
+                                    <input type="hidden" name="id" value="<?= $r['id'] ?>">
+                                    <button name="add-to-cart" style="cursor:pointer"  class="product__slide__number__imgs__buy">Mua ngay</button>
                                 </form>
-                                <!-- <div class="product__slide__number__img">
-                            <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
-                                alt="" class="product__slide__background__number__img">
-                        </div>
-
-                        <div class="product__slide__number__img">
-                            <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
-                                alt="" class="product__slide__background__number__img">
-                        </div>
-
-                        <div class="product__slide__number__img">
-                            <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
-                                alt="" class="product__slide__background__number__img">
-                        </div> -->
                             </div>
-
                         </div>
                     </div>
-                <?php
+            <?php
                 endforeach;
             else :
-                ?>
-                <p>No products available.</p>
-            <?php
+                echo "Không có sản phẩm nào để hiển thị.";
             endif;
             ?>
+
         </div>
     </div>
 

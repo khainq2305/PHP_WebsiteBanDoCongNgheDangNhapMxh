@@ -102,7 +102,7 @@ unset($_SESSION['errors']);
                 </div>
                 <div class="form-group">
                     <label for="thumbnail">Thumbnail</label>
-                    <input type="file" name="thumbnail" class="form-control file-upload-info" placeholder="Upload Thumbnail" onchange="removeError('thumbnail-error')">
+                    <input type="file" name="thumbnail[]" multiple class="form-control file-upload-info" placeholder="Upload Thumbnail" onchange="removeError('thumbnail-error')">
 
                     <span class="text-danger" id="thumbnail-error"><?= $errors['thumbnail'] ?? ''; ?></span>
                 </div>

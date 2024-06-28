@@ -37,18 +37,13 @@ class ProductController
     // hiển thị giao diện form thêm
    
     // hiển thị chi tiết
-    public function show()
+    public function show($id)
     {
-        if(isset($_GET['id']) && $_GET['id']){
-            $id = $_GET['id'];
             $product = new Product();
             $BrandModel = new ClientBrandModel;
             $brand = $BrandModel->getBrandByProductId($id);
             $result = $product->getOneProduct($id);
-            include 'src/views/client/product/index.php';
-        }else{
-            include 'src/views/client/product/index.php';
-        }
+            include './src/views/client/product/index.php';
     }
 
     // hiển thị giao diện form chỉnh sửa

@@ -20,7 +20,7 @@ include './src/views/client/include/header.php';
                     <input type="password" name="password" class="form-control shadow-none" id="floatingPassword" placeholder="Password">
                     <label for="floatingPassword">Mật khẩu</label>
                 </div>
-                <p style="margin-top: 1rem; font-size: 14px; text-decoration: underline;"><a href="?url=forgot-password">Quên mật khẩu</a>
+                <p style="margin-top: 1rem; font-size: 14px; text-decoration: underline;"><a href="/forgot-password">Quên mật khẩu</a>
                 </p>
 
                 <?php
@@ -34,7 +34,7 @@ include './src/views/client/include/header.php';
                 endif;
                 ?>
                 <button class="login-btn" name="submit">Đăng nhập</button>
-                <div style="text-align: center; text-decoration: underline"><a href="?url=register">Đăng ký</a></div>
+                <div style="text-align: center; text-decoration: underline"><a href="/register">Đăng ký</a></div>
                 <div class="media-login">
                     <p style="text-align: center;">Hoặc tiếp tục bằng</p>
                     <div class="social-icon justify-content-center">

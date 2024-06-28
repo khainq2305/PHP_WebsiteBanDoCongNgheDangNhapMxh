@@ -72,6 +72,7 @@ if ($_SERVER['REQUEST_URI'] !== '/admin') {
     Route::get('/login-google', 'src\controllers\client\GoogleLoginController@login');
     Route::get('/new-password', 'src\controllers\client\ForgotPasswordController@changePassword');
     Route::get('/change-success', 'src\controllers\client\HomeController@showSuccess');
+    Route::get('/product-detail/{id}', 'src\controllers\client\ProductController@show');
 
     Route::post('/search', 'src\controllers\client\SearchController@search');
     Route::post('/update-password', 'src\controllers\client\ForgotPasswordController@updatePassword');
