@@ -19,24 +19,24 @@ unset($_SESSION['errors']);
         <div class="card-body">
             <div class="container">
                 <?php
-                if (isset($_SESSION['success'])) :
-                ?>
+                if (isset($_SESSION['success'])):
+                    ?>
                     <div class="alert alert-success btn-close">
                         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                         <strong>Success!</strong> <?= $_SESSION['success'] ?>
                     </div>
-                <?php
+                    <?php
                 endif;
                 ?>
                 <?php
-                if (isset($_SESSION['error'])) :
-                ?>
+                if (isset($_SESSION['error'])):
+                    ?>
 
                     <div class="alert alert-danger btn-close">
                         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                         <strong>Success!</strong> <?= $_SESSION['error'] ?>
                     </div>
-                <?php
+                    <?php
                 endif;
                 ?>
             </div>
@@ -44,19 +44,21 @@ unset($_SESSION['errors']);
             <form class="forms-sample" action="/admin?url=product-store" method="post" enctype="multipart/form-data">
                 <div class="form-group">
                     <label for="name">Tên sản phẩm</label>
-                    <input type="text" class="form-control" name="name" id="name" value="<?= $_POST['name'] ?? ''; ?>" placeholder="Name" oninput="removeError('name-error')">
+                    <input type="text" class="form-control" name="name" id="name" value="<?= $_POST['name'] ?? ''; ?>"
+                        placeholder="Name" oninput="removeError('name-error')">
                     <span class="text-danger" id="name-error"><?= $errors['name'] ?? ''; ?></span>
                 </div>
                 <div class="form-group">
                     <label for="description">Mô tả sản phẩm</label>
-                    <textarea class="form-control" id="description" rows="4" name="description" oninput="removeError('description-error')"><?= $_POST['description'] ?? ''; ?></textarea>
+                    <textarea class="form-control" id="description" rows="4" name="description"
+                        oninput="removeError('description-error')"><?= $_POST['description'] ?? ''; ?></textarea>
                     <span class="text-danger" id="description-error"><?= $errors['description'] ?? ''; ?></span>
                 </div>
                 <div class="form-group">
                     <label for="brand_id">Thương hiệu</label>
                     <select class="form-control" id="brand_id" name="brand_id" oninput="removeError('brand_id-error')">
                         <option value="">Chọn thương hiệu</option>
-                        <?php foreach ($brands as $brand) : ?>
+                        <?php foreach ($brands as $brand): ?>
                             <option value="<?= $brand['id']; ?>" <?= (isset($_POST['brand_id']) && $_POST['brand_id'] == $brand['id']) ? 'selected' : ''; ?>><?= $brand['name']; ?></option>
                         <?php endforeach; ?>
                     </select>
@@ -64,47 +66,60 @@ unset($_SESSION['errors']);
                 </div>
                 <div class="form-group">
                     <label for="category_id">Phân loại sản phẩm</label>
-                    <select class="form-control" id="category_id" name="category_id" oninput="removeError('category_id-error')">
+                    <select class="form-control" id="category_id" name="category_id"
+                        oninput="removeError('category_id-error')">
                         <option value="">Chọn loại sản phẩm</option>
-                        <?php foreach ($categories as $category) : ?>
-                            <option value="<?= $category['id']; ?>" <?= (isset($_POST['category_id']) && $_POST['category_id'] == $category['id']) ? 'selected' : ''; ?>><?= $category['name']; ?></option>
+                        <?php foreach ($categories as $category): ?>
+                            <option value="<?= $category['id']; ?>" <?= (isset($_POST['category_id']) && $_POST['category_id'] == $category['id']) ? 'selected' : ''; ?>><?= $category['name']; ?>
+                            </option>
                         <?php endforeach; ?>
                     </select>
                     <span class="text-danger" id="category_id-error"><?= $errors['category_id'] ?? ''; ?></span>
                 </div>
                 <div class="form-group">
                     <label for="price">Giá tiền</label>
-                    <input type="number" class="form-control" name="price" id="price" value="<?= $_POST['price'] ?? ''; ?>" placeholder="Price" oninput="removeError('price-error')">
+                    <input type="number" class="form-control" name="price" id="price"
+                        value="<?= $_POST['price'] ?? ''; ?>" placeholder="Price" oninput="removeError('price-error')">
                     <span class="text-danger" id="price-error"><?= $errors['price'] ?? ''; ?></span>
                 </div>
                 <div class="form-group">
                     <label for="quantity">Số lượng</label>
-                    <input type="number" class="form-control" name="quantity" id="quantity" value="<?= $_POST['quantity'] ?? ''; ?>" placeholder="Quantity" oninput="removeError('quantity-error')">
+                    <input type="number" class="form-control" name="quantity" id="quantity"
+                        value="<?= $_POST['quantity'] ?? ''; ?>" placeholder="Quantity"
+                        oninput="removeError('quantity-error')">
                     <span class="text-danger" id="quantity-error"><?= $errors['quantity'] ?? ''; ?></span>
                 </div>
                 <div class="form-group">
                     <label for="discountRate">Giá giảm (%)</label>
-                    <input type="number" class="form-control" name="discountRate" id="discountRate" value="<?= $_POST['discountRate'] ?? ''; ?>" placeholder="Discount Rate" oninput="removeError('discountRate-error')">
+                    <input type="number" class="form-control" name="discountRate" id="discountRate"
+                        value="<?= $_POST['discountRate'] ?? ''; ?>" placeholder="Discount Rate"
+                        oninput="removeError('discountRate-error')">
                     <span class="text-danger" id="discountRate-error"><?= $errors['discountRate'] ?? ''; ?></span>
                 </div>
                 <div class="form-group">
                     <label for="weight">Trọng lượng (kg)</label>
-                    <input type="number" class="form-control" name="weight" id="weight" value="<?= $_POST['weight'] ?? ''; ?>" placeholder="Weight" oninput="removeError('weight-error')">
+                    <input type="number" class="form-control" name="weight" id="weight"
+                        value="<?= $_POST['weight'] ?? ''; ?>" placeholder="Weight"
+                        oninput="removeError('weight-error')">
                     <span class="text-danger" id="weight-error"><?= $errors['weight'] ?? ''; ?></span>
                 </div>
                 <div class="form-group">
                     <label for="height">Chiều cao (cm)</label>
-                    <input type="number" class="form-control" name="height" id="height" value="<?= $_POST['height'] ?? ''; ?>" placeholder="Height" oninput="removeError('height-error')">
+                    <input type="number" class="form-control" name="height" id="height"
+                        value="<?= $_POST['height'] ?? ''; ?>" placeholder="Height"
+                        oninput="removeError('height-error')">
                     <span class="text-danger" id="height-error"><?= $errors['height'] ?? ''; ?></span>
                 </div>
                 <div class="form-group">
                     <label for="width">Chiều rộng (cm)</label>
-                    <input type="number" class="form-control" name="width" id="width" value="<?= $_POST['width'] ?? ''; ?>" placeholder="Width" oninput="removeError('width-error')">
+                    <input type="number" class="form-control" name="width" id="width"
+                        value="<?= $_POST['width'] ?? ''; ?>" placeholder="Width" oninput="removeError('width-error')">
                     <span class="text-danger" id="width-error"><?= $errors['width'] ?? ''; ?></span>
                 </div>
                 <div class="form-group">
                     <label for="image">Hình ảnh</label>
-                    <input type="file" name="image" class="form-control file-upload-info" placeholder="Upload Image" onchange="removeError('image-error')">
+                    <input type="file" name="image" class="form-control file-upload-info" placeholder="Upload Image"
+                        onchange="removeError('image-error')">
 
                     <span class="text-danger" id="image-error"><?= $errors['image'] ?? ''; ?></span>
                 </div>
@@ -132,7 +147,7 @@ unset($_SESSION['errors']);
 
 </div>
 <script>
-    document.querySelector('button.file-upload-browse').addEventListener('click', function() {
+    document.querySelector('button.file-upload-browse').addEventListener('click', function () {
         this.previousElementSibling.click();
     });
 

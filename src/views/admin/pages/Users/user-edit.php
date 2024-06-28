@@ -95,7 +95,7 @@ include './src/views/admin/layouts/header.php';
                                                         <option value=""><?php echo $userData['province_name']; ?>
                                                         </option>
                                                         <option value="2">2</option>
-                                                       
+
                                                     </select>
                                                 </div>
                                             </div>
@@ -107,19 +107,29 @@ include './src/views/admin/layouts/header.php';
                                                     <select class="form-control" name="district_id" id="district">
                                                         <option value=""><?php echo $userData['district_name']; ?>
                                                         </option>
-                                                   
                                                     </select>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-md-12">
+                                        <div class="col-md-6">
                                             <div class="form-group row">
                                                 <label class="col-sm-3 col-form-label">Địa chỉ chi tiết</label>
                                                 <div class="col-sm-12">
                                                     <input type="text" class="form-control" name="address"
                                                         value="<?php echo $userData['address']; ?>" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Role</label>
+                                                <div class="col-sm-12">
+                                                    <select class="form-control" name="role" id="role">
+                                                        <option value="1" <?php echo ($userData['role'] == 1) ? 'selected' : ''; ?>>client</option>
+                                                        <option value="2" <?php echo ($userData['role'] == 2) ? 'selected' : ''; ?>>admin</option>
+                                                    </select>
                                                 </div>
                                             </div>
                                         </div>

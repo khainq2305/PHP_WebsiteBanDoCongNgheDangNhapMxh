@@ -52,8 +52,8 @@ class User extends BaseModel
                 'password' => $data['password'],
                 'district_id' => $data['district_id'],
                 'province_id' => $data['province_id'],
-                'address' => $data['address']
-
+                'address' => $data['address'],
+                'role' => $data['role'] 
             ];
 
             return $this->update($id, $userData);

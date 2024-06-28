@@ -40,7 +40,8 @@ class UserController
                 'password' => $_POST['password'],
                 'district_id' => $_POST['district_id'],
                 'province_id' => $_POST['province_id'],
-                'address' => $_POST['address']
+                'address' => $_POST['address'],
+                'role' => $_POST['role']
             ];
 
             $result = $user->createUser($data);
@@ -91,7 +92,8 @@ class UserController
                 'password' => $_POST['password'],
                 'district_id' => $_POST['district_id'] ?: null,
                 'province_id' => $_POST['province_id'] ?: null,
-                'address' => $_POST['address']
+                'address' => $_POST['address'],
+                'role' => $_POST['role']
             ];
 
             $result = $user->updateUser($id, $userData);

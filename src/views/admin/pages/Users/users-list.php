@@ -1,4 +1,3 @@
-
 <div class="row">
     <div class="col-md-12">
         <div class="card">
@@ -34,8 +33,8 @@
                                 <td><?= $user['province_name'] ?></td>
                                 <td><?= $user['district_name'] ?></td>
                                 <td><?= $user['address'] ?></td>
-                                <td>Active</td>
-                                <td>Admin</td>
+                                <td><?= ( $user['status'] == 1 ? 'Đang hoạt động' : 'vô hiệu hóa' ) ?></td>
+                                <td><?= ( $user['role'] == 1 ? 'client' : 'admin' ) ?></td>
                                 <td>
                                     <div class="d-flex align-items-center">
                                         <a href="/admin/edit-user/<?= $user['id'] ?>">
