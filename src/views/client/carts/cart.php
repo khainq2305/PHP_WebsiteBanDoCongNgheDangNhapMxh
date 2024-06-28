@@ -4,7 +4,8 @@ include './src/views/client/include/header.php';
 <div class="cart-container">
     <div class="cart">
         <h1 class="cart__title">Giỏ hàng</h1>
-        <form action="?url=delete-all-cart" method="post">
+        <form action="/delete-all-cart" method="post">
+            <input type="hidden" name="method" value="POST">
             <button style="align-self: flex-start; border:none; background:#fff" name="delete-cart" onclick="return confirm('Bạn chắc chứ?')">Xóa toàn bộ sản phẩm</button>
         </form>
         <?php
@@ -47,13 +48,15 @@ include './src/views/client/include/header.php';
                                     </div>
                                 </td>
                                 <td>
-                                    <form action="?url=update-cart" method="post" class="quantity-form">
+                                    <form action="/update-cart" method="post" class="quantity-form">
+                                        <input type="hidden" name="method" value="POST">
                                         <input type="hidden" name="id" value="<?= $cart['data']['id'] ?>">
                                         <input class="cart__product-quantity" type="text" name="quantity" value="<?= $cart['quantity'] ?>" onchange="this.form.submit()">
                                         <input type="hidden" name="update-cart-item">
                                     </form>
-                                    <form action="?url=delete-cart-item" method="post" class="delete-form">
+                                    <form action="/delete-cart-item" method="post" class="delete-form">
                                         <input type="hidden" name="id" value="<?= $cart['data']['id'] ?>">
+                                        <input type="hidden" name="method" value="POST">
                                         <button name="delete-cart-item" onclick="return confirm('Bạn chắc chắn muốn xóa sản phẩm này ra khỏi giỏ hàng chứ?')">
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="size-6">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -86,7 +89,7 @@ include './src/views/client/include/header.php';
                     <p class="cart__summary-note">Đã bao gồm thuế; Phí ship sẽ được tính khi thanh toán</p>
                 </div>
                 <!-- <textarea class="cart__summary-remarks" placeholder="Ghi chú"></textarea> -->
-                <a class="cart__summary-button " href="?url=checkout"><i class="fa-solid fa-lock"></i>Thanh toán</a>
+                <a class="cart__summary-button " href="/checkout"><i class="fa-solid fa-lock"></i>Thanh toán</a>
             </div>
         </div>
     </div>

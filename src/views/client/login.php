@@ -8,8 +8,8 @@ include './src/views/client/include/header.php';
 <section class="container" style="margin: auto;">
     <div class="form-wrapper">
 
-        <form action="?url=login-submit" id="loginForm" method="post">
-
+        <form action="/login-submit" id="loginForm" method="post">
+            <input type="hidden" name="method" value="POST">
             <h1 style="text-align:center">Đăng nhập</h1>
             <div>
                 <div class="form-floating mb-3">
@@ -38,7 +38,7 @@ include './src/views/client/include/header.php';
                 <div class="media-login">
                     <p style="text-align: center;">Hoặc tiếp tục bằng</p>
                     <div class="social-icon justify-content-center">
-                        <a href="?url=google-login"><img src="./public/assets/images/social-icon/google.png" alt=""></a>
+                        <a href="/login-google"><img src="./public/assets/images/social-icon/google.png" alt=""></a>
                     </div>
                 </div>
 

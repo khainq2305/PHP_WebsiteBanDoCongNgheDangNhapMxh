@@ -32,7 +32,8 @@ include './src/views/client/include/header.php';
                     <div class="payment__section__left-ttlh">
                         <h3>Thông tin liên hệ</h3>
                     </div>
-                    <form action="?url=order" method="post" id="paymentForm">
+                    <form action="/order" method="post" id="paymentForm">
+                        <input type="hidden" name="method" value="POST">
                         <div class="form-group">
                             <input type="email" class="form-control hkt2" id="exampleInputEmail1" aria-describedby="emailHelp" name='email' value='<?= $user_data['email'] ?>' placeholder="Email">
                         </div>

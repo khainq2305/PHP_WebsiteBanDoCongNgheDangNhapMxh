@@ -28,7 +28,8 @@
                                 <p class="product__slide__number__imgs__price" > <?= number_format($r['reducedPrice']) ?> <span class="product__slide__number__imgs__price-sale" style="color: black;  ">
                                         <?= number_format($r['price']) ?>
                                     </span> </p>
-                                <form action="?url=cart-add" method="post" >
+                                <form action="/add-to-cart" method="post" >
+                                    <input type="hidden" name="method" value="POST">
                                     <input type="hidden" name="id" value="<?=$r['id']?>">
                                 <button name="add-to-cart" style="cursor:pointer" onclick="window.location.href='?url=product-detail-client&id=<?= $r['id'] ?>';" class="product__slide__number__imgs__buy" >Mua ngay</button>
 

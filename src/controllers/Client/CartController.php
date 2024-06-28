@@ -83,7 +83,7 @@ class CartController
 
 
             // sau khi lưu cookie thì phải chuyển trang/ load lại thì mới ăn cookie
-            header('location: ?url=cart');
+            header('location: /cart');
             // if ($results->num_rows) {
 
             //     $products = $results->fetch_all(MYSQLI_ASSOC);
@@ -139,7 +139,7 @@ class CartController
 
 
             // sau khi lưu cookie thì phải chuyển trang/ load lại thì mới ăn cookie
-            header('location: ?url=add-to-cart');
+            header('location: /cart');
             // if ($results->num_rows) {
 
             //     $products = $results->fetch_all(MYSQLI_ASSOC);
@@ -165,7 +165,7 @@ class CartController
                     }
                 }
             }
-            header('location: ?url=cart');
+            header('location: /cart');
         }
     }
     public static function deleteCart()
@@ -173,7 +173,7 @@ class CartController
         if (isset($_COOKIE['cart'])) {
             setcookie("cart", "", time() -  3600 * 24 * 30 * 12);
         }
-        header('location: ?url=cart');
+        header('location: /cart');
     }
 
     public static function checkout()
@@ -182,7 +182,7 @@ class CartController
             if (empty($_COOKIE['cart'])) {
                 // $result = false;
                 $_SESSION['cart']['error'] = 'Giỏ hàng trống';
-                header('location: ?url=cart');
+                header('location: /cart');
             } else {
                 $productModel = new Product();
 
@@ -210,14 +210,14 @@ class CartController
                 // var_dump($user_data);
                 // var_dump($_SESSION['User']['id']);
                 if (empty($user_data)) {
-                    header('location: ?url=cart');
+                    header('location: /cart');   
                 }
                 include './src/views/client/payments/payment.php';
                 // include './src/views/client/carts/checkout.php';
                 // header('location: ?url=payment');
             }
         } else {
-            header('location: ?url=login');
+            header('location: /login');
         }
     }
 }

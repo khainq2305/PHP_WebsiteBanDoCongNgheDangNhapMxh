@@ -13,7 +13,7 @@ class ResetPasswordModel extends BaseModel
 
     protected $time = 'reset_token_expires';
 
-    public function sendEmail(string $email): bool
+    public function sendEmail(string $email)
     {
         $sql = "SELECT * FROM users WHERE email = ?";
         $conn = $this->_conn->connect();
@@ -23,8 +23,7 @@ class ResetPasswordModel extends BaseModel
         $result = $stmt->get_result();
 
         if (empty($email)) {
-            $_SESSION['ForgotPassword']['error'] = 'Vui lòng nhập email hợp lệ';
-            return false;
+            return 'invalid';
         }
 
         if ($result->num_rows > 0) {
@@ -44,7 +43,7 @@ class ResetPasswordModel extends BaseModel
                 $mail->Host       = 'smtp.gmail.com';
                 $mail->SMTPAuth   = true;
                 $mail->Username   = 'beetechnova@gmail.com';
-                $mail->Password   = 'lnfk lxbl rdjy akin';
+                $mail->Password   = 'qhcq wsbz aaxd celu';
                 $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
                 $mail->Port = 587;
 
@@ -56,17 +55,15 @@ class ResetPasswordModel extends BaseModel
                 //Content
                 $mail->isHTML(true);
                 $mail->Subject = 'Khôi phục mật khẩu';
-                $mail->Body = "Chào bạn, <br> Chúng tôi đã nhận được yêu cầu khôi phục mật khẩu từ email của bạn. <br> Nếu đó là bạn, hãy nhấn vào liên kết sau để khôi phục mật khẩu: <a href='" . $_ENV['APP_URL'] . "index.php?url=new-password&token=" . $token . "'>Đặt lại mật khẩu</a>";
+                $mail->Body = "Chào bạn, <br> Chúng tôi đã nhận được yêu cầu khôi phục mật khẩu từ email của bạn. <br> Nếu đó là bạn, hãy nhấn vào liên kết sau để khôi phục mật khẩu: <a href='" . $_ENV['APP_URL'] . "new-password?token=" . $token . "'>Đặt lại mật khẩu</a>";
                 $mail->CharSet = 'UTF-8';
 
                 $mail->send();
-                $_SESSION['success'] = 'Vui lòng kiểm tra Email của bạn';
                 return true;
             } catch (Exception $e) {
                 echo "Có lỗi xảy ra: {$mail->ErrorInfo}";
             }
         } else {
-            $_SESSION['ForgotPassword']['no-data'] = 'Email này không tồn tại trong hệ thống';
             return false;
         }
         return false;

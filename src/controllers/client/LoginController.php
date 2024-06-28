@@ -24,20 +24,20 @@ class  LoginController {
                 $_SESSION['User']['username'] = $result['username'];
                 $_SESSION['User']['id'] = $result['id'];
                 $_SESSION['User']['role'] = $result['role'];
-                header('location: ?url=home');
+                header('location: /home');
             } elseif($result === false) {
                 $_SESSION['user']['Error'] = 'Thông tin đăng nhập không chính xác';
-                header('location: ?url=login');
+                header('location: /login');
             }
         } else {
             $_SESSION['user']['Error'] = 'Vui lòng nhập đầy đủ thông tin';
-            header('location: ?url=login');
+            header('location: /login');
         }
     }
 
     public function logout()
     {
         unset($_SESSION['User']);
-        header('Location: ?url=home');
+        header('Location: /home');
     }
 }

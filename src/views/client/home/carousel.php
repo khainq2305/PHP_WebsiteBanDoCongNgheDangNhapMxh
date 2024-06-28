@@ -21,9 +21,9 @@
                 </svg>
 
             </a></li>
-        <li><a href="?url=product2n">Sản phẩm 2N</a></li>
-        <li><a href="?url=service">Dịch vụ</a></li>
-        <li><a href="?url=contact">Liên Hệ</a></li>
+        <li><a href="/2n-product">Sản phẩm 2N</a></li>
+        <li><a href="#">Dịch vụ</a></li>
+        <li><a href="/contact">Liên Hệ</a></li>
     </ul>
     <div class="icons">
         <a href="#" data-bs-toggle="offcanvas" data-bs-target="#searchOffCanvas" aria-controls="searchCanvas"  >
@@ -34,7 +34,7 @@
             </svg>
         </a>
         <?php if (isset($_SESSION['User']['id'])): ?>
-            <a href="?url=profile&id=<?php echo $_SESSION['User']['id']; ?>" data-toggle="modal" data-target="#loginModal">
+            <a href="/my-account" data-toggle="modal" data-target="#loginModal">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
                     stroke="currentColor" class="w-6 h-6">
                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -42,7 +42,7 @@
                 </svg>
             </a>
         <?php else: ?>
-            <a href="?url=login" data-toggle="modal" data-target="#loginModal">
+            <a href="/login" data-toggle="modal" data-target="#loginModal">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
                     stroke="currentColor" class="w-6 h-6">
                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -50,7 +50,7 @@
                 </svg>
             </a>
         <?php endif; ?>
-        <a href="?url=cart"><svg
+        <a href="/cart"><svg
                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                 stroke="currentColor" class="w-6 h-6 fix-size icon-svg icons__cart-icon">
                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -111,5 +111,5 @@
     </div>
 </section>
 
-<script src="./public/assets/js/main-carousel.js"></script>
-<script src="./public/assets/js/header.js"></script>
+<script src="<?=getenv('APP_URL')?>/public/assets/js/main-carousel.js"></script>
+<script src="<?=getenv('APP_URL')?>/public/assets/js/header.js"></script>

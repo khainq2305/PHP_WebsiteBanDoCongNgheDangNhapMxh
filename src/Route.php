@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace src;
 
 class Route
 {
@@ -95,7 +95,7 @@ class Route
         }
         // không khớp với route đã định nghĩa
         else {
-            echo 'not found';
+            // header('location:/404');
         }
     }
 }

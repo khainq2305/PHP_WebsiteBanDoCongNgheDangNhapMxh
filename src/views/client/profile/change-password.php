@@ -13,7 +13,8 @@ if(!isset($_SESSION['access_token'])):
                         <p>THAY ĐỔI MẬT KHẨU</p>
                     </div>
                     <div class="change-password-form">
-                        <form method="POST" action="?url=my-account-change-password-action">
+                        <form method="POST" action="/change-user-password">
+                            <input type="hidden" name="method" value="POST">
                             <div class="form-group">
                                 <label for="currentPassword" class="form-label">Mật khẩu hiện tại</label>
                                 <input type="password" id="currentPassword" name="currentPassword"

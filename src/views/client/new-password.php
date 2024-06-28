@@ -4,7 +4,8 @@
 
 <section class="container" style="margin: auto auto 3rem auto;">
     <div class="form-wrapper">
-        <form action="?url=new-password-changed&token=<?=$_GET['token']?>" id="loginForm" method="POST">
+        <form action="/update-password?token=<?=$_GET['token']?>" id="loginForm" method="POST">
+            <input type="hidden" name="method" value="POST">
             <h1 style="text-align:center">Quên mật khẩu</h1>
             <div>
                 <label class="mb-3">Điền mật khẩu mới của bạn</label>

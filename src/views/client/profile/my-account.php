@@ -12,7 +12,8 @@ if (isset($_SESSION['User'])) :
                             <p>THÔNG TIN CÁ NHÂN</p>
                         </div>
                         <div class="account-info-form">
-                            <form method="POST" action="?url=profile-update&id=<?php echo $userData['id']; ?>">
+                            <form method="POST" action="/update-information">
+                                <input type="hidden" name="method" value="POST">
                                 <div class="form-group">
                                     <label for="username" class="form-label">Tên đăng nhập</label>
                                     <input type="text" id="username" name="username" class="form-control form-control-lg" value="<?php echo isset($userData['username']) ? htmlspecialchars($userData['username']) : ''; ?>">

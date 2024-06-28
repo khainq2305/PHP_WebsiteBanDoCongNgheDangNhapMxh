@@ -45,9 +45,8 @@ if (isset($_SESSION['User'])) :
                                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                     </div>
                                                     <div class="modal-body">
-                                                        <form id="addressForm" method="post" action="?url=new-address">
-
-
+                                                        <form id="addressForm" method="post" action="/new-address">
+                                                            <input type="hidden" name="method" value="POST">
                                                             <div class="form-group text-start">
                                                                 <label for="" class="form-label">Tỉnh/thành</label>
                                                                 <select class="form-select form-select-lg mb-3" aria-label=".form-select-lg example" name="city" id="city">
@@ -99,7 +98,7 @@ if (isset($_SESSION['User'])) :
                                                     </svg>
                                                 </a>
                                             </button>
-                                            <a href="?url=delete-address" onclick="return confirm('Bạn chắc chứ?')">
+                                            <a href="/my-account/delete-address" onclick="return confirm('Bạn chắc chứ?')">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E2E2E" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
                                                     <circle cx="12" cy="12" r="10"></circle>
                                                     <line x1="15" y1="9" x2="9" y2="15"></line>
@@ -136,9 +135,8 @@ if (isset($_SESSION['User'])) :
                                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                                 </div>
                                                 <div class="modal-body">
-                                                    <form id="addressForm" method="post" action="?url=new-address">
-
-
+                                                    <form id="addressForm" method="post" action="/change-user-address">
+                                                        <input type="hidden" name="method" value="POST">
                                                         <div class="form-group text-start">
                                                             <label for="" class="form-label">Tỉnh/Thành</label>
                                                             <select class="form-select form-select-lg mb-3" aria-label=".form-select-lg example" name="city" id="city">
@@ -183,7 +181,7 @@ if (isset($_SESSION['User'])) :
         </div>
     </section>
 
-    <script src="./public/assets/js/ProvinceAPI.js"></script>
+    <script src="<?=getenv('APP_URL')?>/public/assets/js/ProvinceAPI.js"></script>
 <?php
     include './src/views/client/include/footer.php';
 endif;

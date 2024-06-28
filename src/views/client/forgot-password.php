@@ -4,7 +4,8 @@ include './src/views/client/include/header.php';
 
 <section class="container" style="margin: auto auto 3rem auto;">
     <div class="form-wrapper">
-        <form action="?url=reset-password" id="loginForm" method="POST">
+        <form action="/reset-password" id="loginForm" method="POST">
+            <input type="hidden" name="method" value="POST">
             <h1 style="text-align:center">Quên mật khẩu</h1>
             <div>
                 <label class="mb-3">Hãy nhập email của bạn</label>

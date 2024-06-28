@@ -54,8 +54,8 @@
     </body>
     <script>
         function redirect() {
-            location.href = '?url=login';
+            location.href = '/login';
         }
-        setTimeout(redirect, 5000);
+        setTimeout(redirect, 3000);
     </script>
 </html>

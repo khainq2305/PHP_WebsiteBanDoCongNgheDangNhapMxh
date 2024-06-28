@@ -22,6 +22,20 @@ class HomeController{
         include './src/views/client/home/index.php';
     }
 
+    public static function show2n() {
+        include './src/views/client/product2n/product2n.php';
+    }
 
+    public static function showContact() {
+        include './src/views/client/contact/contact.php';
+    }
+
+    public static function show404() {
+        include './src/views/client/404.php';
+    }
+
+    public static function showSuccess() {
+        include './src/views/client/success.php';
+    }
 }
 

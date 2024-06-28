@@ -23,7 +23,7 @@ class RegisterController {
 
             if(empty($firstName) || empty($lastName) || empty($email) || empty($password) || empty($username)) {
                 $_SESSION['register']['error'] = 'Vui lòng nhập đầy đủ thông tin!';
-                header('location: ?url=register');
+                header('location: /register');
             } else {
                 $password = password_hash($password, PASSWORD_DEFAULT);
                 $data = [
@@ -35,17 +35,17 @@ class RegisterController {
                 ];
                 if($this->RegisterModel->register($data) === 1062) {
                     $_SESSION['register']['error'] = 'Tên đăng nhập hoặc email đã tồn tại';
-                    header('location: ?url=register');
+                    header('location: /register');
                 } elseif($this->RegisterModel->register($data)) {
                     $_SESSION['register']['completed'] = 'Đăng ký thành công';
-                    header('location: ?url=register');
+                    header('location: /register');
                 } else {
                     $_SESSION['register']['error'] = 'Có lỗi đã xảy ra';
-                    header('location: ?url=register');
+                    header('location: /register');
                 }
             }
         } else {
-            header('location: ?url=404');
+            header('location: /404');
         }
     }
 }

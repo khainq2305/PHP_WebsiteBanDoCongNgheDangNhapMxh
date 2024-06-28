@@ -40,7 +40,7 @@ class OrderController
                 foreach($data as $key=>$value) {
                     if(empty($value)) {
                         $_SESSION['checkout']['error'] = 'Vui lòng điền đầy đủ thông tin';
-                        header('location: ?url=checkout');
+                        header('location: /checkout');
                         exit();
                     }
                 }
@@ -78,12 +78,22 @@ class OrderController
                     if (isset($_COOKIE['cart'])) {
                         setcookie("cart", "", time() -  3600 * 24 * 30 * 12);
                     }
-                    header('location: ?url=order-list');
+                    header('location: /my-account/orders-list');
                 }
             }
             include './src/views/client/carts/checkout.php';
         } else {
-            echo 'chua dang nhap';
+            // echo 'chua dang nhap';
+            header('location: /login');
+        }
+    }
+
+
+    public function showOrders() {
+        if(isset($_SESSION['User']['id'])){
+            include './src/views/client/profile/orders.php';
+        } else {
+            header('location: /login');
         }
     }
 }

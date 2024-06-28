@@ -4,8 +4,8 @@ include './src/views/client/include/header.php';
 
 <section class="container" style="margin: auto;">
     <div class="form-wrapper">
-        <form action="?url=register-submit" method="post" id="loginForm">
-
+        <form action="/register-submit" method="post" id="loginForm">
+            <input type="hidden" name="method" value="POST">
             <h1 style="text-align:center">Đăng ký</h1>
             <div>
                 <div class="form-floating mb-3">
