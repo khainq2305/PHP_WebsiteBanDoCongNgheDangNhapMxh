@@ -15,9 +15,9 @@ class ProductController
         $categories = $product->getAllCategories();
         if ($results->num_rows > 0) {
             $data = $results->fetch_all(MYSQLI_ASSOC);
-            include 'src/views/admin/pages/products/products.php';
+            include 'src/views/admin/pages/products/products-list.php';
         } else {
-            include 'src/views/admin/pages/products/products.php';
+            include 'src/views/admin/pages/products/products-list.php';
         }
     }
 
@@ -91,7 +91,7 @@ class ProductController
                 $product = new Product();
                 $results = $product->getAllProduct(1);
                 $data = $results->fetch_all(MYSQLI_ASSOC);
-                include 'src/views/admin/pages/products/products.php';
+                include 'src/views/admin/pages/products/product-add.php';
                 return;
             }
             $name = $_POST['name'];
@@ -111,7 +111,7 @@ class ProductController
     
             if (!in_array($imageFileType, $allowedTypes)) {
                 $_SESSION['error'] = "Chỉ cho phép tải lên các tệp hình ảnh (JPG, JPEG, PNG, GIF)";
-                header('Location: /admin?url=products');
+                header('Location: /admin?url=product-add');
                 exit();
             }
     
@@ -180,14 +180,14 @@ class ProductController
                     } else {
                         $_SESSION['error'] = "Thêm sản phẩm thất bại";
                     }
-                    header('Location: /admin?url=products');
+                    header('Location: /admin?url=products-list');
                 } else {
                     $_SESSION['error'] = "Sorry, there was an error uploading your file.";
-                    header('Location: /admin?url=products');
+                    header('Location:  /admin?url=product-add');
                 }
             } else {
                 $_SESSION['error'] = "File is not an image.";
-                header('Location: /admin?url=products');
+                header('Location: /admin?url=product-add');
             }
         }
     }
@@ -224,16 +224,18 @@ class ProductController
     {
         if (isset($_POST['submit'])) {
             $name = $_POST['name'];
-
+            $id = intval($_POST['id']);
+    
             $product = new Product();
             $existingProduct = $product->getProductByName($name);
-
-            if ($existingProduct) {
+    
+            // Check if the product name exists and it's not the current product being edited
+            if ($existingProduct && $existingProduct['id'] != $id) {
                 $_SESSION['error'] = "Sản phẩm đã tồn tại";
-                header('Location: /admin?url=products');
+                header('Location: /admin?url=products-edit&id=' . $id);
                 exit();
             }
-
+    
             $target_dir = "public/uploads/";
             $data = [
                 'name' => $name,
@@ -247,76 +249,75 @@ class ProductController
                 'width' => $_POST['width'],
                 'status' => isset($_POST['status']) ? 1 : 2,
             ];
-
+    
             // Check if image file is uploaded
             if (!empty($_FILES["image"]["name"])) {
                 $imageFileType = strtolower(pathinfo($_FILES["image"]["name"], PATHINFO_EXTENSION));
                 $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
-
+    
                 if (!in_array($imageFileType, $allowedTypes)) {
                     $_SESSION['error'] = "Chỉ cho phép tải lên các tệp hình ảnh (JPG, JPEG, PNG, GIF)";
-                    header('Location: /admin?url=products');
+                    header('Location: /admin?url=products-edit&id=' . $id);
                     exit();
                 }
-
+    
                 $checkImage = getimagesize($_FILES["image"]["tmp_name"]);
                 if ($checkImage !== false) {
                     $unique_image_name = uniqid() . '.' . $imageFileType;
                     $target_image_file = $target_dir . $unique_image_name;
-
+    
                     if (move_uploaded_file($_FILES["image"]["tmp_name"], $target_image_file)) {
                         $data['image'] = $unique_image_name;
                     } else {
                         $_SESSION['error'] = "Đã có lỗi xảy ra khi tải lên hình ảnh.";
-                        header('Location: /admin?url=products');
+                        header('Location: /admin?url=products-edit&id=' . $id);
                         exit();
                     }
                 } else {
                     $_SESSION['error'] = "Tệp không phải là hình ảnh.";
-                    header('Location: /admin?url=products');
+                    header('Location: /admin?url=products-edit&id=' . $id);
                     exit();
                 }
             }
-
+    
             // Check if thumbnail file is uploaded
             if (!empty($_FILES["thumbnail"]["name"])) {
                 $thumbnailFileType = strtolower(pathinfo($_FILES["thumbnail"]["name"], PATHINFO_EXTENSION));
                 $allowedTypes = ['jpg', 'jpeg', 'png', 'gif'];
-
+    
                 if (!in_array($thumbnailFileType, $allowedTypes)) {
                     $_SESSION['error'] = "Chỉ cho phép tải lên các tệp hình ảnh (JPG, JPEG, PNG, GIF)";
-                    header('Location: /admin?url=products');
+                    header('Location: /admin?url=products-edit&id=' . $id);
                     exit();
                 }
-
+    
                 $checkThumb = getimagesize($_FILES["thumbnail"]["tmp_name"]);
                 if ($checkThumb !== false) {
                     $unique_thumbnail_name = uniqid() . '.' . $thumbnailFileType;
                     $target_thumbnail_file = $target_dir . $unique_thumbnail_name;
-
+    
                     if (move_uploaded_file($_FILES["thumbnail"]["tmp_name"], $target_thumbnail_file)) {
                         $data['thumbnail'] = $unique_thumbnail_name;
                     } else {
                         $_SESSION['error'] = "Đã có lỗi xảy ra khi tải lên hình thu nhỏ.";
-                        header('Location: /admin?url=products');
+                        header('Location: /admin?url=products-edit&id=' . $id);
                         exit();
                     }
                 } else {
                     $_SESSION['error'] = "Tệp không phải là hình ảnh.";
-                    header('Location: /admin?url=products');
+                    header('Location: /admin?url=products-edit&id=' . $id);
                     exit();
                 }
             }
-
-            $id = intval($_POST['id']);
+    
             $result = $product->updateProduct($id, $data);
-
+    
             if ($result) {
                 $_SESSION['success'] = "Cập nhật sản phẩm thành công";
             } else {
                 $_SESSION['error'] = "Cập nhật sản phẩm không thành công";
             }
-
+    
             header('Location: /admin?url=products');
             exit();
         } else {
@@ -325,6 +326,7 @@ class ProductController
             exit();
         }
     }
+    
 
     // thực hiện xoá
 

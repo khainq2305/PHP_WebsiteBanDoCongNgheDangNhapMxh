@@ -1,18 +1,55 @@
- <?php
-    include 'src/views/admin/layouts/header.php';
+<?php
+include './src/views/admin/layouts/header.php';
+?>
+
+<div class="container-scroller">
+    <?php
+    include './src/views/admin/layouts/navbar.php';
     ?>
+    <div class="container-fluid page-body-wrapper">
+        <?php
+            include './src/views/admin/layouts/sidebar.php';
+        ?>
+        <?php
+$errors = $_SESSION['errors'] ?? [];
+unset($_SESSION['errors']);
+?>
+
+
+        <div class="main-panel">
+            <div class="content-wrapper">
  <div class="col-lg-12 grid-margin stretch-card">
      <div class="card">
          <div class="card-body">
-             
+         <div class="container">
+                <?php
+                if (isset($_SESSION['success'])) :
+                ?>
+                    <div class="alert alert-success btn-close">
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        <strong>Success!</strong> <?= $_SESSION['success'] ?>
+                    </div>
+                <?php
+                endif;
+                ?>
+                <?php
+                if (isset($_SESSION['error'])) :
+                ?>
+
+                    <div class="alert alert-danger btn-close">
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        <strong>Success!</strong> <?= $_SESSION['error'] ?>
+                    </div>
+                <?php
+                endif;
+                ?>
+            </div>
              <h4 class="card-title">Danh sách sản phẩm</h4>
              <div class="table-responsive">
                  <table class="table table-striped">
                      <thead>
                          <tr>
-                             <th>
-                                 ID
-                             </th>
+
                              <th>
                                  Name
                              </th>
@@ -22,26 +59,9 @@
                              <th>
                                  Description
                              </th>
-                             <th>
-                                 Thương hiệu
-                             </th>
-                             <th>
-                                 Loại sản phẩm
-                             </th>
-                             <th>
-                                 Thumbnail
-                             </th>
+
                              <th>
                                  Image
-                             </th>
-                             <th>
-                                 Quantity
-                             </th>
-                             <th>
-                                 DiscountPrice
-                             </th>
-                             <th>DiscountRate
-
                              </th>
                              <th>
                                  Status
@@ -55,25 +75,13 @@
                              <tbody>
                                  <tr>
                                      <td>
-                                         <?= $item['id']; ?>
-                                     </td>
-                                     <td>
                                          <?= $item['name']; ?>
                                      </td>
                                      <td><?= number_format($item['price'], 0, ',', '.'); ?> VNĐ</td>
                                      <td>
                                          <?= $item['description']; ?>
                                      </td>
-                                     <td>
-                                         <?= $item['brand_id']; ?>
-                                     </td>
-                                     <td>
-                                         <?= $item['category_id']; ?>
-                                     </td>
-                                     <td>
-                                         <img src="/public/uploads/<?= $item['thumbnail'];
-                                                                    ?>" alt="<?= $item['name']; ?>" width="100px">
-                                     </td>
+
                                      <td class="product-img">
                                          <img src="/public/uploads/<?= $item['image'];
                                                                     ?>" alt="<?= $item['name']; ?>" width="100px">
@@ -81,15 +89,18 @@
                                      <td>
                                          <?= $item['quantity']; ?>
                                      </td>
-                                     <td>
-                                         <?= $item['reducedPrice']; ?>
-                                     </td>
-                                     <td>
-                                         <?= $item['discountRate']; ?>
-                                     </td>
+
                                      <td>
                                      <td><?= ($item['status'] == 1) ? "Hoạt động" : "Không hoạt động" ?></td>
                                      </td>
+                                     <td><a href="/admin?url=product-add">
+                                             <button type="button" class="btn btn-success btn-sm btn-icon-text">
+                                                 Thêm mới
+                                                 <i class="typcn typcn-plus btn-icon-append"></i>
+
+                                                 
+                                             </button>
+                                             </a></td>
                                      <td>
                                          <div class="d-flex align-items-center">
                                          <a  href="?url=products-detail&id=<?= $item['id']; ?>"> 
@@ -99,7 +110,7 @@
                                    </button>
                                          </a>
                                              <a href="/admin?url=products-edit&id=<?= $item['id'] ?>">
-                                             <button type="button" class="btn btn-success btn-sm btn-icon-text mr-3">
+                                             <button type="button" class="btn btn-warning btn-sm btn-icon-text mr-3">
                                                Edit
                                                <i class="typcn typcn-edit btn-icon-append"></i>
                                            </button>
@@ -141,3 +152,16 @@
         })
     });
  </script>
+             <?php
+                include './src/views/admin/layouts/footer.php';
+            ?>
+        </div>
+    </div>
+</div>
+<?php
+include './src/views/admin/layouts/script.php';
+?>
+<?php
+unset($_SESSION['success']);
+unset($_SESSION['error']);
+?>

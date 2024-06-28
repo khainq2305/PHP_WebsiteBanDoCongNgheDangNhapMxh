@@ -46,6 +46,7 @@ if ($_SERVER['REQUEST_URI'] === '/admin') {
 
 if ($_SERVER['REQUEST_URI'] !== '/admin') {
     session_name('client');
+
     session_start();
     $Category = new CategoryController;
     $categoryData = $Category->getAllCategory();

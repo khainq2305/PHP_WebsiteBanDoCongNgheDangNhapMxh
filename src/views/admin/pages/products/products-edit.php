@@ -8,6 +8,7 @@ include './src/views/admin/layouts/navbar.php';
 <?php
 include './src/views/admin/layouts/sidebar.php';
 ?>
+
 <div class="col-12 grid-margin">
     <div class="card">
         <div class="card-body">
@@ -96,3 +97,4 @@ include './src/views/admin/layouts/sidebar.php';
 <?php
 include 'src/views/admin/layouts/footer.php';
 ?>
+
