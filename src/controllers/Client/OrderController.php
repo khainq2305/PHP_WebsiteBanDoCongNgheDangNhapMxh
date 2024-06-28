@@ -12,10 +12,21 @@ class OrderController
 {
 
     public static function index()
-    {
+    {   
+        $id = $_SESSION['User']['id'];
+        $order = new OrderModel();
+        $result = $order->getAllOrderByUserId($id);
+        // if($result->num_rows > 0){
         include './src/views/client/profile/orders.php';
-    }
 
+        // }   
+    }
+    public static function show($id){
+        $order = new OrderModel();
+        $result = $order->getAllOrderByUserId($id);
+        include './src/views/client/profile/orders.php';
+
+    } 
     public static function store()
     {
         if (isset($_SESSION['User']['username']) && $_SESSION['User']['id'] && $_SESSION['User']['role']) {

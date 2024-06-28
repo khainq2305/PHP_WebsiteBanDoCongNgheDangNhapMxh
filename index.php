@@ -53,7 +53,8 @@ if (strpos($_SERVER['REQUEST_URI'], '/admin') === false) {
             include $pathViews . 'profile/my-account.php';
             break;
         case 'my-account-orders':
-            include $pathViews . 'profile/orders.php';
+            OrderController::show($id);
+
             break;
         case 'my-account-address':
             $UserController = new UserController;
