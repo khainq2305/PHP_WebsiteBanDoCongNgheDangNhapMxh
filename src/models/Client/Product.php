@@ -74,7 +74,12 @@ class Product extends BaseModel
         $result = $stmt->get_result();
         return $result->fetch_all(MYSQLI_ASSOC);
     }
+    public function getProductRand(){
+        $sql= "SELECT * FROM $this->table ORDER BY RAND() LIMIT 4 ";
+        $result = $this->_conn->connect()->query($sql);
+        return $result->fetch_all(MYSQLI_ASSOC);
 
+    }
     public function getAllProductByStatus()
     {
         return $this->getAllByStatus();

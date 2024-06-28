@@ -46,8 +46,10 @@ class ProductController
             $BrandModel = new ClientBrandModel;
             $brand = $BrandModel->getBrandByProductId($id);
             $result = $product->getOneProduct($id);
+            
+            $getProduct = $product->getProductRand();
             include 'src/views/client/product/index.php';
-            // var_dump($result);
+
         }else{
             include 'src/views/client/product/index.php';
         }
@@ -88,4 +90,6 @@ class ProductController
 
         }
     }
+
+   
 }
