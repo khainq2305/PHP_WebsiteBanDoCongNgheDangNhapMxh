@@ -9,25 +9,15 @@
             <div class="product-banner-content">
                 <h1>
                     <span>
-                        Bàn phím cơ Filco
+                        <?=$getCategory['name']?>
                     </span>
                 </h1>
                 <div class="product-banner-content-prose">
                     <p>
-                        Là thương hiệu bàn phím cơ cao cấp đến từ Nhật Bản, các sản phẩm Filco được thiết kế với mục
-                        đích sử
-                        dụng bền bỉ, cần là có để làm việc mọi lúc, mọi nơi.
+                    <?=$getCategory['description']?>
+
                     </p>
-                    <p>
-                        Bàn phím cơ Filco được bảo hành 5 năm đổi mới - dài nhất trong tất cả thương hiệu bàn phím
-                        cơ
-                        tại
-                        Việt Nam!
-                    </p>
-                    <p>
-                        Nếu bạn phân vân chưa biết chọn dòng bàn phím cơ Filco nào hãy xem thử bài viết
-                        <a href="">Hướng dẫn chọn bàn phím cơ Filco</a> sau.
-                    </p>
+             
                 </div>
             </div>
             <div class="product-banner-collection">

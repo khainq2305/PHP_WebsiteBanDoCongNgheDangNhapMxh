@@ -17,7 +17,8 @@ include './src/views/admin/layouts/header.php';
                     <div class="card">
                         <div class="card-body">
                             <h4 class="card-title">Sửa Voucher</h4>
-                            <form class="forms-sample" method="POST" action="?url=edit-voucher-submit">
+                            <form class="forms-sample" method="POST" action="/admin/update-voucher">
+                                <input type="hidden" name="method" value="POST">
                                 <div class="form-group">
                                     <label for="name">ID</label>
                                     <input type="text" class="form-control" id="id" placeholder="id" name="id" value="<?=$data['id']?>" readonly>
@@ -33,7 +34,7 @@ include './src/views/admin/layouts/header.php';
                                 <div class="form-group">
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <label for="">Giá giảm</label>
+                                            <label for="">Giá giảm (%)</label>
                                             <div class="input-group">
                                                 <input type="number" class="form-control" value="<?= $data['discountRate'] ?>" name="discount-price" id="discountPrice">
                                                 <div class="input-group-prepend">

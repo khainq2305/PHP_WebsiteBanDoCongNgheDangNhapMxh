@@ -13,10 +13,12 @@
                                 Tên thương hiệu
                             </th>
                             <th>
-                                Trạng thái
+                                Hình ảnh
                             </th>
+
+                           
                             <th>
-                                Số lượng
+                                Trạng thái
                             </th>
                             <th>
 
@@ -24,57 +26,44 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                Herman Beck
-                            </td>
-                            <td>
-                                Hoạt động
-                            </td>
-                            <td>
-                                77
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <button type="button" class="btn btn-success btn-sm btn-icon-text mr-3">
-                                        Sửa
-                                        <i class="typcn typcn-edit btn-icon-append"></i>
-                                    </button>
-                                    <button type="button" class="btn btn-danger btn-sm btn-icon-text">
-                                        Xóa
-                                        <i class="typcn typcn-delete-outline btn-icon-append"></i>
-                                    </button>
-                                </div>
-                        </tr>
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                Herman Beck
-                            </td>
-                            <td>
-                                Hoạt động
-                            </td>
-                            <td>
-                                77
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <button type="button" class="btn btn-success btn-sm btn-icon-text mr-3">
-                                        Sửa
-                                        <i class="typcn typcn-edit btn-icon-append"></i>
-                                    </button>
-                                    <button type="button" class="btn btn-danger btn-sm btn-icon-text">
-                                        Xóa
-                                        <i class="typcn typcn-delete-outline btn-icon-append"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                        <?php
+                        foreach ($data as $d):
+                            ?>
+                            <tr>
+                                <td>
+                                    <?= $d['id'] ?>
+                                </td>
+                                <td>
+                                    <?= $d['name'] ?>
+
+                                </td>
+                                <td>
+                                   <img src="<?=getenv('APP_URL')?>public/uploads/brands/<?= $d['image'] ?>" alt="" width="100%">
+
+                                </td>
+                           
+                                <td>
+                                <?= $d['status'] == 1 ? 'Hoạt động' : 'Không hoạt động' ?>
+
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        
+                                        <a href="/admin/edit-brand/<?= $d['id'] ?>" class="btn btn-success btn-sm btn-icon-text mr-3">
+                                                Sửa
+                                                <i class="typcn typcn-edit btn-icon-append"></i>
+                                            </a>
+                                     
+                                        <a href="/admin/delete-brand/<?= $d['id'] ?>" onclick="return confirm('Bạn chắc chứ?')" class="btn btn-danger btn-sm btn-icon-text">
+                                                Xóa
+                                                <i class="typcn typcn-delete-outline btn-icon-append"></i>
+                                            </a>
+                                    </div>
+                            </tr>
+                            <?php
+                        endforeach;
+                        ?>
+
                     </tbody>
                 </table>
             </div>

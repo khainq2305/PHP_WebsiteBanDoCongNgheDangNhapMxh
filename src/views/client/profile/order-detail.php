@@ -1,4 +1,5 @@
 <?php
+if(isset($_SESSION['User'])):
 include "../include/header.php";
 ?>
 <section class="account">
@@ -112,4 +113,5 @@ include "../include/header.php";
 </section>
 <?php
 include "../include/footer.php";
+endif;
 ?>

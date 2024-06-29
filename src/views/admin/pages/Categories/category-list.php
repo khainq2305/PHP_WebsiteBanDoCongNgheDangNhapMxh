@@ -16,67 +16,48 @@
                                 Trạng thái
                             </th>
                             <th>
-                                Số lượng
-                            </th>
-                            <th>
-
+                                Action
                             </th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                Ban phim
-                            </td>
-                            <td>
-                                Active
-                            </td>
-                            <td>
-                                100
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <button type="button" class="btn btn-success btn-sm btn-icon-text mr-3">
-                                        Sửa
-                                        <i class="typcn typcn-edit btn-icon-append"></i>
-                                    </button>
-                                    <button type="button" class="btn btn-danger btn-sm btn-icon-text">
-                                        Xóa
-                                        <i class="typcn typcn-delete-outline btn-icon-append"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                1
-                            </td>
-                            <td>
-                                Ban phim
-                            </td>
-                            <td>
-                                Active
-                            </td>
-                            <td>
-                                100
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center">
-                                    <button type="button" class="btn btn-success btn-sm btn-icon-text mr-3">
-                                        Sửa
-                                        <i class="typcn typcn-edit btn-icon-append"></i>
-                                    </button>
-                                    <button type="button" class="btn btn-danger btn-sm btn-icon-text">
-                                        Xóa
-                                        <i class="typcn typcn-delete-outline btn-icon-append"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
+                        <?php if (
+                            isset($data) && is_array($data) && count($data) > 0
+                        ) {
+                            foreach ($data as $item) : ?>
+                                <tr>
+                                    <td>
+                                        <?= $item['id'] ?>
+                                    </td>
+                                    <td>
+                                        <?= $item['name'] ?>
+                                    </td>
+                                    <td>
+                                        <?= $item['status'] == 1 ? 'Hoạt động' : 'Ẩn' ?>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <a href="/admin/edit-category/<?= $item['id'] ?>">
+                                                <button type="button" class="btn btn-success btn-sm btn-icon-text mr-3">Sửa<i class="typcn typcn-edit btn-icon-append"></i>
+                                                </button>
+                                            </a>
+
+                                            <a href="/admin/delete-category/<?= $item['id'] ?>" onclick="return confirm('Bạn chắc chứ?')">
+                                                <button type="button" class="btn btn-danger btn-sm btn-icon-text">Xóa<i class="typcn typcn-delete-outline btn-icon-append"></i>
+                                                </button>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
                     </tbody>
+                <?php endforeach;
+                        } else {
+                ?>
+                <tr>
+                    <td colspan="10" style="text-align: center;">Không có loại sản phẩm</td>
+                </tr>
+            <?php
+                        } ?>
                 </table>
             </div>
         </div>

@@ -13,7 +13,7 @@ include './src/views/admin/layouts/header.php';
         <div class="main-panel">
             <div class="content-wrapper">
                 <?php
-                include './src/views/admin/components/statistic.php';
+                // include './src/views/admin/components/statistic.php';
                 include './src/views/admin/pages/Users/user-add.php';
                 include './src/views/admin/pages/Users/users-list.php';
                 ?>
@@ -28,6 +28,7 @@ include './src/views/admin/layouts/header.php';
 <?php
 include './src/views/admin/layouts/script.php';
 ?>
+<script src="./public/assets/js/provinceAPI.js"></script>
 </body>
 
 </html>

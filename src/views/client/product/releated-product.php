@@ -5,28 +5,36 @@
         </h1>
     </div>
     <div class="related-cards">
+        <?php
+        if(!empty($getProduct)):
+            foreach($getProduct as $r):
+        ?>
         <div class="related-card">
             <div class="related-card__items">
                 <div class="related-card__economize">
                     <span class="related-card__economize-title">
-                        Tiết kiệm 23.000đ
+                        Tiết kiệm <?= number_format($r['reducedPrice']) ?>đ
                     </span>
                 </div>
-                <div class="related-card__img">
-                    <img src="https://cdn.shopify.com/s/files/1/0636/9044/0949/files/chu-t-khong-day-sieu-nh-lamzu-atlantis-mini-h-tr-4khz-39157115355381.jpg?v=1694591024&width=400"
+                <div class="related-card__img"  onclick="window.location.href='/product-detail/<?= $r['id'] ?>';" class="product__slide__image" >
+                    <img src="/public/uploads/<?= $r['image']; ?>" alt="<?= $r['name']; ?>"
                         alt="" class="related-card__img-item" id="slide">
 
                 </div>
                 <div class="related-card__button">
-                    <a href="" class="related-card__button-item">
-                        + Thêm nhanh
-                    </a>
+                    <form action="/add-to-cart" method="post">
+                        <input type="hidden" name="method" value="POST">
+                        <input type="hidden" name="id" value="<?=$r['id']?>">
+                        <button class="btn btn-quickbuy btn__quickbuy-position" name="add-to-cart">
+                            + Thêm nhanh
+                        </button>
+                    </form>
                 </div>
             </div>
             <div class="related-card__sub">
                 <div class="related-card__sub-title">
                     <h3 class="related-card__sub-title__item">
-                        Chuột không dây Logitech G304 Lightspeed
+                    <?= $r['name'] ?>
                     </h3>
                 </div>
                 <div class="related-card__sub-evaluate">
@@ -36,28 +44,28 @@
                 </div>
                 <div class="related-card__sub-price">
                     <span class="related-card__sub-price__item">
-                        766.500₫
+                    <?= number_format($r['priceAfterSale']) ?>
                     </span>
                     <span class="related-card__sub-price__delete">
-                        789.000₫
+                    <?= number_format($r['price']) ?>
                     </span>
                 </div>
             </div>
             <div class="related-card__subImgs">
                 <div class="related-card__subImg">
-                    <img src="https://cdn.shopify.com/s/files/1/0636/9044/0949/files/chu-t-khong-day-sieu-nh-lamzu-atlantis-mini-pro-h-tr-4khz-39169022820597.jpg?v=1694591024&width=400"
-                        onclick="img('https://cdn.shopify.com/s/files/1/0636/9044/0949/files/chu-t-khong-day-sieu-nh-lamzu-atlantis-mini-pro-h-tr-4khz-39169022820597.jpg?v=1694591024&width=400')"
+                    <img src="/public/uploads/<?= $r['image']; ?>" alt="<?= $r['name']; ?>"
+                        onclick="img('/public/uploads/<?= $r['image']?>')" alt="<?= $r['name'] ?>'"
                         alt="" name="img1" id="slide-img" class="related-card__subImg-item">
                 </div>
                 <div class="related-card__subImg">
-                    <img src="https://cdn.shopify.com/s/files/1/0636/9044/0949/files/chu-t-khong-day-sieu-nh-lamzu-atlantis-mini-h-tr-4khz-39157115257077.jpg?v=1694591024&width=400"
-                        onclick="img('https://cdn.shopify.com/s/files/1/0636/9044/0949/files/chu-t-khong-day-sieu-nh-lamzu-atlantis-mini-h-tr-4khz-39157115257077.jpg?v=1694591024&width=400')"
+                    <img src=""
+                        onclick=""
                         alt="" name="img1" class="related-card__subImg-item">
                 </div>
                 <div class="related-card__subImg">
-                    <img src="https://cdn.shopify.com/s/files/1/0636/9044/0949/files/chu-t-khong-day-sieu-nh-lamzu-atlantis-mini-pro-h-tr-4khz-40441523601653.jpg?v=1712913992&width=400"
+                    <img src=""
                         alt="" name="img1"
-                        onclick=" img('https://cdn.shopify.com/s/files/1/0636/9044/0949/files/chu-t-khong-day-sieu-nh-lamzu-atlantis-mini-pro-h-tr-4khz-40441523601653.jpg?v=1712913992&width=400')"
+                        onclick=" img('')"
                         class="related-card__subImg-item">
                 </div>
                 <div class="related-card__subImg">
@@ -74,7 +82,11 @@
 
             </div>
         </div>
-        <div class="related-card">
+        <?php
+            endforeach;
+        endif;
+        ?>
+        <!-- <div class="related-card">
             <div class="related-card__hover">
                 <div class="related-card__items">
                     <div class="related-card__economize">
@@ -137,8 +149,8 @@
 
 
             </div>
-        </div>
-        <div class="related-card">
+        </div> -->
+        <!-- <div class="related-card">
             <div class="related-card__hover">
                 <div class="related-card__items">
                     <div class="related-card__economize">
@@ -154,8 +166,8 @@
                         <a href="" class="related-card__button-item">
                             + Thêm nhanh
                         </a>
-                    </div>
-                </div>
+                    </div> -->
+                <!-- </div>
             </div>
             <div class="related-card__sub">
                 <div class="related-card__sub-title">
@@ -171,8 +183,8 @@
                         789.000₫
                     </span>
                 </div>
-            </div>
-            <div class="related-card__subImgs">
+            </div> -->
+            <!-- <div class="related-card__subImgs">
                 <div class="related-card__subImg">
                     <img src="https://cdn.shopify.com/s/files/1/0636/9044/0949/files/ke-tay-cong-thai-h-c-deltahub-carpio-2-0-40389735186677.jpg?v=1712574884&width=400"
                         onclick="img3('https://cdn.shopify.com/s/files/1/0636/9044/0949/files/ke-tay-cong-thai-h-c-deltahub-carpio-2-0-40389735186677.jpg?v=1712574884&width=400')"

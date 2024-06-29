@@ -109,7 +109,7 @@
     </section>
 </footer>
 <script src="./public/assets/js/topbar.js"></script>
-<script src="./src/styles/vendors/bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?=getenv('APP_URL ')?>/src/styles/vendors/bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
 
 
 </body>

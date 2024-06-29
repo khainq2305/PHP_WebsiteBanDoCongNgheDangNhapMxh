@@ -1,6 +1,6 @@
 <?php
 
-namespace src\Controllers\Client;
+namespace src\controllers\client;
 
 use src\Models\ResetPasswordModel;
 
@@ -17,7 +17,19 @@ class ForgotPasswordController
         if (isset($_POST['email'])) {
             $email = $_POST['email'];
             $ResetPasswordModel = new ResetPasswordModel;
-            $ResetPasswordModel->sendEmail($email);
+            $result = $ResetPasswordModel->sendEmail($email);
+            if ($result) {
+                $_SESSION['success'] = 'Vui lòng kiểm tra Email của bạn';
+
+                header('location: /forgot-password');
+            } elseif ($result === false) {
+                $_SESSION['ForgotPassword']['no-data'] = 'Email này không tồn tại trong hệ thống';
+                var_dump($result);
+                header('location: /forgot-password');
+            } elseif ($result == 'invalid') {
+                $_SESSION['ForgotPassword']['error'] = 'Vui lòng nhập email hợp lệ';
+                header('location: /forgot-password');
+            }
         }
     }
 
@@ -30,16 +42,16 @@ class ForgotPasswordController
             if ($ResetPasswordModel->checkToken($token)) {
                 include './src/views/client/new-password.php';
             } else {
-                header('location: ?url=404');
+                header('location: /404');
             };
         } else {
-            header('location: ?url=404');
+            header('location: /404');
         }
     }
 
     public function updatePassword()
     {
-        if (isset($_POST['password']) && isset($_GET['token'])) {
+        if (isset($_POST['password']) && isset($_GET['token']) && !empty($_POST['password'])) {
             $token = $_GET['token'];
             $password = $_POST['password'];
             $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
@@ -50,12 +62,12 @@ class ForgotPasswordController
             ];
 
             if ($ResetPasswordModel->updatePassword($token, $data)) {
-                header('location: ?url=changed-success');
+                header('location: /change-success');
             } else {
-                header('location: ?url=404');
+                header('location: /404');
             };
         } else {
-            header('location: ?url=404');
+            header('location: /404');
         }
     }
 }

@@ -371,18 +371,26 @@
                 color: #e12825;
                 font-weight: bold;
                 font-size: 20px;
+                margin: 0;
+                &-sale {
+                    color: black;
+                    text-decoration: line-through;
+                    font-size: 17px;
+                }
             }
             &__buy {
                 display: flex;
                 justify-content: center;
                 align-items: center;
                 margin-inline: 10px;
-                width: 100px;
+                width:  150px ;
                 height: 45px;
                 border-radius: 30px;
+                background: #fff;
                 border: 2px solid rgba(38, 38, 38, 0.3450980392);
-                &:hover{
-                    background-color: rgb(60, 97, 158);
+                transition: background-color 0.5s ease;
+                &:hover {
+                    background-color: rgb(60, 97, 158) !important;
                     color: white;
                 }
             }

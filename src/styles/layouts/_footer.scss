@@ -111,5 +111,8 @@ footer {
 .footer__bottom__logo {
     img {
         max-width: 450px;
+        @include down(sm) {
+            max-width: 250px;
+        }
     }
 }

@@ -3,7 +3,7 @@ include './src/views/client/include/header.php';
 ?>
 
 <body>
-    <div class="container d-flex justify-content-center align-items-center">
+    <div class="container d-flex justify-content-center align-items-center" style="margin: 3rem auto">
         <div class="content-page ">
             <h1>Sản phẩm 2N</h1>
             <img src="./../../../../public/assets/images/Product2ndImg/2ndpro.jpg" alt="">

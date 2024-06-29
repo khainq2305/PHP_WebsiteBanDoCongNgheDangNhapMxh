@@ -1,5 +1,5 @@
 <div class="container product2_titel">
-    <h3 class="brand-title">Sản phẩm mới và sắp về</h3>
+    <h3 class="brand-title">Sản phẩm Hot</h3>
     <a href="#" class="product2_titel_xt">Xem Thêm</a>
 </div>
 
@@ -11,42 +11,44 @@
         <div class="product2__container">
 
             <?php
-            for ($i = 0; $i <= 10; $i++) :
+            if (isset($data) && !empty($data)) :
+                $totalProducts = count($data);
+                $numProductsToShow = min($totalProducts, 8);
+                $randomKeys = array_rand($data, $numProductsToShow);
+                if ($numProductsToShow == 1) {
+                    $randomKeys = [$randomKeys];
+                }
+                foreach ($randomKeys as $key) :
+                    $r = $data[$key];
             ?>
-                <div class="product__slide" >
-                    <div style="cursor:pointer" onclick="window.location.href='?url=product';" class="product__slide__image">
-                        <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700" alt="" class="product__slide__background">
+                    <div class="product__slide">
+                        <div style="cursor:pointer" onclick="window.location.href='/product-detail/<?= $r['id'] ?>';" class="product__slide__image">
+                            <img src="/public/uploads/<?= $r['image']; ?>" alt="<?= $r['name']; ?>" width="100px" class="embla__slide__background">
+                        </div>
+                        <div class="product__slide__number">
+                            <div>
+                                <p class="product__slide__text clamp-text"><?= $r['name'] ?></p>
+                            </div>
+                            <div class="product__slide__number__imgs">
+                                <p class="product__slide__number__imgs__price"><?= number_format($r['price']) ?></p>
+                                <form action="/add-to-cart" method="post">
+                                    <input type="hidden" name="method" value="POST">
+
+                                    <input type="hidden" name="id" value="<?= $r['id'] ?>">
+                                    <button name="add-to-cart" style="cursor:pointer" class="product__slide__number__imgs__buy">Mua ngay</button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
-                    <div class="product__slide__number">
-                        <div>
-
-                            <p class="product__slide__text">Keycapqưeqweqeq & Phụ kiện bàn phím cơ </p>
-                            <p class="product__slide__price"> eqeqeqe </p>
-                        </div>
-                        <div class="product__slide__number__imgs">
-                            <p class="product__slide__number__imgs__price">1.200.000 đ</p>
-                            <p style="cursor:pointer" onclick="window.location.href='?url=product';" class="product__slide__number__imgs__buy">Mua ngay</p>
-                            <!-- <div class="product__slide__number__img">
-                            <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
-                                alt="" class="product__slide__background__number__img">
-                        </div>
-
-                        <div class="product__slide__number__img">
-                            <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
-                                alt="" class="product__slide__background__number__img">
-                        </div>
-
-                        <div class="product__slide__number__img">
-                            <img src="https://www.phongcachxanh.vn/cdn/shop/products/lot-chu-t-pulsar-paracontrol-v2-medium-speed-s-d-n-xxl-size-m-i-38123613683957.jpg?v=1677164586&width=700"
-                                alt="" class="product__slide__background__number__img">
-                        </div> -->
-                        </div>
-
-                    </div>
-                </div>
+                <?php
+                endforeach;
+            else :
+                ?>
+                <p>No products available.</p>
             <?php
-            endfor;
+            endif;
             ?>
+
         </div>
     </div>
 

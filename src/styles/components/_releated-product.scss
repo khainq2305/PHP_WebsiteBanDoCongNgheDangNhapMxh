@@ -1,7 +1,6 @@
 .related {
     margin: auto auto 1.7rem auto;
     display: block;
-  
     &-title  {
       h1 {
         font-size: 35px;
@@ -16,7 +15,9 @@
     }
     &-card {
       width: 100%;
-  
+      margin-bottom: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.322) ;
+      border-radius: 10px;
       &__items {
         height: 350px;
 
@@ -81,6 +82,9 @@
           transform: scale(1.2);
         }
       }
+      &__sub-fix{
+        padding: 10px;
+      }
       &__sub-title {
         h3 {
           font-size: 15px;
@@ -99,6 +103,11 @@
         clear: both;
         &__item {
           color: red;
+          font-size: 25px;
+        }
+        &__delete{
+          text-decoration: line-through;
+          font-size: 21px !important;
         }
       }
       &__subImgs {
@@ -156,7 +165,7 @@
           padding: 5px;
           position: absolute;
           top: 20px;
-          z-index: 1000;
+          z-index: 0;
         }
         &__button {
           position: absolute;
@@ -215,7 +224,11 @@
           clear: both;
           &__item {
             color: red;
+            font-size: 21px;
           }
+          &__delete{
+            text-decoration: line-through;
+            font-size: 19px !important;          }
         }
         &__subImgs {
           display: grid;

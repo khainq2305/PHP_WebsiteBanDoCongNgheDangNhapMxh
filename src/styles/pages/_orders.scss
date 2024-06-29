@@ -207,10 +207,11 @@
          }
         }
         .list-order-page{
-         display: none;
+         display:  block;
         }
         .tab-content{
          font-size: $fs-body;
+         display: block;
         }
         .wrap-price-quantity{
          .price-prod{

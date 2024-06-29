@@ -2,8 +2,8 @@
     <div class="card">
         <div class="card-body">
             <h4 class="card-title">Thêm mã giảm giá</h4>
-            <form class="forms-sample" method="POST" action="?url=add-voucher">
-
+            <form class="forms-sample" method="POST" action="/admin/add-voucher">
+                <input type="hidden" name="method" value="POST">
                 <div class="form-group">
                     <label for="name">Tên</label>
                     <input type="text" class="form-control" id="name" placeholder="Name" name="name">

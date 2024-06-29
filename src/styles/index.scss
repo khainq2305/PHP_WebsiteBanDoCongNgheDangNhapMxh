@@ -31,6 +31,9 @@
 @import './components/product-description';
 @import './components/sucess-box';
 @import './components/failed-box';
+@import './components/payment';
+
+
 // * layouts
 @import './layouts/header';
 @import './layouts/footer';
@@ -48,6 +51,7 @@
 @import './pages/address';
 @import './pages/address';
 @import './pages/404';
+@import './pages/search_results';
 
 @import './pages/login';
 /* reset */
