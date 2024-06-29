@@ -1,0 +1,77 @@
+.account{
+   padding: 32px;
+   .container-fluid{
+      .account-sidebar{
+         &-title{
+            background-color: $color-footer-trans;
+            height: 100px;
+            align-items: center;
+            text-align: center;  
+            justify-content: center;
+            margin-bottom: 5px;
+            p{
+               font-size: $fs-h3;
+               font-weight: $fw-bold;
+            }
+         }
+         &-main{
+            height: 400px;
+            background-color: $color-footer-trans;
+               ul{
+                  padding-top: 12px;
+                  li{
+                     margin-top: 12px;
+                      padding: 12px;
+                      list-style: none;
+                      display: flex;
+                      text-align: left;
+                      align-items: center;
+                      font-weight:$fw-medium;
+                      gap: 12px;
+                     svg{
+                        width: 30px;
+                     }
+                     a{
+                        display: flex;
+                        font-size: $fs-body;
+                        text-decoration: none;
+                        color: inherit;
+                        align-items: center;
+                        width: 100%;
+                     }
+                     &:hover {
+                        margin-right: 32px;
+                        background-color: white;
+                     }
+                  }
+               }
+         }
+      }
+       
+      .account-info{
+         padding-left: 80px;
+         &-title{
+            p{
+               font-size: $fs-h3;
+               font-weight: $fw-bold;
+            }
+         }
+         &-form{
+            .form-group{
+               padding: 12px 0px;
+               .form-label{
+                  font-weight: $fw-medium;
+               }
+
+            }
+         }
+      }
+   }
+}
+
+@include down(1024px) {
+   .account-info{
+      padding-left: 0px !important;
+   }
+}
+

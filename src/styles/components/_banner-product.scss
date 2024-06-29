@@ -1,0 +1,195 @@
+
+.product-banner{
+    &-img{
+        .banner-default{
+        width: 100%;
+        }
+        .banner-smphone{
+            display: none;
+            width: 100%;
+        }
+        .banner-tablet{
+            display: none;
+            width: 100%;
+        }
+    
+        .product-banner-content{
+            width: $w-fullscreen;
+            height: $h-fullscreen;
+            position: absolute;
+            top: 362.5px;    
+            left: 48px;
+    
+            max-width: 780px;
+            max-height: 330px;
+            display: grid;
+            grid-template-columns: 740px;
+            grid-template-rows: 63.9974px 201.589px;
+            border-radius: 10px;
+            background-color: $color-text-dark;
+            color: $color-text-light;
+            padding: 20px;
+            gap: 12px;
+            &-prose{
+                p{
+                    a{
+                        color: $color-text-light;
+                    }
+                }
+            }
+        }
+        .product-banner-collection{
+            display: block;
+            width: 320px;
+            position: absolute;
+            top: 700px;
+            right: 48px;
+            &-title{
+                border-radius: 5px;
+                margin-left: 50%;
+                margin-bottom: 0px;
+                padding: 6px;
+                padding-left: 20px;
+
+                background: rgba(0, 0, 0, 0.25);
+                color: $color-text-light;
+
+                width: 160px;
+                font-size: $fs-small;
+                font-weight: $fw-bold;
+             
+            }
+            &-img{
+                background: rgba(88, 88, 89, 0.5);
+                border-radius: 5px;
+                display: flex;
+                padding: 12px 12px;
+                align-items: center;
+                justify-content: center;
+                img{
+                    width: 70px;
+                    height: 70px;
+                    border-radius: 10px;
+                }
+              
+            }
+            &-info{
+                padding: 6px 12px;
+                align-items: center;
+                justify-content: center;
+                .info-2{
+                    span{
+                        color: $color-text-light;
+                        font-size: $fs-body-2;
+                        display: flex;
+                        font-weight: $fw-bold;
+                    }
+                    p{
+                       margin: 0px;
+                        color: $color-text-light;
+                    }
+                }
+            }
+        }
+
+    }
+
+    
+}
+
+
+
+@include down(1280px){
+    .product-banner{
+        .banner-tablet{
+            display: block;
+        }
+        .banner-default{
+            display: none;
+        }
+       .product-banner-collection{
+        display: none;
+       }
+       .product-banner-content{
+        h1{
+            span{
+                font-size: $fs-h2;
+            }
+        }
+        width: $w-fullscreen;
+        height: $h-fullscreen;
+        position: absolute;
+        top: 362.5px;    
+        left: 48px;
+
+
+        max-width: 800px;
+        max-height: 280px;
+        display: grid;
+        flex-direction: column;
+        grid-template-columns: 760px;
+        grid-template-rows: 58.9974px 201.589px;
+        border-radius: 10px;
+        background-color: $color-text-dark;
+        color: $color-text-light;
+        padding: 20px;
+        gap: 12px;
+        &-prose{
+            p{
+                font-size: $fs-body-2;
+                a{
+                    color: $color-text-light;
+                }
+            }
+        }
+    }
+    }
+}
+@include down(700px){
+   .product-banner{
+    .banner-tablet{
+        display: none;
+    }
+    .banner-smphone{
+        display: block;
+    }
+   .product-banner-collection{
+    display: none;
+   }
+   .product-banner-content{
+    h1{
+        span{
+            font-size: $fs-h3;
+        }
+    }
+    width: $w-fullscreen;
+    height: $h-fullscreen;
+    position: absolute;
+    top: 480px;    
+    left: 24px;
+
+    text-align: center;
+
+
+    max-width: 544px;
+    max-height: 240px;
+    display: grid;
+    grid-template-columns: 500px;
+    grid-template-rows: 40.9974px 100.589px;
+    border-radius: 10px;
+    background-color: $color-text-dark;
+    color: $color-text-light;
+    padding: 20px;
+    gap: 12px;
+    &-prose{
+        p{
+            font-size: $fs-small;
+            a{
+                color: $color-text-light;
+            }
+        }
+    }
+}
+   }
+
+}

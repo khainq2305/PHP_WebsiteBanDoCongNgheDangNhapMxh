@@ -1,1 +1,10 @@
 /vendor/
+
+./public/styles/
+
+./node_modules
+/node_modules/
+node_modules/
+/credentials/
+.env
+./.idea/

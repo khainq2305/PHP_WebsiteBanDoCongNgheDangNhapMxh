@@ -1,12 +1,58 @@
-// * thư viện
-@import "./vendors/bootstrap-5.3.3-dist/css/bootstrap.css";
+// * Fonts
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
-// * base, mixins, variables
+* {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Variable */
+@import './abstracts/variables';
+@import './abstracts/mixins';
+
+// * thư viện
+
+@import './vendors/bootstrap-5.3.3-dist/scss/bootstrap.scss';
 
 // * components
-@import "./components/button";
+@import './components/button';
+@import './components/product-card';
+@import './components/carousel';
+@import './components/brand-card';
+@import './components/category-card';
+@import './components/container';
+@import './components/hot-product';
+@import './components/products';
+@import './components/products2';
+@import './components/rating-footer';
+@import './components/products_list';
+@import './components/change-password';
+@import './components/banner-product';
+@import './components/releated-product';
+@import './components/product-description';
+@import './components/sucess-box';
+@import './components/failed-box';
+@import './components/payment';
+
 
 // * layouts
+@import './layouts/header';
+@import './layouts/footer';
 
-// * pages
-@import "./pages/home";
+// * pages/
+@import './pages/home';
+@import './pages/product2n';
+@import './pages/product-detal';
+@import './pages/payment';
+@import './pages/cart.scss';
+@import './pages/contact.scss';
+@import './pages/my-account';
+@import './pages/orders';
+@import './pages/order-detail';
+@import './pages/address';
+@import './pages/address';
+@import './pages/404';
+@import './pages/search_results';
+
+@import './pages/login';
+/* reset */
+@import './base/reset';

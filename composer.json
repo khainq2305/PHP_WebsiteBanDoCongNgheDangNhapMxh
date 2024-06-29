@@ -1,17 +1,25 @@
 {
-  "name": "fpt/php-project",
-  "type": "project",
-  "authors": [],
-  "scripts": {
-    "build": [
-      "vendor/bin/pscss --style=expanded src/styles/main.scss public/assets/css/main.css",
-      "vendor/bin/pscss --style=compressed src/styles/main.scss public/assets/css/main.min.css"
-    ],
-    "watch": [
-      "fswatch -0 templates | xargs -0 -n 1 -I {} composer build"
-    ]
-  },
-  "require": {
-    "scssphp/scssphp": "^1.12"
-  }
+    "name": "fpt/php-project",
+    "type": "project",
+    "authors": [],
+    "autoload": {
+        "psr-4": {
+            "src\\": "src/"
+        }
+    },
+    "scripts": {
+        "build": [
+            "vendor/bin/pscss --style=expanded src/styles/main.scss public/assets/css/main.css",
+            "vendor/bin/pscss --style=compressed src/styles/main.scss public/assets/css/main.min.css"
+        ],
+        "styles": [
+            "sass ./src/styles/index.scss ./public/styles/main.css -watch"
+        ]
+    },
+    "require": {
+        "scssphp/scssphp": "^1.12",
+        "vlucas/phpdotenv": "^5.6",
+        "phpmailer/phpmailer": "^6.9",
+        "google/apiclient": "^2.15.0"
+    }
 }
