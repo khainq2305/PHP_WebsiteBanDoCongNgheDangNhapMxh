@@ -46,7 +46,7 @@ Thành viên:
 * Chí Hào
 * Hữu Phúc
 * Hoài Bão
-* Quốc Khả
+* Quốc Khải
 
 Giảng viên hướng dẫn: <a href="https://www.youtube.com/@ChiTHL">Cô Trần Hoàng Lệ Chi</a>
 <br>
